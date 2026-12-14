@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Arisan OPS Digital | Kec. Tanasitolo</title>
-  <meta name="theme-color" content="#F2A399" />
+  <title>Arisan OPS | Kec. Tanasitolo</title>
+  <meta name="theme-color" content="#14A39D" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Arisan OPS" />
 
   <!-- Manifest PWA sebagai Data URI (1 File Tunggal) -->
-  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Arisan%20OPS%22%2C%22short_name%22%3A%22ArisanOPS%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23FBF9F5%22%2C%22theme_color%22%3A%22%23F2A399%22%2C%22description%22%3A%22Aplikasi%20Manajemen%20Arisan%20OPS%20Modern%20%26%20Transparan%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%3Butf8%2C%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20512%20512'%3E%3Crect%20width%3D'512'%20height%3D'512'%20rx%3D'120'%20fill%3D'%23F2A399'%2F%3E%3Ctext%20x%3D'50%25'%20y%3D'54%25'%20dominant-baseline%3D'middle'%20text-anchor%3D'middle'%20font-family%3D'sans-serif'%20font-weight%3D'800'%20font-size%3D'160'%20fill%3D'%231F1F24'%3EOPS%3C%2Ftext%3E%3C%2Fsvg%3E%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%20maskable%22%7D%5D%7D" />
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Arisan%20OPS%22%2C%22short_name%22%3A%22ArisanOPS%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23F7F6F2%22%2C%22theme_color%22%3A%22%2314A39D%22%2C%22description%22%3A%22Aplikasi%20Manajemen%20Arisan%20OPS%20Modern%20%26%20Transparan%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%3Butf8%2C%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20512%20512'%3E%3Crect%20width%3D'512'%20height%3D'512'%20rx%3D'120'%20fill%3D'%2314A39D'%2F%3E%3Ctext%20x%3D'50%25'%20y%3D'54%25'%20dominant-baseline%3D'middle'%20text-anchor%3D'middle'%20font-family%3D'sans-serif'%20font-weight%3D'800'%20font-size%3D'160'%20fill%3D'%23FFFFFF'%3EOPS%3C%2Ftext%3E%3C%2Fsvg%3E%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%20maskable%22%7D%5D%7D" />
 
   <!-- Google Fonts: Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -34,22 +34,29 @@
             sans: ['"Plus Jakarta Sans"', 'sans-serif'],
           },
           colors: {
-            retro: {
-              canvas: '#F5EFE6',
-              cream: '#FBF9F5',
-              coral: '#F2A399',
-              mint: '#B7D5C4',
-              lavender: '#C6B4DC',
-              honey: '#F7C968',
-              ink: '#1F1F24',
-              stroke: '#2D2D34',
-              muted: '#7D7C84',
-              divider: '#DEDAD2',
+            pastel: {
+              canvas: '#F7F6F2',
+              surface: '#FFFFFF',
+              mutedSurface: '#EFECE6',
+              teal: '#14A39D',
+              tealDark: '#0F8580',
+              aqua: '#A3E0DC',
+              mint: '#DDF4F1',
+              sky: '#E1EFFB',
+              peach: '#FCE7E2',
+              coral: '#E86F5C',
+              lavender: '#ECE6FA',
+              purple: '#8B6CE8',
+              ink: '#1E293B',
+              body: '#475569',
+              muted: '#94A3B8',
+              hairline: '#E6E3DC',
             }
           },
           boxShadow: {
-            crisp: '0 2px 0 #2D2D34',
-            crispLg: '0 4px 0 #2D2D34',
+            soft: '0 8px 24px -6px rgba(30, 41, 59, 0.06)',
+            softLg: '0 16px 36px -8px rgba(30, 41, 59, 0.12)',
+            tealGlow: '0 8px 20px -4px rgba(20, 163, 157, 0.35)',
           }
         }
       }
@@ -63,8 +70,8 @@
     }
     html, body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: #F5EFE6;
-      color: #1F1F24;
+      background-color: #EFECE6;
+      color: #1E293B;
       margin: 0;
       padding: 0;
       overflow-x: hidden;
@@ -74,7 +81,7 @@
       position: fixed;
       inset: 0;
       z-index: 999999;
-      background-color: #F5EFE6;
+      background: linear-gradient(135deg, #DDF4F1 0%, #F7F6F2 50%, #FCE7E2 100%);
       overflow-y: auto;
       display: flex;
       justify-content: center;
@@ -87,281 +94,282 @@
       scrollbar-width: none;
     }
     .wheel-border {
-      border: 2px solid #2D2D34;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 10px 28px -6px rgba(30, 41, 59, 0.14);
     }
   </style>
 </head>
 <body>
 
   <div id="blogger-fullscreen-root" class="sm:py-4">
-    <!-- APP SHELL CONTAINER (Mobile-First Retro Pastel Frame) -->
-    <div id="app-shell" class="w-full max-w-md min-h-screen sm:min-h-[820px] sm:rounded-[36px] sm:border-2 sm:border-[#2D2D34] bg-[#FBF9F5] relative flex flex-col justify-between overflow-x-hidden">
+    <!-- APP SHELL CONTAINER (Mobile-First Soft Pastel Healthcare Teal & Warm Cream Frame) -->
+    <div id="app-shell" class="w-full max-w-md min-h-screen sm:min-h-[820px] sm:rounded-[36px] sm:border sm:border-[#E6E3DC] sm:shadow-softLg bg-[#F7F6F2] relative flex flex-col justify-between overflow-x-hidden">
 
       <!-- TOAST / MESSAGE BOX (Pengganti alert & confirm) -->
       <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-[1000001] w-[90%] max-w-sm pointer-events-none flex flex-col gap-2"></div>
 
       <!-- PWA INSTALL BANNER -->
-      <div id="pwa-install-banner" class="hidden bg-[#F7C968] border-b border-[#2D2D34] px-4 py-2.5 flex items-center justify-between gap-3 z-40">
+      <div id="pwa-install-banner" class="hidden bg-[#DDF4F1] border-b border-[#E6E3DC] px-4 py-2.5 flex items-center justify-between gap-3 z-40">
         <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-full bg-[#FBF9F5] border border-[#2D2D34] flex items-center justify-center text-[#1F1F24] font-extrabold text-xs shrink-0">
+          <div class="w-9 h-9 rounded-2xl bg-[#14A39D] text-white flex items-center justify-center font-extrabold text-xs shrink-0 shadow-soft">
             OPS
           </div>
           <div>
-            <p class="text-xs font-extrabold text-[#1F1F24]">Install Arisan OPS</p>
-            <p class="text-[11px] font-medium text-[#1F1F24]/80">Akses cepat dari layar utama</p>
+            <p class="text-xs font-extrabold text-[#1E293B]">Install Arisan OPS</p>
+            <p class="text-[11px] font-medium text-[#475569]">Akses cepat dari layar utama</p>
           </div>
         </div>
         <div class="flex items-center gap-1.5">
-          <button id="btn-install-pwa" class="px-3.5 py-1.5 rounded-full bg-[#1F1F24] text-[#FBF9F5] text-xs font-bold active:translate-y-[1px] transition">
+          <button id="btn-install-pwa" class="px-3.5 py-1.5 rounded-full bg-[#14A39D] text-white text-xs font-bold shadow-tealGlow active:scale-95 transition">
             Install
           </button>
-          <button id="btn-dismiss-pwa" class="p-1.5 text-[#1F1F24] hover:opacity-70" aria-label="Tutup">
+          <button id="btn-dismiss-pwa" class="p-1.5 text-[#475569] hover:text-[#1E293B]" aria-label="Tutup">
             <i data-lucide="x" class="w-4 h-4"></i>
           </button>
         </div>
       </div>
 
-      <!-- ================= SCREEN 1: LOGIN (COLOR-BLOCKED CORAL & CREAM SHEET) ================= -->
-      <section id="login-screen" class="flex-1 flex flex-col justify-between bg-[#F2A399]">
+      <!-- ================= SCREEN 1: LOGIN (SOFT MINT TEAL HERO & WARM CREAM SHEET) ================= -->
+      <section id="login-screen" class="flex-1 flex flex-col justify-between bg-gradient-to-b from-[#DDF4F1] via-[#E8F6F4] to-[#F7F6F2]">
         <!-- Top Pastel Header Area -->
-        <div class="px-6 pt-7 pb-8">
+        <div class="px-6 pt-7 pb-6">
           <div class="flex items-center justify-between mb-6">
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FBF9F5] border border-[#2D2D34] text-[#1F1F24] text-[11px] font-bold uppercase tracking-wider">
-              <span class="w-2 h-2 rounded-full bg-[#F2A399] border border-[#2D2D34]"></span>
+            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#E6E3DC] shadow-soft text-[#1E293B] text-[11px] font-extrabold uppercase tracking-wider">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#14A39D]"></span>
               ARISAN OPS
             </span>
-            <span id="mode-badge" class="hidden text-[10px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-[#F7C968] text-[#1F1F24] border border-[#2D2D34]">
+            <span id="mode-badge" class="hidden text-[10px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-[#14A39D] text-white shadow-tealGlow">
               Mode Preview
             </span>
           </div>
 
-          <div class="space-y-1.5">
-            <p class="text-[11px] font-bold uppercase tracking-widest text-[#1F1F24]/80">Sistem Manajemen Digital</p>
-            <h1 class="text-3xl font-extrabold tracking-tight text-[#1F1F24] leading-tight">Arisan OPS</h1>
-            <p class="text-xs font-medium text-[#1F1F24]/85 leading-relaxed max-w-[270px]">
+          <div class="space-y-2">
+            <p class="text-[11px] font-bold uppercase tracking-widest text-[#14A39D]">Sistem Manajemen Digital</p>
+            <h1 class="text-3xl font-extrabold tracking-tight text-[#1E293B] leading-tight">Arisan OPS</h1>
+            <p class="text-xs font-medium text-[#475569] leading-relaxed max-w-[280px]">
               Pantau setoran anggota, jadwal undian putaran, dan riwayat pemenang secara transparan.
             </p>
           </div>
         </div>
 
-        <!-- Overlapping Cream Sheet -->
-        <div class="flex-1 bg-[#FBF9F5] rounded-t-[30px] border-t border-[#2D2D34] px-6 pt-7 pb-6 flex flex-col justify-between">
+        <!-- Elevated White & Warm Cream Sheet -->
+        <div class="flex-1 bg-white rounded-t-[32px] border-t border-[#E6E3DC] shadow-soft px-6 pt-7 pb-6 flex flex-col justify-between">
           <div>
             <!-- Login Form -->
             <form id="login-form" class="space-y-4">
               <div>
-                <label class="block text-[11px] font-bold uppercase tracking-wider text-[#1F1F24] mb-1.5 ml-1">Nama Peserta / Username Admin / Email Superadmin</label>
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-[#475569] mb-1.5 ml-1">Nama Peserta / Username Admin / Email Superadmin</label>
                 <div class="relative">
-                  <span class="absolute left-4 top-1/2 -translate-y-1/2 text-[#1F1F24]">
-                    <i data-lucide="user" class="w-4 h-4" stroke-width="1.75"></i>
+                  <span class="absolute left-4 top-1/2 -translate-y-1/2 text-[#14A39D]">
+                    <i data-lucide="user" class="w-4 h-4" stroke-width="2"></i>
                   </span>
-                  <input type="text" id="login-username" required placeholder="Nama Peserta, Username Admin, atau Email Superadmin"
-                    class="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-[#FBF9F5] border border-[#2D2D34] text-sm font-semibold text-[#1F1F24] placeholder:text-[#7D7C84] focus:outline-none focus:bg-white transition" />
+                  <input type="text" id="login-username" required placeholder="Nama Peserta, Username Admin, atau Email"
+                    class="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-[#EFECE6]/70 border border-[#E6E3DC] text-sm font-semibold text-[#1E293B] placeholder:text-[#94A3B8] focus:outline-none focus:bg-white focus:border-[#14A39D] transition" />
                 </div>
               </div>
 
               <div>
                 <div class="flex items-center justify-between mb-1.5 ml-1 mr-1">
-                  <label class="block text-[11px] font-bold uppercase tracking-wider text-[#1F1F24]">Password</label>
-                  <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-[#B7D5C4] border border-[#2D2D34] text-[#1F1F24]">Admin & Superadmin</span>
+                  <label class="block text-[11px] font-bold uppercase tracking-wider text-[#475569]">Password</label>
+                  <span class="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-[#DDF4F1] text-[#14A39D]">Admin & Superadmin</span>
                 </div>
                 <div class="relative">
-                  <span class="absolute left-4 top-1/2 -translate-y-1/2 text-[#1F1F24]">
-                    <i data-lucide="lock" class="w-4 h-4" stroke-width="1.75"></i>
+                  <span class="absolute left-4 top-1/2 -translate-y-1/2 text-[#14A39D]">
+                    <i data-lucide="lock" class="w-4 h-4" stroke-width="2"></i>
                   </span>
                   <input type="password" id="login-password" placeholder="Kosongkan jika Peserta tanpa password"
-                    class="w-full pl-11 pr-11 py-3.5 rounded-2xl bg-[#FBF9F5] border border-[#2D2D34] text-sm font-semibold text-[#1F1F24] placeholder:text-[#7D7C84] focus:outline-none focus:bg-white transition" />
-                  <button type="button" id="toggle-pass" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#1F1F24] p-1">
-                    <i data-lucide="eye" class="w-4 h-4" stroke-width="1.75"></i>
+                    class="w-full pl-11 pr-11 py-3.5 rounded-2xl bg-[#EFECE6]/70 border border-[#E6E3DC] text-sm font-semibold text-[#1E293B] placeholder:text-[#94A3B8] focus:outline-none focus:bg-white focus:border-[#14A39D] transition" />
+                  <button type="button" id="toggle-pass" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#475569] hover:text-[#14A39D] p-1">
+                    <i data-lucide="eye" class="w-4 h-4" stroke-width="2"></i>
                   </button>
                 </div>
               </div>
 
               <button type="submit" id="btn-login-submit"
-                class="w-full py-3.5 rounded-full bg-[#F7C968] hover:bg-[#f4be4e] border border-[#2D2D34] shadow-crisp text-[#1F1F24] font-extrabold text-xs uppercase tracking-wider active:translate-y-[1px] transition flex items-center justify-center gap-2 mt-2">
+                class="w-full py-3.5 rounded-full bg-[#14A39D] hover:bg-[#0F8580] shadow-tealGlow text-white font-bold text-xs uppercase tracking-wider active:scale-[0.98] transition flex items-center justify-center gap-2 mt-2">
                 <span>Masuk ke Arisan OPS</span>
-                <i data-lucide="arrow-right" class="w-4 h-4" stroke-width="2"></i>
+                <span class="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center">
+                  <i data-lucide="arrow-right" class="w-3.5 h-3.5" stroke-width="2.2"></i>
+                </span>
               </button>
             </form>
 
             <!-- Quick Demo Helper (Hanya tampil & dirender saat IS_PREVIEW = true) -->
-            <div id="preview-credentials-box" class="hidden mt-6 p-4 rounded-2xl bg-[#C6B4DC]/35 border border-[#2D2D34]">
-              <p class="text-[11px] font-extrabold uppercase tracking-wider text-[#1F1F24] mb-2.5 flex items-center gap-1.5">
-                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-[#1F1F24]"></i>
+            <div id="preview-credentials-box" class="hidden mt-6 p-4 rounded-2xl bg-[#F7F6F2] border border-[#E6E3DC]">
+              <p class="text-[11px] font-extrabold uppercase tracking-wider text-[#475569] mb-2.5 flex items-center gap-1.5">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-[#14A39D]"></i>
                 Akun Uji Coba Preview:
               </p>
               <div class="grid grid-cols-3 gap-2">
                 <button type="button" data-demo-user="superadmin@arisan.ops" data-demo-pass="edudigital"
-                  class="btn-demo-fill text-left p-2.5 rounded-xl bg-[#FBF9F5] hover:bg-[#F7C968]/40 border border-[#2D2D34] transition">
-                  <span class="block text-[10px] font-extrabold uppercase text-[#1F1F24]">Superadmin</span>
-                  <span class="block text-[10px] text-[#7D7C84] truncate">Auth Email</span>
+                  class="btn-demo-fill text-left p-2.5 rounded-xl bg-white hover:bg-[#DDF4F1] border border-[#E6E3DC] shadow-soft transition">
+                  <span class="block text-[10px] font-extrabold uppercase text-[#14A39D]">Superadmin</span>
+                  <span class="block text-[10px] text-[#94A3B8] truncate">Auth Email</span>
                 </button>
                 <button type="button" data-demo-user="admin" data-demo-pass="edudigital"
-                  class="btn-demo-fill text-left p-2.5 rounded-xl bg-[#FBF9F5] hover:bg-[#F7C968]/40 border border-[#2D2D34] transition">
-                  <span class="block text-[10px] font-extrabold uppercase text-[#1F1F24]">Admin</span>
-                  <span class="block text-[10px] text-[#7D7C84] truncate">Username DB</span>
+                  class="btn-demo-fill text-left p-2.5 rounded-xl bg-white hover:bg-[#E1EFFB] border border-[#E6E3DC] shadow-soft transition">
+                  <span class="block text-[10px] font-extrabold uppercase text-[#1E293B]">Admin</span>
+                  <span class="block text-[10px] text-[#94A3B8] truncate">Username DB</span>
                 </button>
                 <button type="button" data-demo-user="Millie Laraswati" data-demo-pass=""
-                  class="btn-demo-fill text-left p-2.5 rounded-xl bg-[#FBF9F5] hover:bg-[#F7C968]/40 border border-[#2D2D34] transition">
-                  <span class="block text-[10px] font-extrabold uppercase text-[#1F1F24]">Peserta</span>
-                  <span class="block text-[10px] text-[#7D7C84] truncate">Tanpa Pass</span>
+                  class="btn-demo-fill text-left p-2.5 rounded-xl bg-white hover:bg-[#ECE6FA] border border-[#E6E3DC] shadow-soft transition">
+                  <span class="block text-[10px] font-extrabold uppercase text-[#1E293B]">Peserta</span>
+                  <span class="block text-[10px] text-[#94A3B8] truncate">Tanpa Pass</span>
                 </button>
               </div>
             </div>
           </div>
 
-          <p class="text-center text-[11px] font-medium text-[#7D7C84] mt-6">
-            &copy; 2026 Arisan OPS • Retro Pastel Edition
+          <p class="text-center text-[11px] font-medium text-[#94A3B8] mt-6">
+            &copy; 2026 Arisan OPS • Soft Pastel Teal Edition
           </p>
         </div>
       </section>
 
       <!-- ================= SCREEN 2: MAIN APP ================= -->
-      <div id="main-app" class="hidden flex-1 flex flex-col justify-between bg-[#F2A399] transition-colors duration-300">
+      <div id="main-app" class="hidden flex-1 flex flex-col justify-between bg-[#F7F6F2] transition-colors duration-300">
 
-        <!-- TOP COLOR-BLOCKED HEADER + PUTARAN STRIP -->
-        <header id="top-pastel-header" class="px-5 pt-5 pb-4 text-[#1F1F24]">
+        <!-- TOP SOFT MINT HEADER + PUTARAN STRIP -->
+        <header id="top-pastel-header" class="px-5 pt-5 pb-4 bg-gradient-to-b from-[#DDF4F1]/80 to-[#F7F6F2] text-[#1E293B]">
           <!-- Top Bar -->
           <div class="flex items-center justify-between mb-4">
-            <button data-nav-target="home" class="btn-switch-tab w-9 h-9 rounded-full bg-[#F7C968] border border-[#2D2D34] text-[#1F1F24] flex items-center justify-center active:translate-y-[1px] transition" title="Beranda">
-              <i data-lucide="layout-grid" class="w-4 h-4" stroke-width="1.75"></i>
+            <button data-nav-target="home" class="btn-switch-tab w-9 h-9 rounded-2xl bg-white border border-[#E6E3DC] shadow-soft text-[#14A39D] flex items-center justify-center active:scale-95 transition" title="Beranda">
+              <i data-lucide="layout-grid" class="w-4 h-4" stroke-width="2"></i>
             </button>
             <div class="text-center">
-              <span id="header-group-name" class="text-xs font-extrabold text-[#1F1F24] uppercase tracking-[0.12em]">ARISAN KELUARGA OPS</span>
+              <span id="header-group-name" class="text-xs font-extrabold text-[#1E293B] uppercase tracking-[0.12em]">ARISAN KELUARGA OPS</span>
             </div>
-            <button id="btn-top-notif" class="w-9 h-9 rounded-full flex items-center justify-center relative active:scale-95 transition" title="Info Putaran">
-              <i data-lucide="bell" class="w-5 h-5 text-[#1F1F24]" stroke-width="1.75"></i>
-              <span id="notif-dot" class="w-2.5 h-2.5 rounded-full bg-[#F7C968] border border-[#2D2D34] absolute top-1.5 right-1.5"></span>
+            <button id="btn-top-notif" class="w-9 h-9 rounded-2xl bg-white border border-[#E6E3DC] shadow-soft flex items-center justify-center relative active:scale-95 transition" title="Info Putaran">
+              <i data-lucide="bell" class="w-4 h-4 text-[#1E293B]" stroke-width="2"></i>
+              <span id="notif-dot" class="w-2.5 h-2.5 rounded-full bg-[#E86F5C] border-2 border-white absolute top-1.5 right-1.5"></span>
             </button>
           </div>
 
           <!-- Horizontal Strip Selector Putaran -->
-          <div id="putaran-strip-container" class="grid grid-cols-7 gap-1 text-center items-center">
+          <div id="putaran-strip-container" class="grid grid-cols-7 gap-1.5 text-center items-center">
             <!-- Di-render dinamis oleh JS -->
           </div>
         </header>
 
-        <!-- OVERLAPPING CREAM CONTENT SHEET -->
-        <main class="flex-1 bg-[#FBF9F5] rounded-t-[28px] border-t border-[#2D2D34] px-5 pt-5 pb-28 space-y-4 overflow-y-auto no-scrollbar">
+        <!-- WARM CREAM CONTENT AREA -->
+        <main class="flex-1 bg-[#F7F6F2] px-5 pt-1 pb-28 space-y-4 overflow-y-auto no-scrollbar">
 
           <!-- TAB 1: BERANDA (HOME) -->
           <div id="tab-home" class="space-y-4">
             <!-- Greeting Compact Bar -->
             <div class="flex items-center justify-between">
               <div>
-                <p class="text-[11px] font-semibold text-[#7D7C84]">Halo, <span id="user-display-name" class="font-extrabold text-[#1F1F24]">Admin OPS</span></p>
-                <p id="user-role-subtitle" class="text-[11px] text-[#7D7C84]">Jadwal Undian: <span id="hero-jadwal" class="font-bold text-[#1F1F24]">-</span></p>
+                <p class="text-[11px] font-semibold text-[#94A3B8]">Halo, <span id="user-display-name" class="font-extrabold text-[#1E293B]">Admin OPS</span></p>
+                <p id="user-role-subtitle" class="text-[11px] text-[#475569]">Jadwal Undian: <span id="hero-jadwal" class="font-bold text-[#1E293B]">-</span></p>
               </div>
-              <span class="px-2.5 py-1 rounded-full bg-[#F2A399]/35 border border-[#2D2D34] text-[10px] font-extrabold uppercase tracking-wider text-[#1F1F24]">
+              <span class="px-3 py-1 rounded-full bg-[#DDF4F1] border border-[#A3E0DC] text-[10px] font-extrabold uppercase tracking-wider text-[#14A39D]">
                 PUTARAN #<span id="hero-putaran">1</span>
               </span>
             </div>
 
-            <!-- Hero KPI Metric + Pill Progress Bar -->
-            <div class="space-y-2.5">
+            <!-- Hero KPI Metric Card (White Surface + Soft Shadow + Pill Progress) -->
+            <div class="p-4 rounded-3xl bg-white border border-[#E6E3DC] shadow-soft space-y-3">
               <div class="flex items-center justify-between gap-2">
-                <div class="flex items-center gap-2.5 min-w-0">
-                  <div class="w-7 h-7 rounded-full bg-[#F2A399] border border-[#2D2D34] flex items-center justify-center shrink-0">
-                    <i data-lucide="heart" class="w-3.5 h-3.5 text-[#1F1F24]" stroke-width="2"></i>
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-10 h-10 rounded-2xl bg-[#FCE7E2] flex items-center justify-center shrink-0">
+                    <i data-lucide="heart" class="w-5 h-5 text-[#E86F5C]" stroke-width="2"></i>
                   </div>
-                  <div class="flex items-baseline gap-2 min-w-0">
-                    <h3 id="hero-total-dana" class="text-2xl font-extrabold tracking-tight text-[#1F1F24] truncate">Rp 0</h3>
-                    <span class="text-[9px] font-extrabold uppercase leading-tight text-[#7D7C84] shrink-0">
-                      DANA<br/>TERKUMPUL
-                    </span>
+                  <div class="min-w-0">
+                    <span class="block text-[10px] font-bold uppercase tracking-wider text-[#94A3B8]">Dana Terkumpul</span>
+                    <h3 id="hero-total-dana" class="text-2xl font-extrabold tracking-tight text-[#1E293B] truncate">Rp 0</h3>
                   </div>
                 </div>
-                <button data-nav-target="setoran" class="btn-switch-tab px-3.5 py-1.5 rounded-full bg-[#FBF9F5] hover:bg-[#F2A399]/25 border border-[#2D2D34] text-[10px] font-extrabold uppercase tracking-wider text-[#1F1F24] shrink-0 active:translate-y-[1px] transition">
-                  CEK SETORAN
+                <button data-nav-target="setoran" class="btn-switch-tab px-3.5 py-2 rounded-full bg-[#14A39D] hover:bg-[#0F8580] shadow-tealGlow text-[10px] font-bold uppercase tracking-wider text-white shrink-0 active:scale-95 transition">
+                  Cek Setoran
                 </button>
               </div>
 
-              <!-- Pill Progress Bar dengan Garis Tepi #2D2D34 -->
-              <div class="w-full h-7 rounded-full border border-[#2D2D34] bg-[#FBF9F5] p-0.5 flex items-center relative overflow-hidden">
-                <div id="home-pill-progress" class="h-full rounded-full bg-[#F2A399] border-r border-[#2D2D34] transition-all duration-500" style="width: 15%"></div>
-                <span id="hero-target-info" class="absolute inset-0 flex items-center justify-center text-[10px] font-extrabold text-[#1F1F24] pointer-events-none">
+              <!-- Pill Progress Bar Soft Aqua & Teal -->
+              <div class="w-full h-7 rounded-full border border-[#E6E3DC] bg-[#EFECE6]/70 p-0.5 flex items-center relative overflow-hidden">
+                <div id="home-pill-progress" class="h-full rounded-full bg-[#A3E0DC] transition-all duration-500" style="width: 15%"></div>
+                <span id="hero-target-info" class="absolute inset-0 flex items-center justify-center text-[10px] font-extrabold text-[#1E293B] pointer-events-none">
                   0 dari 0 anggota lunas
                 </span>
               </div>
             </div>
 
-            <!-- 3-Column Bento Summary Grid -->
+            <!-- 3-Column Bento Summary Grid (Mint, Sky Blue, Lavender Pastel Tints) -->
             <div class="grid grid-cols-3 gap-2.5">
-              <!-- Card 1: Persentase -->
-              <div data-nav-target="setoran" class="btn-switch-tab rounded-2xl border border-[#2D2D34] bg-[#FBF9F5] p-3 flex flex-col justify-between cursor-pointer active:translate-y-[1px] transition">
+              <!-- Card 1: Persentase (Mint Tint) -->
+              <div data-nav-target="setoran" class="btn-switch-tab rounded-2xl border border-[#A3E0DC]/60 bg-[#DDF4F1] p-3 flex flex-col justify-between cursor-pointer shadow-soft active:scale-95 transition">
                 <div class="flex justify-end">
-                  <div class="w-6 h-6 rounded-full bg-[#F2A399]/40 flex items-center justify-center text-[#1F1F24]">
-                    <i data-lucide="percent" class="w-3.5 h-3.5" stroke-width="2"></i>
+                  <div class="w-7 h-7 rounded-xl bg-white/85 flex items-center justify-center text-[#14A39D]">
+                    <i data-lucide="percent" class="w-3.5 h-3.5" stroke-width="2.2"></i>
                   </div>
                 </div>
                 <div class="mt-2">
-                  <p id="hero-percent" class="text-xl font-extrabold text-[#1F1F24] leading-none">0%</p>
-                  <p class="text-[11px] font-medium text-[#7D7C84] mt-1">Terkumpul</p>
+                  <p id="hero-percent" class="text-xl font-extrabold text-[#1E293B] leading-none">0%</p>
+                  <p class="text-[11px] font-semibold text-[#475569] mt-1">Terkumpul</p>
                 </div>
               </div>
 
-              <!-- Card 2: Iuran Per Anggota -->
-              <div data-nav-target="setoran" class="btn-switch-tab rounded-2xl border border-[#2D2D34] bg-[#FBF9F5] p-3 flex flex-col justify-between cursor-pointer active:translate-y-[1px] transition">
+              <!-- Card 2: Iuran Per Anggota (Sky Blue Tint) -->
+              <div data-nav-target="setoran" class="btn-switch-tab rounded-2xl border border-[#4A90E2]/20 bg-[#E1EFFB] p-3 flex flex-col justify-between cursor-pointer shadow-soft active:scale-95 transition">
                 <div class="flex justify-end">
-                  <div class="w-6 h-6 rounded-full bg-[#B7D5C4]/60 flex items-center justify-center text-[#1F1F24]">
-                    <i data-lucide="wallet" class="w-3.5 h-3.5" stroke-width="2"></i>
+                  <div class="w-7 h-7 rounded-xl bg-white/85 flex items-center justify-center text-[#4A90E2]">
+                    <i data-lucide="wallet" class="w-3.5 h-3.5" stroke-width="2.2"></i>
                   </div>
                 </div>
                 <div class="mt-2">
-                  <p id="card-nominal-short" class="text-lg font-extrabold text-[#1F1F24] leading-none truncate">Rp 0</p>
-                  <p class="text-[11px] font-medium text-[#7D7C84] mt-1">Iuran/Org</p>
+                  <p id="card-nominal-short" class="text-lg font-extrabold text-[#1E293B] leading-none truncate">Rp 0</p>
+                  <p class="text-[11px] font-semibold text-[#475569] mt-1">Iuran/Org</p>
                 </div>
               </div>
 
-              <!-- Card 3: Kandidat Tersisa -->
-              <div data-nav-target="laporan" class="btn-switch-tab rounded-2xl border border-[#2D2D34] bg-[#FBF9F5] p-3 flex flex-col justify-between cursor-pointer active:translate-y-[1px] transition">
+              <!-- Card 3: Kandidat Tersisa (Lavender Tint) -->
+              <div data-nav-target="laporan" class="btn-switch-tab rounded-2xl border border-[#8B6CE8]/20 bg-[#ECE6FA] p-3 flex flex-col justify-between cursor-pointer shadow-soft active:scale-95 transition">
                 <div class="flex justify-end">
-                  <div class="w-6 h-6 rounded-full bg-[#C6B4DC]/60 flex items-center justify-center text-[#1F1F24]">
-                    <i data-lucide="users" class="w-3.5 h-3.5" stroke-width="2"></i>
+                  <div class="w-7 h-7 rounded-xl bg-white/85 flex items-center justify-center text-[#8B6CE8]">
+                    <i data-lucide="users" class="w-3.5 h-3.5" stroke-width="2.2"></i>
                   </div>
                 </div>
                 <div class="mt-2">
-                  <p id="home-remaining-count" class="text-xl font-extrabold text-[#1F1F24] leading-none">0</p>
-                  <p class="text-[11px] font-medium text-[#7D7C84] mt-1">Belum Menang</p>
+                  <p id="home-remaining-count" class="text-xl font-extrabold text-[#1E293B] leading-none">0</p>
+                  <p class="text-[11px] font-semibold text-[#475569] mt-1">Belum Menang</p>
                 </div>
               </div>
             </div>
 
             <!-- Kartu Pemenang Terakhir & Info Rekening -->
-            <div class="rounded-3xl border border-[#2D2D34] bg-[#FBF9F5] p-4 space-y-3">
+            <div class="rounded-3xl border border-[#E6E3DC] bg-white shadow-soft p-4 space-y-3">
               <div class="flex items-center justify-between">
-                <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#7D7C84]">INFORMASI GRUP</span>
-                <button data-nav-target="laporan" class="btn-switch-tab px-3 py-1 rounded-full border border-[#2D2D34] bg-[#C6B4DC]/40 text-[10px] font-extrabold uppercase text-[#1F1F24]">
-                  RIWAYAT
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#475569]">INFORMASI GRUP</span>
+                <button data-nav-target="laporan" class="btn-switch-tab px-3 py-1 rounded-full bg-[#EFECE6] hover:bg-[#DDF4F1] text-[10px] font-extrabold uppercase text-[#14A39D] transition">
+                  View All
                 </button>
               </div>
 
               <!-- Row Pemenang Terakhir -->
-              <div data-nav-target="laporan" class="btn-switch-tab p-3 rounded-2xl bg-[#C6B4DC]/30 border border-[#2D2D34] flex items-center justify-between gap-2 cursor-pointer">
+              <div data-nav-target="laporan" class="btn-switch-tab p-3 rounded-2xl bg-[#F7F6F2] hover:bg-[#ECE6FA]/50 border border-[#E6E3DC] flex items-center justify-between gap-2 cursor-pointer transition">
                 <div class="flex items-center gap-3 min-w-0 flex-1">
-                  <div class="w-9 h-9 rounded-full bg-[#FBF9F5] border border-[#2D2D34] flex items-center justify-center shrink-0">
-                    <i data-lucide="trophy" class="w-4 h-4 text-[#1F1F24]" stroke-width="1.75"></i>
+                  <div class="w-10 h-10 rounded-2xl bg-[#ECE6FA] text-[#8B6CE8] flex items-center justify-center shrink-0">
+                    <i data-lucide="trophy" class="w-4 h-4" stroke-width="2"></i>
                   </div>
                   <div class="min-w-0">
-                    <p class="text-[10px] font-bold uppercase text-[#7D7C84]">Pemenang Terakhir</p>
-                    <p id="card-last-winner" class="text-xs font-medium text-[#7D7C84] truncate">Belum ada pemenang</p>
+                    <p class="text-[10px] font-bold uppercase text-[#94A3B8]">Pemenang Terakhir</p>
+                    <p id="card-last-winner" class="text-xs font-medium text-[#94A3B8] truncate">Belum ada pemenang</p>
                   </div>
                 </div>
-                <i data-lucide="chevron-right" class="w-4 h-4 text-[#1F1F24] shrink-0"></i>
+                <i data-lucide="chevron-right" class="w-4 h-4 text-[#94A3B8] shrink-0"></i>
               </div>
 
               <!-- Row Rekening Bendahara -->
-              <div class="p-3 rounded-2xl bg-[#B7D5C4]/35 border border-[#2D2D34] flex items-center justify-between gap-2">
+              <div class="p-3 rounded-2xl bg-[#F7F6F2] border border-[#E6E3DC] flex items-center justify-between gap-2">
                 <div class="flex items-center gap-3 min-w-0 flex-1">
-                  <div class="w-9 h-9 rounded-full bg-[#FBF9F5] border border-[#2D2D34] flex items-center justify-center shrink-0">
-                    <i data-lucide="credit-card" class="w-4 h-4 text-[#1F1F24]" stroke-width="1.75"></i>
+                  <div class="w-10 h-10 rounded-2xl bg-[#DDF4F1] text-[#14A39D] flex items-center justify-center shrink-0">
+                    <i data-lucide="credit-card" class="w-4 h-4" stroke-width="2"></i>
                   </div>
                   <div class="min-w-0">
-                    <p class="text-[10px] font-bold uppercase text-[#7D7C84]">Rekening Setoran (<span id="card-nominal-iuran">Rp 0</span>)</p>
-                    <p id="info-rekening-title" class="text-xs font-medium text-[#7D7C84] truncate">Belum diatur</p>
+                    <p class="text-[10px] font-bold uppercase text-[#94A3B8]">Rekening Setoran (<span id="card-nominal-iuran">Rp 0</span>)</p>
+                    <p id="info-rekening-title" class="text-xs font-medium text-[#94A3B8] truncate">Belum diatur</p>
                   </div>
                 </div>
-                <button id="btn-copy-rekening" class="hidden px-3 py-1.5 rounded-full bg-[#F7C968] border border-[#2D2D34] text-[#1F1F24] text-[10px] font-extrabold uppercase shrink-0 active:translate-y-[1px] transition">
+                <button id="btn-copy-rekening" class="hidden px-3.5 py-1.5 rounded-full bg-[#14A39D] text-white text-[10px] font-bold uppercase shrink-0 shadow-tealGlow active:scale-95 transition">
                   Salin
                 </button>
               </div>
@@ -372,35 +380,35 @@
           <div id="tab-setoran" class="hidden space-y-4">
             <div class="flex items-center justify-between gap-2">
               <div>
-                <h3 class="text-lg font-extrabold text-[#1F1F24]">Checklist Setoran</h3>
-                <p class="text-xs font-medium text-[#7D7C84]">Putaran Ke-<span id="setoran-putaran-label">1</span></p>
+                <h3 class="text-lg font-extrabold text-[#1E293B]">Checklist Setoran</h3>
+                <p class="text-xs font-medium text-[#475569]">Putaran Ke-<span id="setoran-putaran-label">1</span></p>
               </div>
               <div class="flex items-center gap-1.5">
-                <button id="btn-download-excel-template" class="hidden px-3 py-2 rounded-full bg-[#B7D5C4] border border-[#2D2D34] text-[#1F1F24] text-[11px] font-extrabold flex items-center gap-1 active:translate-y-[1px] transition" title="Unduh Template Excel (.xlsx)">
+                <button id="btn-download-excel-template" class="hidden px-3 py-2 rounded-full bg-[#DDF4F1] border border-[#A3E0DC] text-[#14A39D] text-[11px] font-extrabold flex items-center gap-1 active:scale-95 transition" title="Unduh Template Excel (.xlsx)">
                   <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5" stroke-width="2"></i>
                   <span>Template</span>
                 </button>
-                <button id="btn-import-excel" class="hidden px-3 py-2 rounded-full bg-[#C6B4DC] border border-[#2D2D34] text-[#1F1F24] text-[11px] font-extrabold flex items-center gap-1 active:translate-y-[1px] transition" title="Import Data dari Excel (.xlsx/.xls)">
+                <button id="btn-import-excel" class="hidden px-3 py-2 rounded-full bg-[#E1EFFB] border border-[#4A90E2]/25 text-[#4A90E2] text-[11px] font-extrabold flex items-center gap-1 active:scale-95 transition" title="Import Data dari Excel (.xlsx/.xls)">
                   <i data-lucide="upload" class="w-3.5 h-3.5" stroke-width="2"></i>
                   <span>Import</span>
                 </button>
                 <input type="file" id="input-import-excel" accept=".xlsx,.xls,.csv" class="hidden" />
-                <button id="btn-add-member-top" class="hidden px-3 py-2 rounded-full bg-[#F7C968] border border-[#2D2D34] text-[#1F1F24] text-[11px] font-extrabold flex items-center gap-1 active:translate-y-[1px] transition">
+                <button id="btn-add-member-top" class="hidden px-3 py-2 rounded-full bg-[#14A39D] text-white shadow-tealGlow text-[11px] font-bold flex items-center gap-1 active:scale-95 transition">
                   <i data-lucide="user-plus" class="w-3.5 h-3.5" stroke-width="2"></i>
                   <span>Anggota</span>
                 </button>
               </div>
             </div>
 
-            <!-- Segmented Control Filter -->
-            <div class="grid grid-cols-3 gap-1.5 p-1 rounded-full bg-[#FBF9F5] border border-[#2D2D34]">
-              <button data-filter="ALL" id="filter-all" class="btn-setoran-filter py-1.5 rounded-full text-[11px] font-extrabold uppercase bg-[#B7D5C4] border border-[#2D2D34] text-[#1F1F24] transition">
+            <!-- Filter Pills (Teal Active Chip & Muted Cream Inactive) -->
+            <div class="grid grid-cols-3 gap-2">
+              <button data-filter="ALL" id="filter-all" class="btn-setoran-filter py-2 rounded-full text-[11px] font-bold uppercase bg-[#14A39D] text-white shadow-tealGlow transition">
                 Semua (<span id="count-all">0</span>)
               </button>
-              <button data-filter="LUNAS" id="filter-lunas" class="btn-setoran-filter py-1.5 rounded-full text-[11px] font-bold uppercase text-[#7D7C84] border border-transparent transition">
+              <button data-filter="LUNAS" id="filter-lunas" class="btn-setoran-filter py-2 rounded-full text-[11px] font-bold uppercase bg-[#EFECE6] text-[#475569] transition">
                 Lunas (<span id="count-lunas">0</span>)
               </button>
-              <button data-filter="BELUM" id="filter-belum" class="btn-setoran-filter py-1.5 rounded-full text-[11px] font-bold uppercase text-[#7D7C84] border border-transparent transition">
+              <button data-filter="BELUM" id="filter-belum" class="btn-setoran-filter py-2 rounded-full text-[11px] font-bold uppercase bg-[#EFECE6] text-[#475569] transition">
                 Belum (<span id="count-belum">0</span>)
               </button>
             </div>
@@ -411,7 +419,7 @@
             </div>
 
             <!-- Tombol Kocok Pemenang (Khusus Admin) -->
-            <button id="btn-admin-batch-action" class="hidden w-full py-3.5 rounded-full bg-[#F2A399] border border-[#2D2D34] shadow-crisp text-[#1F1F24] text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-2 active:translate-y-[1px] transition mt-2">
+            <button id="btn-admin-batch-action" class="hidden w-full py-3.5 rounded-full bg-[#14A39D] hover:bg-[#0F8580] shadow-tealGlow text-white text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 active:scale-[0.98] transition mt-2">
               <i data-lucide="sparkles" class="w-4 h-4" stroke-width="2"></i>
               <span>Mulai Kocok Pemenang Putaran Ini</span>
             </button>
@@ -420,48 +428,48 @@
           <!-- TAB 3: LAPORAN & RIWAYAT -->
           <div id="tab-laporan" class="hidden space-y-4">
             <div>
-              <h3 class="text-lg font-extrabold text-[#1F1F24]">Progres & Riwayat</h3>
-              <p class="text-xs font-medium text-[#7D7C84]">Transparansi putaran dan grafik pemenang</p>
+              <h3 class="text-lg font-extrabold text-[#1E293B]">Progres & Riwayat</h3>
+              <p class="text-xs font-medium text-[#475569]">Transparansi putaran dan grafik pemenang</p>
             </div>
 
             <!-- Progress Score Card + Pill Bar -->
-            <div class="p-4 rounded-3xl bg-[#FBF9F5] border border-[#2D2D34] space-y-3">
+            <div class="p-4 rounded-3xl bg-white border border-[#E6E3DC] shadow-soft space-y-3">
               <div class="flex items-center justify-between">
                 <div>
-                  <p class="text-[10px] font-extrabold uppercase tracking-wider text-[#7D7C84]">Progres Putaran Arisan</p>
+                  <p class="text-[10px] font-extrabold uppercase tracking-wider text-[#94A3B8]">Progres Putaran Arisan</p>
                   <div class="flex items-baseline gap-2 mt-0.5">
-                    <span id="progress-score-number" class="text-3xl font-extrabold text-[#1F1F24]">0/0</span>
-                    <span class="text-xs font-bold text-[#7D7C84]">Putaran Selesai</span>
+                    <span id="progress-score-number" class="text-3xl font-extrabold text-[#1E293B]">0/0</span>
+                    <span class="text-xs font-semibold text-[#475569]">Putaran Selesai</span>
                   </div>
                 </div>
-                <span class="px-3 py-1 rounded-full bg-[#C6B4DC] border border-[#2D2D34] text-[10px] font-extrabold uppercase text-[#1F1F24]">
+                <span class="px-3 py-1 rounded-full bg-[#DDF4F1] text-[10px] font-extrabold uppercase text-[#14A39D]">
                   <span id="remaining-candidates-badge">0</span> TERSISA
                 </span>
               </div>
 
               <!-- Pill Progress Bar -->
-              <div class="w-full h-5 rounded-full border border-[#2D2D34] bg-[#FBF9F5] p-0.5 overflow-hidden">
-                <div id="progress-bar-fill" class="h-full rounded-full bg-[#C6B4DC] border-r border-[#2D2D34] transition-all duration-500" style="width: 10%"></div>
+              <div class="w-full h-4 rounded-full bg-[#EFECE6] p-0.5 overflow-hidden">
+                <div id="progress-bar-fill" class="h-full rounded-full bg-[#14A39D] transition-all duration-500" style="width: 10%"></div>
               </div>
-              <p id="remaining-candidates-text" class="text-[11px] font-medium text-[#7D7C84]">
+              <p id="remaining-candidates-text" class="text-[11px] font-medium text-[#475569]">
                 0 anggota belum mendapat giliran
               </p>
             </div>
 
-            <!-- Grafik Batang Kapsul Vertikal -->
-            <div class="p-4 rounded-3xl bg-[#FBF9F5] border border-[#2D2D34] space-y-3">
+            <!-- Grafik Batang Kapsul Vertikal (Referensi Weekly Activity Chart: Soft Aqua #A3E0DC & Active Teal #14A39D) -->
+            <div class="p-4 rounded-3xl bg-white border border-[#E6E3DC] shadow-soft space-y-3">
               <div class="flex items-center justify-between">
-                <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#7D7C84]">GRAFIK DANA PER PUTARAN</span>
-                <span class="px-3 py-0.5 rounded-full border border-[#2D2D34] text-[10px] font-extrabold text-[#1F1F24]">PER PUTARAN</span>
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#1E293B]">GRAFIK DANA PER PUTARAN</span>
+                <span class="px-3 py-1 rounded-full bg-[#DDF4F1] text-[10px] font-bold text-[#14A39D]">PER PUTARAN</span>
               </div>
-              <div id="capsule-chart-container" class="relative h-36 pt-4 pb-1 flex items-end justify-around gap-2 border-b border-[#DEDAD2]">
-                <div class="absolute inset-x-0 top-1/2 border-t border-dashed border-[#DEDAD2] pointer-events-none"></div>
+              <div id="capsule-chart-container" class="relative h-36 pt-5 pb-1 flex items-end justify-around gap-2 border-b border-[#E6E3DC]">
+                <div class="absolute inset-x-0 top-1/2 border-t border-dashed border-[#E6E3DC] pointer-events-none"></div>
               </div>
             </div>
 
             <!-- Daftar Riwayat Pemenang -->
             <div>
-              <h4 class="text-xs font-extrabold uppercase tracking-wider text-[#1F1F24] mb-2.5">Daftar Pemenang Per Putaran</h4>
+              <h4 class="text-xs font-extrabold uppercase tracking-wider text-[#1E293B] mb-2.5">Daftar Pemenang Per Putaran</h4>
               <div id="winners-list-container" class="space-y-2.5">
                 <!-- Di-render dinamis oleh JS -->
               </div>
@@ -471,79 +479,79 @@
           <!-- TAB 4: PROFIL & PENGATURAN (PROFILE) -->
           <div id="tab-profil" class="hidden space-y-4">
             <!-- Profile Card -->
-            <div class="p-4 rounded-3xl bg-[#C6B4DC]/35 border border-[#2D2D34] flex items-center gap-4">
-              <div class="w-14 h-14 rounded-2xl bg-[#F7C968] border border-[#2D2D34] text-[#1F1F24] flex items-center justify-center text-xl font-extrabold shrink-0">
+            <div class="p-4 rounded-3xl bg-white border border-[#E6E3DC] shadow-soft flex items-center gap-4">
+              <div class="w-14 h-14 rounded-2xl bg-[#DDF4F1] text-[#14A39D] flex items-center justify-center text-xl font-extrabold shrink-0">
                 <span id="profile-avatar-initial">A</span>
               </div>
               <div>
-                <span id="profile-role-badge" class="inline-block px-2.5 py-0.5 rounded-full bg-[#FBF9F5] border border-[#2D2D34] text-[#1F1F24] text-[10px] font-extrabold uppercase tracking-wider mb-1">
+                <span id="profile-role-badge" class="inline-block px-3 py-0.5 rounded-full bg-[#14A39D] text-white text-[10px] font-extrabold uppercase tracking-wider mb-1">
                   Admin
                 </span>
-                <h3 id="profile-full-name" class="text-base font-extrabold text-[#1F1F24]">Admin OPS</h3>
-                <p id="profile-username-text" class="text-xs font-medium text-[#7D7C84]">@admin • Aktif</p>
+                <h3 id="profile-full-name" class="text-base font-extrabold text-[#1E293B]">Admin OPS</h3>
+                <p id="profile-username-text" class="text-xs font-medium text-[#94A3B8]">@admin • Aktif</p>
               </div>
             </div>
 
             <!-- Pengaturan Arisan (Form Edit Khusus Admin/Superadmin) -->
-            <div id="admin-settings-card" class="hidden p-4 rounded-3xl bg-[#FBF9F5] border border-[#2D2D34] space-y-3">
-              <h4 class="text-xs font-extrabold uppercase tracking-wider text-[#1F1F24] flex items-center gap-2">
-                <i data-lucide="settings" class="w-4 h-4 text-[#1F1F24]" stroke-width="1.75"></i>
+            <div id="admin-settings-card" class="hidden p-4 rounded-3xl bg-white border border-[#E6E3DC] shadow-soft space-y-3">
+              <h4 class="text-xs font-extrabold uppercase tracking-wider text-[#1E293B] flex items-center gap-2">
+                <i data-lucide="settings" class="w-4 h-4 text-[#14A39D]" stroke-width="2"></i>
                 Pengaturan Grup Arisan
               </h4>
               <div>
                 <div class="flex items-center justify-between mb-1">
-                  <label class="block text-[11px] font-bold text-[#1F1F24]">Nama Grup Arisan</label>
-                  <span id="lock-nama-grup-badge" class="hidden text-[10px] font-bold text-[#1F1F24] bg-[#F7C968] px-2 py-0.5 rounded-full border border-[#2D2D34] flex items-center gap-1">
+                  <label class="block text-[11px] font-bold text-[#475569]">Nama Grup Arisan</label>
+                  <span id="lock-nama-grup-badge" class="hidden text-[10px] font-bold text-[#E86F5C] bg-[#FCE7E2] px-2.5 py-0.5 rounded-full flex items-center gap-1">
                     <i data-lucide="lock" class="w-3 h-3"></i> Superadmin
                   </span>
                 </div>
-                <input type="text" id="set-nama-grup" class="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF9F5] border border-[#2D2D34] text-xs font-bold text-[#1F1F24] disabled:bg-[#F5EFE6] disabled:text-[#7D7C84] disabled:cursor-not-allowed" />
+                <input type="text" id="set-nama-grup" class="w-full px-3.5 py-2.5 rounded-xl bg-[#EFECE6]/70 border border-[#E6E3DC] text-xs font-bold text-[#1E293B] focus:outline-none focus:bg-white focus:border-[#14A39D] disabled:opacity-60 disabled:cursor-not-allowed" />
               </div>
               <div class="grid grid-cols-2 gap-2.5">
                 <div>
-                  <label class="block text-[11px] font-bold text-[#1F1F24] mb-1">Nominal Iuran (Rp)</label>
-                  <input type="number" id="set-nominal" class="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF9F5] border border-[#2D2D34] text-xs font-bold text-[#1F1F24]" />
+                  <label class="block text-[11px] font-bold text-[#475569] mb-1">Nominal Iuran (Rp)</label>
+                  <input type="number" id="set-nominal" class="w-full px-3.5 py-2.5 rounded-xl bg-[#EFECE6]/70 border border-[#E6E3DC] text-xs font-bold text-[#1E293B] focus:outline-none focus:bg-white focus:border-[#14A39D]" />
                 </div>
                 <div>
-                  <label class="block text-[11px] font-bold text-[#1F1F24] mb-1">Jadwal Undian</label>
-                  <input type="text" id="set-jadwal" class="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF9F5] border border-[#2D2D34] text-xs font-bold text-[#1F1F24]" />
+                  <label class="block text-[11px] font-bold text-[#475569] mb-1">Jadwal Undian</label>
+                  <input type="text" id="set-jadwal" class="w-full px-3.5 py-2.5 rounded-xl bg-[#EFECE6]/70 border border-[#E6E3DC] text-xs font-bold text-[#1E293B] focus:outline-none focus:bg-white focus:border-[#14A39D]" />
                 </div>
               </div>
               <div>
-                <label class="block text-[11px] font-bold text-[#1F1F24] mb-1">Info Rekening / E-Wallet</label>
-                <input type="text" id="set-rekening" class="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF9F5] border border-[#2D2D34] text-xs font-bold text-[#1F1F24]" />
+                <label class="block text-[11px] font-bold text-[#475569] mb-1">Info Rekening / E-Wallet</label>
+                <input type="text" id="set-rekening" class="w-full px-3.5 py-2.5 rounded-xl bg-[#EFECE6]/70 border border-[#E6E3DC] text-xs font-bold text-[#1E293B] focus:outline-none focus:bg-white focus:border-[#14A39D]" />
               </div>
-              <button id="btn-save-settings" class="w-full py-2.5 rounded-full bg-[#B7D5C4] border border-[#2D2D34] shadow-crisp text-[#1F1F24] text-xs font-extrabold uppercase tracking-wider active:translate-y-[1px] transition">
+              <button id="btn-save-settings" class="w-full py-3 rounded-full bg-[#14A39D] hover:bg-[#0F8580] shadow-tealGlow text-white text-xs font-bold uppercase tracking-wider active:scale-[0.98] transition">
                 Simpan Perubahan
               </button>
             </div>
 
             <!-- Panel Kontrol Eksklusif Superadmin -->
-            <div id="superadmin-panel-card" class="hidden p-4 rounded-3xl bg-[#C6B4DC]/30 border border-[#2D2D34] space-y-3.5">
+            <div id="superadmin-panel-card" class="hidden p-4 rounded-3xl bg-white border border-[#E6E3DC] shadow-soft space-y-3.5">
               <div class="flex items-center justify-between">
-                <h4 class="text-xs font-extrabold uppercase tracking-wider text-[#1F1F24] flex items-center gap-1.5">
-                  <i data-lucide="shield-check" class="w-4 h-4 text-[#1F1F24]" stroke-width="2"></i>
+                <h4 class="text-xs font-extrabold uppercase tracking-wider text-[#1E293B] flex items-center gap-1.5">
+                  <i data-lucide="shield-check" class="w-4 h-4 text-[#14A39D]" stroke-width="2"></i>
                   Kontrol Superadmin & Status Undian
                 </h4>
-                <span class="px-2.5 py-0.5 rounded-full bg-[#1F1F24] text-[#FBF9F5] text-[10px] font-bold">Full Access</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-[#DDF4F1] text-[#14A39D] text-[10px] font-extrabold">Full Access</span>
               </div>
 
               <!-- Pengaturan Perpindahan Putaran (PUT) -->
-              <div class="p-3 rounded-2xl bg-[#FBF9F5] border border-[#2D2D34] space-y-2">
+              <div class="p-3.5 rounded-2xl bg-[#F7F6F2] border border-[#E6E3DC] space-y-2">
                 <div class="flex items-center justify-between">
-                  <p class="text-[11px] font-extrabold text-[#1F1F24]">Atur Perpindahan Putaran (PUT)</p>
-                  <span class="px-2 py-0.5 rounded-full bg-[#F7C968] border border-[#2D2D34] text-[10px] font-extrabold text-[#1F1F24]">Aktif: PUT #<span id="sa-current-putaran-badge">1</span></span>
+                  <p class="text-[11px] font-extrabold text-[#1E293B]">Atur Perpindahan Putaran (PUT)</p>
+                  <span class="px-2.5 py-0.5 rounded-full bg-[#14A39D] text-white text-[10px] font-extrabold">Aktif: PUT #<span id="sa-current-putaran-badge">1</span></span>
                 </div>
-                <p class="text-[10px] text-[#4A4A52]">Pindahkan putaran arisan secara manual atau klik langsung nomor PUT di bilah atas.</p>
+                <p class="text-[10px] text-[#475569]">Pindahkan putaran arisan secara manual atau klik langsung nomor PUT di bilah atas.</p>
                 <div class="flex items-center gap-2">
-                  <button type="button" id="btn-sa-prev-putaran" class="w-9 h-9 rounded-full bg-[#FBF9F5] hover:bg-[#F7C968] border border-[#2D2D34] text-[#1F1F24] flex items-center justify-center shrink-0 active:translate-y-[1px] transition" title="Mundurkan 1 Putaran">
+                  <button type="button" id="btn-sa-prev-putaran" class="w-9 h-9 rounded-full bg-white hover:bg-[#DDF4F1] border border-[#E6E3DC] text-[#1E293B] flex items-center justify-center shrink-0 active:scale-95 transition" title="Mundurkan 1 Putaran">
                     <i data-lucide="chevron-left" class="w-4 h-4" stroke-width="2"></i>
                   </button>
-                  <input type="number" id="sa-input-putaran" min="1" value="1" class="w-full px-3 py-2 rounded-xl bg-[#FBF9F5] border border-[#2D2D34] text-xs font-extrabold text-center text-[#1F1F24]" />
-                  <button type="button" id="btn-sa-next-putaran" class="w-9 h-9 rounded-full bg-[#FBF9F5] hover:bg-[#F7C968] border border-[#2D2D34] text-[#1F1F24] flex items-center justify-center shrink-0 active:translate-y-[1px] transition" title="Majukan 1 Putaran">
+                  <input type="number" id="sa-input-putaran" min="1" value="1" class="w-full px-3 py-2 rounded-xl bg-white border border-[#E6E3DC] text-xs font-extrabold text-center text-[#1E293B]" />
+                  <button type="button" id="btn-sa-next-putaran" class="w-9 h-9 rounded-full bg-white hover:bg-[#DDF4F1] border border-[#E6E3DC] text-[#1E293B] flex items-center justify-center shrink-0 active:scale-95 transition" title="Majukan 1 Putaran">
                     <i data-lucide="chevron-right" class="w-4 h-4" stroke-width="2"></i>
                   </button>
-                  <button type="button" id="btn-sa-set-putaran" class="px-3.5 py-2 rounded-full bg-[#B7D5C4] border border-[#2D2D34] text-[#1F1F24] text-[11px] font-extrabold uppercase shrink-0 active:translate-y-[1px] transition">
+                  <button type="button" id="btn-sa-set-putaran" class="px-3.5 py-2 rounded-full bg-[#14A39D] text-white text-[11px] font-bold uppercase shrink-0 shadow-tealGlow active:scale-95 transition">
                     Pindah
                   </button>
                 </div>
@@ -551,18 +559,18 @@
 
               <!-- Kelola Role, Status Menang & Hapus Anggota -->
               <div>
-                <p class="text-[11px] font-bold text-[#1F1F24] mb-1">Manajemen Hak Akses & Status Pemenang</p>
-                <p class="text-[10px] text-[#4A4A52] mb-2">Tandai anggota menjadi <span class="font-bold">Sudah Menang</span> agar namanya tidak tampil di roda kocokan.</p>
+                <p class="text-[11px] font-bold text-[#1E293B] mb-1">Manajemen Hak Akses & Status Pemenang</p>
+                <p class="text-[10px] text-[#475569] mb-2">Tandai anggota menjadi <span class="font-bold text-[#14A39D]">Sudah Menang</span> agar namanya tidak tampil di roda kocokan.</p>
                 <div id="superadmin-members-list" class="space-y-2 max-h-64 overflow-y-auto no-scrollbar">
                   <!-- Di-render dinamis oleh JS -->
                 </div>
               </div>
 
               <!-- Reset Siklus Putaran Arisan -->
-              <div class="pt-3 border-t border-[#2D2D34]/30">
-                <p class="text-[11px] font-bold text-[#1F1F24] mb-1">Reset Siklus Arisan</p>
-                <p class="text-[10px] text-[#4A4A52] mb-2.5">Kembalikan putaran ke #1 dan reset status menang semua anggota.</p>
-                <button id="btn-reset-cycle" class="w-full py-2.5 rounded-full bg-[#1F1F24] text-[#FBF9F5] border border-[#2D2D34] text-xs font-extrabold uppercase tracking-wider active:translate-y-[1px] transition flex items-center justify-center gap-1.5">
+              <div class="pt-3 border-t border-[#E6E3DC]">
+                <p class="text-[11px] font-bold text-[#1E293B] mb-1">Reset Siklus Arisan</p>
+                <p class="text-[10px] text-[#475569] mb-2.5">Kembalikan putaran ke #1 dan reset status menang semua anggota.</p>
+                <button id="btn-reset-cycle" class="w-full py-2.5 rounded-full bg-[#FCE7E2] hover:bg-[#f9d7cf] text-[#E86F5C] text-xs font-extrabold uppercase tracking-wider active:scale-[0.98] transition flex items-center justify-center gap-1.5">
                   <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
                   <span id="btn-reset-cycle-label">Reset Putaran ke #1</span>
                 </button>
@@ -571,69 +579,69 @@
 
             <!-- Menu Bantuan & PWA -->
             <div class="space-y-2.5">
-              <button id="btn-manual-pwa" class="w-full p-3.5 rounded-2xl bg-[#FBF9F5] border border-[#2D2D34] flex items-center justify-between text-left active:translate-y-[1px] transition">
+              <button id="btn-manual-pwa" class="w-full p-3.5 rounded-2xl bg-white border border-[#E6E3DC] shadow-soft flex items-center justify-between text-left active:scale-[0.99] transition">
                 <div class="flex items-center gap-3">
-                  <div class="w-9 h-9 rounded-full bg-[#C6B4DC] border border-[#2D2D34] text-[#1F1F24] flex items-center justify-center">
-                    <i data-lucide="smartphone" class="w-4 h-4" stroke-width="1.75"></i>
+                  <div class="w-10 h-10 rounded-2xl bg-[#E1EFFB] text-[#4A90E2] flex items-center justify-center">
+                    <i data-lucide="smartphone" class="w-4 h-4" stroke-width="2"></i>
                   </div>
                   <div>
-                    <p class="text-xs font-extrabold text-[#1F1F24]">Install Aplikasi (PWA)</p>
-                    <p class="text-[11px] text-[#7D7C84]">Pasang di layar utama Android / iOS / PC</p>
+                    <p class="text-xs font-extrabold text-[#1E293B]">Install Aplikasi (PWA)</p>
+                    <p class="text-[11px] text-[#94A3B8]">Pasang di layar utama Android / iOS / PC</p>
                   </div>
                 </div>
-                <i data-lucide="chevron-right" class="w-4 h-4 text-[#1F1F24]"></i>
+                <i data-lucide="chevron-right" class="w-4 h-4 text-[#94A3B8]"></i>
               </button>
 
-              <button id="btn-logout-user" class="w-full p-3.5 rounded-2xl bg-[#F2A399]/35 border border-[#2D2D34] flex items-center justify-between text-left active:translate-y-[1px] transition">
+              <button id="btn-logout-user" class="w-full p-3.5 rounded-2xl bg-white border border-[#E6E3DC] shadow-soft flex items-center justify-between text-left active:scale-[0.99] transition">
                 <div class="flex items-center gap-3">
-                  <div class="w-9 h-9 rounded-full bg-[#F2A399] border border-[#2D2D34] text-[#1F1F24] flex items-center justify-center">
-                    <i data-lucide="log-out" class="w-4 h-4" stroke-width="1.75"></i>
+                  <div class="w-10 h-10 rounded-2xl bg-[#FCE7E2] text-[#E86F5C] flex items-center justify-center">
+                    <i data-lucide="log-out" class="w-4 h-4" stroke-width="2"></i>
                   </div>
                   <div>
-                    <p class="text-xs font-extrabold text-[#1F1F24]">Keluar Akun</p>
-                    <p class="text-[11px] text-[#4A4A52]">Akhiri sesi login saat ini</p>
+                    <p class="text-xs font-extrabold text-[#1E293B]">Keluar Akun</p>
+                    <p class="text-[11px] text-[#94A3B8]">Akhiri sesi login saat ini</p>
                   </div>
                 </div>
-                <i data-lucide="chevron-right" class="w-4 h-4 text-[#1F1F24]"></i>
+                <i data-lucide="chevron-right" class="w-4 h-4 text-[#94A3B8]"></i>
               </button>
             </div>
           </div>
 
         </main>
 
-        <!-- BOTTOM NAVIGATION BAR (Kapsul Honey Mustard #F7C968 - Posisi 4 Tab + 1 Center FAB Tetap 100%) -->
-        <nav class="fixed bottom-3 left-1/2 -translate-x-1/2 w-[92%] max-w-[410px] rounded-full bg-[#F7C968] border border-[#2D2D34] shadow-crisp px-4 py-2 flex items-center justify-between z-30">
-          <button data-nav-target="home" id="nav-home" class="btn-switch-tab flex flex-col items-center gap-0.5 py-0.5 px-2 text-[#1F1F24] transition">
-            <span class="nav-indicator w-7 h-7 rounded-full bg-[#1F1F24] text-[#FBF9F5] flex items-center justify-center">
-              <i data-lucide="home" class="w-4 h-4" stroke-width="1.75"></i>
+        <!-- BOTTOM NAVIGATION BAR (White Surface + Teal Active & Center Teal FAB - Posisi Tetap 100%) -->
+        <nav class="fixed bottom-3 left-1/2 -translate-x-1/2 w-[92%] max-w-[410px] rounded-full bg-white/95 backdrop-blur-md border border-[#E6E3DC] shadow-softLg px-4 py-2 flex items-center justify-between z-30">
+          <button data-nav-target="home" id="nav-home" class="btn-switch-tab flex flex-col items-center gap-0.5 py-0.5 px-2 text-[#14A39D] transition">
+            <span class="nav-indicator w-7 h-7 rounded-full bg-[#DDF4F1] text-[#14A39D] flex items-center justify-center">
+              <i data-lucide="home" class="w-4 h-4" stroke-width="2"></i>
             </span>
             <span class="text-[9px] font-extrabold uppercase tracking-wider">Beranda</span>
           </button>
 
-          <button data-nav-target="setoran" id="nav-setoran" class="btn-switch-tab flex flex-col items-center gap-0.5 py-0.5 px-2 text-[#1F1F24]/70 transition">
+          <button data-nav-target="setoran" id="nav-setoran" class="btn-switch-tab flex flex-col items-center gap-0.5 py-0.5 px-2 text-[#94A3B8] transition">
             <span class="nav-indicator w-7 h-7 rounded-full flex items-center justify-center">
-              <i data-lucide="clipboard-check" class="w-4 h-4" stroke-width="1.75"></i>
+              <i data-lucide="clipboard-check" class="w-4 h-4" stroke-width="2"></i>
             </span>
             <span class="text-[9px] font-bold uppercase tracking-wider">Setoran</span>
           </button>
 
-          <!-- Center Prominent FAB (Posisi Tengah Tetap Sama) -->
+          <!-- Center Prominent FAB (Posisi Tengah Tetap Sama - Teal #14A39D) -->
           <button id="center-fab-btn"
-            class="w-12 h-12 -mt-6 rounded-full bg-[#1F1F24] text-[#F7C968] border-2 border-[#2D2D34] shadow-crisp flex items-center justify-center active:scale-95 transition"
+            class="w-12 h-12 -mt-6 rounded-full bg-[#14A39D] hover:bg-[#0F8580] text-white border-4 border-[#F7F6F2] shadow-tealGlow flex items-center justify-center active:scale-95 transition"
             title="Kocok Arisan / Kartu Status">
-            <i data-lucide="sparkles" id="center-fab-icon" class="w-5 h-5" stroke-width="2"></i>
+            <i data-lucide="sparkles" id="center-fab-icon" class="w-5 h-5" stroke-width="2.2"></i>
           </button>
 
-          <button data-nav-target="laporan" id="nav-laporan" class="btn-switch-tab flex flex-col items-center gap-0.5 py-0.5 px-2 text-[#1F1F24]/70 transition">
+          <button data-nav-target="laporan" id="nav-laporan" class="btn-switch-tab flex flex-col items-center gap-0.5 py-0.5 px-2 text-[#94A3B8] transition">
             <span class="nav-indicator w-7 h-7 rounded-full flex items-center justify-center">
-              <i data-lucide="bar-chart-3" class="w-4 h-4" stroke-width="1.75"></i>
+              <i data-lucide="bar-chart-3" class="w-4 h-4" stroke-width="2"></i>
             </span>
             <span class="text-[9px] font-bold uppercase tracking-wider">Riwayat</span>
           </button>
 
-          <button data-nav-target="profil" id="nav-profil" class="btn-switch-tab flex flex-col items-center gap-0.5 py-0.5 px-2 text-[#1F1F24]/70 transition">
+          <button data-nav-target="profil" id="nav-profil" class="btn-switch-tab flex flex-col items-center gap-0.5 py-0.5 px-2 text-[#94A3B8] transition">
             <span class="nav-indicator w-7 h-7 rounded-full flex items-center justify-center">
-              <i data-lucide="user" class="w-4 h-4" stroke-width="1.75"></i>
+              <i data-lucide="user" class="w-4 h-4" stroke-width="2"></i>
             </span>
             <span class="text-[9px] font-bold uppercase tracking-wider">Profil</span>
           </button>
@@ -641,29 +649,29 @@
       </div>
 
       <!-- ================= MODAL KOCOK ARISAN (SPINNING WHEEL) ================= -->
-      <div id="modal-kocok" class="hidden fixed inset-0 z-[1000000] bg-[#1F1F24]/50 flex items-end sm:items-center justify-center p-4">
-        <div class="w-full max-w-md bg-[#FBF9F5] border-2 border-[#2D2D34] rounded-3xl p-5 shadow-crispLg space-y-4">
+      <div id="modal-kocok" class="hidden fixed inset-0 z-[1000000] bg-[#1E293B]/45 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
+        <div class="w-full max-w-md bg-white border border-[#E6E3DC] rounded-3xl p-5 shadow-softLg space-y-4">
           <div class="flex items-center justify-between">
             <div>
-              <span class="text-[10px] font-extrabold uppercase tracking-widest text-[#1F1F24] bg-[#F2A399] px-2.5 py-0.5 rounded-full border border-[#2D2D34]">Undian Putaran Ke-<span id="modal-kocok-putaran">1</span></span>
-              <h3 class="text-lg font-extrabold text-[#1F1F24] mt-1">Kocok Pemenang Arisan</h3>
+              <span class="text-[10px] font-extrabold uppercase tracking-widest text-[#14A39D] bg-[#DDF4F1] px-3 py-1 rounded-full">Undian Putaran Ke-<span id="modal-kocok-putaran">1</span></span>
+              <h3 class="text-lg font-extrabold text-[#1E293B] mt-1.5">Kocok Pemenang Arisan</h3>
             </div>
-            <button data-close-modal="modal-kocok" class="btn-close-modal w-8 h-8 rounded-full bg-[#F7C968] border border-[#2D2D34] text-[#1F1F24] flex items-center justify-center">
+            <button data-close-modal="modal-kocok" class="btn-close-modal w-8 h-8 rounded-full bg-[#EFECE6] hover:bg-[#FCE7E2] text-[#475569] hover:text-[#E86F5C] flex items-center justify-center transition">
               <i data-lucide="x" class="w-4 h-4" stroke-width="2"></i>
             </button>
           </div>
 
           <!-- Info Hadiah & Hasil -->
-          <div class="flex items-center justify-between px-4 py-2.5 rounded-2xl bg-[#B7D5C4]/40 border border-[#2D2D34]">
-            <span id="kocok-hadiah-text" class="text-xs font-extrabold text-[#1F1F24]">Total Hadiah: Rp 0</span>
-            <span id="kocok-rolling-name" class="text-xs font-extrabold text-[#1F1F24] truncate max-w-[160px]">Siap Diputar</span>
+          <div class="flex items-center justify-between px-4 py-2.5 rounded-2xl bg-[#DDF4F1]/70 border border-[#A3E0DC]">
+            <span id="kocok-hadiah-text" class="text-xs font-extrabold text-[#1E293B]">Total Hadiah: Rp 0</span>
+            <span id="kocok-rolling-name" class="text-xs font-extrabold text-[#14A39D] truncate max-w-[160px]">Siap Diputar</span>
           </div>
 
           <!-- Ringkasan Pemenang Sebelumnya (Dikecualikan dari Roda Undian) -->
-          <div id="kocok-excluded-winners-box" class="hidden px-3.5 py-2.5 rounded-2xl bg-[#C6B4DC]/30 border border-[#2D2D34] space-y-1.5">
+          <div id="kocok-excluded-winners-box" class="hidden px-3.5 py-2.5 rounded-2xl bg-[#F7F6F2] border border-[#E6E3DC] space-y-1.5">
             <div class="flex items-center justify-between">
-              <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#1F1F24]">Sudah Menang (Tidak Ikut Undian):</span>
-              <span id="kocok-excluded-count" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#FBF9F5] border border-[#2D2D34] text-[#1F1F24]">0</span>
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#475569]">Sudah Menang (Tidak Ikut Undian):</span>
+              <span id="kocok-excluded-count" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#ECE6FA] text-[#8B6CE8]">0</span>
             </div>
             <div id="kocok-excluded-list" class="flex flex-wrap gap-1.5 max-h-16 overflow-y-auto no-scrollbar"></div>
           </div>
@@ -679,15 +687,15 @@
                   <path id="topArcPath" d="M 55,150 A 95,95 0 0,1 245,150" />
                   <path id="bottomArcPath" d="M 48,150 A 102,102 0 0,0 252,150" />
                   <filter id="wheelTextShadow" x="-20%" y="-20%" width="140%" height="140%">
-                    <feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#1F1F24" flood-opacity="0.85" />
+                    <feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#1E293B" flood-opacity="0.85" />
                   </filter>
                 </defs>
-                <text fill="#FBF9F5" font-size="17" font-weight="800" letter-spacing="0.5" filter="url(#wheelTextShadow)">
+                <text fill="#FFFFFF" font-size="17" font-weight="800" letter-spacing="0.5" filter="url(#wheelTextShadow)">
                   <textPath href="#topArcPath" startOffset="50%" text-anchor="middle">
                     Klik untuk memutar
                   </textPath>
                 </text>
-                <text fill="#FBF9F5" font-size="15" font-weight="800" letter-spacing="0.3" filter="url(#wheelTextShadow)">
+                <text fill="#FFFFFF" font-size="15" font-weight="800" letter-spacing="0.3" filter="url(#wheelTextShadow)">
                   <textPath href="#bottomArcPath" startOffset="50%" text-anchor="middle">
                     atau tekan ctrl+enter
                   </textPath>
@@ -695,29 +703,29 @@
               </svg>
 
               <!-- Lingkaran Putih Tengah -->
-              <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-14 h-14 rounded-full bg-[#FBF9F5] border-2 border-[#2D2D34] pointer-events-none flex items-center justify-center">
-                <div class="w-3.5 h-3.5 rounded-full bg-[#F7C968] border border-[#2D2D34]"></div>
+              <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-14 h-14 rounded-full bg-white border-2 border-[#E6E3DC] shadow-soft pointer-events-none flex items-center justify-center">
+                <div class="w-4 h-4 rounded-full bg-[#14A39D]"></div>
               </div>
 
               <!-- Jarum Penunjuk Segitiga di Kanan -->
               <div class="absolute top-1/2 -right-3 -translate-y-1/2 pointer-events-none z-10">
                 <svg width="34" height="34" viewBox="0 0 36 36">
-                  <polygon points="2,18 32,4 27,18 32,32" fill="#F7C968" stroke="#2D2D34" stroke-width="2" stroke-linejoin="round" />
+                  <polygon points="2,18 32,4 27,18 32,32" fill="#E86F5C" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round" />
                 </svg>
               </div>
             </div>
           </div>
 
           <div id="kocok-actions-area" class="space-y-2">
-            <button id="btn-start-spin" class="w-full py-3.5 rounded-full bg-[#F7C968] border border-[#2D2D34] shadow-crisp text-[#1F1F24] text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-2 active:translate-y-[1px] transition">
+            <button id="btn-start-spin" class="w-full py-3.5 rounded-full bg-[#14A39D] hover:bg-[#0F8580] shadow-tealGlow text-white text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 active:scale-[0.98] transition">
               <i data-lucide="play" class="w-4 h-4" stroke-width="2"></i>
               <span>Putar Roda Undian (Ctrl + Enter)</span>
             </button>
-            <button id="btn-confirm-winner" class="hidden w-full py-3.5 rounded-full bg-[#B7D5C4] border border-[#2D2D34] shadow-crisp text-[#1F1F24] text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-2 active:translate-y-[1px] transition">
+            <button id="btn-confirm-winner" class="hidden w-full py-3.5 rounded-full bg-[#14A39D] hover:bg-[#0F8580] shadow-tealGlow text-white text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 active:scale-[0.98] transition">
               <i data-lucide="check" class="w-4 h-4" stroke-width="2"></i>
               <span>Sah-kan Pemenang & Lanjut Putaran</span>
             </button>
-            <button id="btn-cancel-winner" class="hidden w-full py-3 rounded-full bg-[#F2A399]/50 hover:bg-[#F2A399] text-[#1F1F24] border border-[#2D2D34] text-xs font-bold flex items-center justify-center gap-2 active:translate-y-[1px] transition">
+            <button id="btn-cancel-winner" class="hidden w-full py-3 rounded-full bg-[#FCE7E2] hover:bg-[#f9d7cf] text-[#E86F5C] text-xs font-bold flex items-center justify-center gap-2 active:scale-[0.98] transition">
               <i data-lucide="user-x" class="w-4 h-4" stroke-width="2"></i>
               <span>Tidak Hadir Kumpul • Batalkan & Kocok Ulang</span>
             </button>
@@ -726,45 +734,45 @@
       </div>
 
       <!-- ================= MODAL TAMBAH ANGGOTA (ADMIN / SUPERADMIN) ================= -->
-      <div id="modal-add-member" class="hidden fixed inset-0 z-[1000000] bg-[#1F1F24]/50 flex items-end sm:items-center justify-center p-4">
-        <div class="w-full max-w-md bg-[#FBF9F5] border-2 border-[#2D2D34] rounded-3xl p-6 shadow-crispLg space-y-4">
+      <div id="modal-add-member" class="hidden fixed inset-0 z-[1000000] bg-[#1E293B]/45 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
+        <div class="w-full max-w-md bg-white border border-[#E6E3DC] rounded-3xl p-6 shadow-softLg space-y-4">
           <div class="flex items-center justify-between">
-            <h3 class="text-base font-extrabold text-[#1F1F24]">Tambah Anggota Baru</h3>
-            <button data-close-modal="modal-add-member" class="btn-close-modal w-8 h-8 rounded-full bg-[#F7C968] border border-[#2D2D34] text-[#1F1F24] flex items-center justify-center">
+            <h3 class="text-base font-extrabold text-[#1E293B]">Tambah Anggota Baru</h3>
+            <button data-close-modal="modal-add-member" class="btn-close-modal w-8 h-8 rounded-full bg-[#EFECE6] text-[#475569] flex items-center justify-center">
               <i data-lucide="x" class="w-4 h-4" stroke-width="2"></i>
             </button>
           </div>
           <form id="form-add-member" class="space-y-3">
             <div>
-              <label class="block text-xs font-bold text-[#1F1F24] mb-1">Nama Lengkap</label>
+              <label class="block text-xs font-bold text-[#475569] mb-1">Nama Lengkap</label>
               <input type="text" id="new-member-name" required placeholder="Contoh: Siti Rahmawati"
-                class="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF9F5] border border-[#2D2D34] text-xs font-bold text-[#1F1F24]" />
+                class="w-full px-3.5 py-2.5 rounded-xl bg-[#EFECE6]/70 border border-[#E6E3DC] text-xs font-bold text-[#1E293B] focus:outline-none focus:bg-white focus:border-[#14A39D]" />
             </div>
             <div>
-              <label class="block text-xs font-bold text-[#1F1F24] mb-1">No. WhatsApp / HP</label>
+              <label class="block text-xs font-bold text-[#475569] mb-1">No. WhatsApp / HP</label>
               <input type="text" id="new-member-phone" placeholder="0812xxxxxxxx"
-                class="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF9F5] border border-[#2D2D34] text-xs font-bold text-[#1F1F24]" />
+                class="w-full px-3.5 py-2.5 rounded-xl bg-[#EFECE6]/70 border border-[#E6E3DC] text-xs font-bold text-[#1E293B] focus:outline-none focus:bg-white focus:border-[#14A39D]" />
             </div>
             <div class="grid grid-cols-2 gap-2.5">
               <div>
-                <label class="block text-xs font-bold text-[#1F1F24] mb-1">Username Login</label>
+                <label class="block text-xs font-bold text-[#475569] mb-1">Username Login</label>
                 <input type="text" id="new-member-username" required placeholder="siti26"
-                  class="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF9F5] border border-[#2D2D34] text-xs font-bold text-[#1F1F24]" />
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-[#EFECE6]/70 border border-[#E6E3DC] text-xs font-bold text-[#1E293B] focus:outline-none focus:bg-white focus:border-[#14A39D]" />
               </div>
               <div>
-                <label class="block text-xs font-bold text-[#1F1F24] mb-1">Password (Opsional)</label>
+                <label class="block text-xs font-bold text-[#475569] mb-1">Password (Opsional)</label>
                 <input type="text" id="new-member-password" placeholder="Kosongkan jika bebas"
-                  class="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF9F5] border border-[#2D2D34] text-xs font-bold text-[#1F1F24]" />
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-[#EFECE6]/70 border border-[#E6E3DC] text-xs font-bold text-[#1E293B] focus:outline-none focus:bg-white focus:border-[#14A39D]" />
               </div>
             </div>
             <div id="new-member-role-wrapper" class="hidden">
-              <label class="block text-xs font-bold text-[#1F1F24] mb-1">Hak Akses (Role)</label>
-              <select id="new-member-role" class="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF9F5] border border-[#2D2D34] text-xs font-bold text-[#1F1F24]">
+              <label class="block text-xs font-bold text-[#475569] mb-1">Hak Akses (Role)</label>
+              <select id="new-member-role" class="w-full px-3.5 py-2.5 rounded-xl bg-[#EFECE6]/70 border border-[#E6E3DC] text-xs font-bold text-[#1E293B] focus:outline-none focus:bg-white focus:border-[#14A39D]">
                 <option value="Peserta">Peserta (Anggota Biasa)</option>
                 <option value="Admin">Admin (Bendahara / Pengurus)</option>
               </select>
             </div>
-            <button type="submit" id="btn-submit-new-member" class="w-full py-3 rounded-full bg-[#B7D5C4] border border-[#2D2D34] shadow-crisp text-[#1F1F24] text-xs font-extrabold uppercase tracking-wider mt-2">
+            <button type="submit" id="btn-submit-new-member" class="w-full py-3 rounded-full bg-[#14A39D] hover:bg-[#0F8580] shadow-tealGlow text-white text-xs font-bold uppercase tracking-wider mt-2 transition">
               Simpan Anggota ke Arisan
             </button>
           </form>
@@ -772,18 +780,18 @@
       </div>
 
       <!-- ================= MODAL KARTU STATUS PESERTA (NON-ADMIN FAB) ================= -->
-      <div id="modal-peserta-status" class="hidden fixed inset-0 z-[1000000] bg-[#1F1F24]/50 flex items-end sm:items-center justify-center p-4">
-        <div class="w-full max-w-md bg-[#FBF9F5] border-2 border-[#2D2D34] rounded-3xl p-6 shadow-crispLg space-y-4">
+      <div id="modal-peserta-status" class="hidden fixed inset-0 z-[1000000] bg-[#1E293B]/45 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
+        <div class="w-full max-w-md bg-white border border-[#E6E3DC] rounded-3xl p-6 shadow-softLg space-y-4">
           <div class="flex items-center justify-between">
-            <h3 class="text-base font-extrabold text-[#1F1F24]">Kartu Kepesertaan Saya</h3>
-            <button data-close-modal="modal-peserta-status" class="btn-close-modal w-8 h-8 rounded-full bg-[#F7C968] border border-[#2D2D34] text-[#1F1F24] flex items-center justify-center">
+            <h3 class="text-base font-extrabold text-[#1E293B]">Kartu Kepesertaan Saya</h3>
+            <button data-close-modal="modal-peserta-status" class="btn-close-modal w-8 h-8 rounded-full bg-[#EFECE6] text-[#475569] flex items-center justify-center">
               <i data-lucide="x" class="w-4 h-4" stroke-width="2"></i>
             </button>
           </div>
-          <div id="peserta-card-detail" class="p-5 rounded-2xl bg-[#C6B4DC]/35 border border-[#2D2D34] space-y-2">
+          <div id="peserta-card-detail" class="p-5 rounded-2xl bg-[#DDF4F1]/60 border border-[#A3E0DC] space-y-2">
             <!-- Diisi dinamis -->
           </div>
-          <button data-close-modal="modal-peserta-status" class="btn-close-modal w-full py-3 rounded-full bg-[#F7C968] border border-[#2D2D34] shadow-crisp text-[#1F1F24] text-xs font-extrabold uppercase tracking-wider">
+          <button data-close-modal="modal-peserta-status" class="btn-close-modal w-full py-3 rounded-full bg-[#14A39D] shadow-tealGlow text-white text-xs font-bold uppercase tracking-wider">
             Tutup
           </button>
         </div>
@@ -822,12 +830,12 @@
     let resetConfirmPending = false;
     let resetConfirmTimer = null;
 
-    // Palet pastel harmonis dengan tema gambar referensi (Mint, Lavender, Honey, Coral)
+    // Palet pastel harmonis dengan tema Healthcare Teal & Warm Cream (Mint, Sky Blue, Lavender, Peach)
     const WHEEL_SEGMENT_COLORS = [
-      '#B7D5C4', // Mint Sage
-      '#C6B4DC', // Soft Lavender
-      '#F7C968', // Honey Mustard
-      '#F2A399'  // Coral Salmon
+      '#A3E0DC', // Soft Aqua Teal
+      '#C8E2FA', // Soft Sky Blue
+      '#DDD2F7', // Soft Lavender
+      '#FAD2C8'  // Soft Peach Coral
     ];
 
     // State Awal Kosong (Digunakan saat Produksi / Sebelum Fetch)
@@ -876,7 +884,7 @@
     function initServiceWorker() {
       if ('serviceWorker' in navigator) {
         const swCode = `
-          const CACHE_NAME = 'arisan-ops-supabase-v2';
+          const CACHE_NAME = 'arisan-ops-supabase-v3';
           self.addEventListener('install', (e) => self.skipWaiting());
           self.addEventListener('activate', (e) => e.waitUntil(clients.claim()));
           self.addEventListener('fetch', (e) => {
@@ -927,12 +935,12 @@
       const toast = document.createElement('div');
       const bgStyle =
         type === 'error'
-          ? 'bg-[#F2A399] text-[#1F1F24] border border-[#2D2D34] shadow-crisp'
+          ? 'bg-[#FCE7E2] text-[#E86F5C] border border-[#E86F5C]/30 shadow-softLg'
           : type === 'info'
-          ? 'bg-[#C6B4DC] text-[#1F1F24] border border-[#2D2D34] shadow-crisp'
-          : 'bg-[#B7D5C4] text-[#1F1F24] border border-[#2D2D34] shadow-crisp';
+          ? 'bg-[#E1EFFB] text-[#1E293B] border border-[#4A90E2]/30 shadow-softLg'
+          : 'bg-[#14A39D] text-white shadow-tealGlow';
 
-      toast.className = `${bgStyle} px-4 py-3 rounded-2xl text-xs font-extrabold flex items-center justify-between gap-2 transition-all duration-300 transform translate-y-0 opacity-100 pointer-events-auto`;
+      toast.className = `${bgStyle} px-4 py-3 rounded-2xl text-xs font-bold flex items-center justify-between gap-2 transition-all duration-300 transform translate-y-0 opacity-100 pointer-events-auto`;
       toast.innerHTML = `<span>${message}</span>`;
       container.appendChild(toast);
 
@@ -1161,7 +1169,7 @@
         showToast('Gagal masuk: ' + err.message, 'error');
       } finally {
         btn.disabled = false;
-        btn.innerHTML = '<span>Masuk ke Arisan OPS</span><i data-lucide="arrow-right" class="w-4 h-4" stroke-width="2"></i>';
+        btn.innerHTML = '<span>Masuk ke Arisan OPS</span><span class="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center"><i data-lucide="arrow-right" class="w-3.5 h-3.5" stroke-width="2.2"></i></span>';
         lucide.createIcons();
       }
     });
@@ -1206,39 +1214,28 @@
       showToast('Anda telah keluar dari aplikasi.', 'info');
     }
 
-    // 6. NAVIGASI TAB & DYNAMIC PASTEL HEADER COLOR
+    // 6. NAVIGASI TAB (TEAL ACTIVE INDICATOR)
     function switchTab(tabName) {
       const tabs = ['home', 'setoran', 'laporan', 'profil'];
-      const headerBgMap = {
-        home: '#F2A399',
-        setoran: '#B7D5C4',
-        laporan: '#C6B4DC',
-        profil: '#C6B4DC'
-      };
-
-      const mainWrapper = document.getElementById('main-app');
-      if (mainWrapper && headerBgMap[tabName]) {
-        mainWrapper.style.backgroundColor = headerBgMap[tabName];
-      }
 
       tabs.forEach((t) => {
         document.getElementById(`tab-${t}`).classList.add('hidden');
         const navBtn = document.getElementById(`nav-${t}`);
         const indicator = navBtn.querySelector('.nav-indicator');
-        navBtn.classList.remove('text-[#1F1F24]');
-        navBtn.classList.add('text-[#1F1F24]/70');
+        navBtn.classList.remove('text-[#14A39D]');
+        navBtn.classList.add('text-[#94A3B8]');
         if (indicator) {
-          indicator.classList.remove('bg-[#1F1F24]', 'text-[#FBF9F5]');
+          indicator.classList.remove('bg-[#DDF4F1]', 'text-[#14A39D]');
         }
       });
 
       document.getElementById(`tab-${tabName}`).classList.remove('hidden');
       const activeNav = document.getElementById(`nav-${tabName}`);
       const activeIndicator = activeNav.querySelector('.nav-indicator');
-      activeNav.classList.remove('text-[#1F1F24]/70');
-      activeNav.classList.add('text-[#1F1F24]');
+      activeNav.classList.remove('text-[#94A3B8]');
+      activeNav.classList.add('text-[#14A39D]');
       if (activeIndicator) {
-        activeIndicator.classList.add('bg-[#1F1F24]', 'text-[#FBF9F5]');
+        activeIndicator.classList.add('bg-[#DDF4F1]', 'text-[#14A39D]');
       }
       lucide.createIcons();
     }
@@ -1259,8 +1256,8 @@
 
         const cell = document.createElement('div');
         cell.className = isActive
-          ? `flex flex-col items-center justify-between py-1.5 px-1 rounded-full border border-[#2D2D34] bg-white/25 ${canSwitchPut ? 'cursor-pointer' : ''}`
-          : `flex flex-col items-center justify-between py-1.5 px-1 opacity-80 ${canSwitchPut ? 'cursor-pointer hover:opacity-100 active:scale-95 transition' : ''}`;
+          ? `flex flex-col items-center justify-between py-2 px-1 rounded-2xl bg-[#14A39D] text-white shadow-tealGlow ${canSwitchPut ? 'cursor-pointer' : ''}`
+          : `flex flex-col items-center justify-between py-2 px-1 rounded-2xl bg-white border border-[#E6E3DC] shadow-soft ${canSwitchPut ? 'cursor-pointer hover:border-[#14A39D] active:scale-95 transition' : ''}`;
 
         if (canSwitchPut) {
           cell.title = `Pindahkan ke PUT #${putNum} (Superadmin)`;
@@ -1272,10 +1269,8 @@
         }
 
         cell.innerHTML = `
-          <span class="text-[9px] font-extrabold uppercase tracking-wider text-[#1F1F24] mb-1">PUT</span>
-          <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-extrabold ${
-            isActive ? 'bg-[#1F1F24] text-[#FBF9F5]' : 'text-[#1F1F24]'
-          }">${putNum}</span>
+          <span class="text-[9px] font-bold uppercase tracking-wider ${isActive ? 'text-white/85' : 'text-[#94A3B8]'} mb-0.5">PUT</span>
+          <span class="text-xs font-extrabold ${isActive ? 'text-white' : 'text-[#1E293B]'}">${putNum}</span>
         `;
         stripEl.appendChild(cell);
       }
@@ -1338,9 +1333,9 @@
       Object.keys(map).forEach((k) => {
         const el = document.getElementById(map[k]);
         if (k === filter) {
-          el.className = 'btn-setoran-filter py-1.5 rounded-full text-[11px] font-extrabold uppercase bg-[#B7D5C4] border border-[#2D2D34] text-[#1F1F24] transition';
+          el.className = 'btn-setoran-filter py-2 rounded-full text-[11px] font-bold uppercase bg-[#14A39D] text-white shadow-tealGlow transition';
         } else {
-          el.className = 'btn-setoran-filter py-1.5 rounded-full text-[11px] font-bold uppercase text-[#7D7C84] border border-transparent transition';
+          el.className = 'btn-setoran-filter py-2 rounded-full text-[11px] font-bold uppercase bg-[#EFECE6] text-[#475569] transition';
         }
       });
       renderSetoranList();
@@ -1378,8 +1373,8 @@
       if (rekeningTitleEl) {
         rekeningTitleEl.textContent = hasRekening ? rawRekening : 'Belum diatur';
         rekeningTitleEl.className = hasRekening
-          ? 'text-xs font-extrabold text-[#1F1F24] truncate'
-          : 'text-xs font-medium text-[#7D7C84] truncate';
+          ? 'text-xs font-extrabold text-[#1E293B] truncate'
+          : 'text-xs font-medium text-[#94A3B8] truncate';
       }
 
       const lastWinner = appState.winners[appState.winners.length - 1];
@@ -1389,8 +1384,8 @@
           ? `${lastWinner.nama} (Putaran #${lastWinner.putaran})`
           : 'Belum ada pemenang';
         lastWinnerEl.className = lastWinner
-          ? 'text-xs font-extrabold text-[#1F1F24] truncate'
-          : 'text-xs font-medium text-[#7D7C84] truncate';
+          ? 'text-xs font-extrabold text-[#1E293B] truncate'
+          : 'text-xs font-medium text-[#94A3B8] truncate';
       }
 
       const btnCopyRekening = document.getElementById('btn-copy-rekening');
@@ -1437,10 +1432,10 @@
       container.innerHTML = '';
 
       const badgeColors = [
-        'bg-[#F2A399]',
-        'bg-[#F7C968]',
-        'bg-[#C6B4DC]',
-        'bg-[#B7D5C4]'
+        'bg-[#DDF4F1] text-[#14A39D]',
+        'bg-[#E1EFFB] text-[#4A90E2]',
+        'bg-[#ECE6FA] text-[#8B6CE8]',
+        'bg-[#FCE7E2] text-[#E86F5C]'
       ];
 
       // Pastikan Superadmin tidak pernah muncul di Checklist Setoran
@@ -1457,9 +1452,9 @@
 
       if (filtered.length === 0) {
         container.innerHTML = `
-          <div class="p-6 rounded-2xl bg-[#FBF9F5] border border-[#2D2D34] text-center space-y-1">
-            <p class="text-xs font-extrabold text-[#1F1F24]">Belum ada data setoran</p>
-            <p class="text-[11px] text-[#7D7C84]">Tambahkan anggota terlebih dahulu atau ubah filter status.</p>
+          <div class="p-6 rounded-2xl bg-white border border-[#E6E3DC] shadow-soft text-center space-y-1">
+            <p class="text-xs font-extrabold text-[#1E293B]">Belum ada data setoran</p>
+            <p class="text-[11px] text-[#94A3B8]">Tambahkan anggota terlebih dahulu atau ubah filter status.</p>
           </div>
         `;
         return;
@@ -1472,27 +1467,27 @@
         const colorClass = badgeColors[idx % badgeColors.length];
 
         const card = document.createElement('div');
-        card.className = 'p-3.5 rounded-2xl bg-[#FBF9F5] border border-[#2D2D34] flex items-center justify-between gap-3';
+        card.className = 'p-3.5 rounded-2xl bg-white border border-[#E6E3DC] shadow-soft flex items-center justify-between gap-3';
         card.innerHTML = `
           <div class="flex items-center gap-3 min-w-0">
-            <div class="w-8 h-8 rounded-full ${colorClass} border border-[#2D2D34] text-[#1F1F24] flex items-center justify-center text-xs font-extrabold shrink-0">
+            <div class="w-9 h-9 rounded-xl ${colorClass} flex items-center justify-center text-xs font-extrabold shrink-0">
               ${idx + 1}
             </div>
             <div class="min-w-0">
-              <p class="text-sm font-extrabold text-[#1F1F24] truncate">${item.nama}</p>
-              <p class="text-[11px] font-medium text-[#7D7C84]">
+              <p class="text-sm font-bold text-[#1E293B] truncate">${item.nama}</p>
+              <p class="text-[11px] font-medium ${isLunas ? 'text-[#14A39D]' : 'text-[#94A3B8]'}">
                 ${isLunas ? `Lunas • ${item.tanggal}` : `Tagihan ${formatRupiah(appState.settings.nominal)}`}
               </p>
             </div>
           </div>
           <button data-toggle-username="${item.username}"
-            class="btn-toggle-setoran w-9 h-9 rounded-full border border-[#2D2D34] flex items-center justify-center transition shrink-0 ${
+            class="btn-toggle-setoran w-9 h-9 rounded-full flex items-center justify-center transition shrink-0 ${
               isLunas
-                ? 'bg-[#B7D5C4] text-[#1F1F24]'
-                : 'bg-[#FBF9F5] text-[#7D7C84]'
-            } ${isAdmin ? 'cursor-pointer active:translate-y-[1px]' : 'cursor-default'}"
+                ? 'bg-[#14A39D] text-white shadow-tealGlow'
+                : 'bg-[#EFECE6] text-[#94A3B8]'
+            } ${isAdmin ? 'cursor-pointer active:scale-95' : 'cursor-default'}"
             title="${isAdmin ? 'Ubah Status Bayar' : item.status}">
-            <i data-lucide="check" class="w-4 h-4" stroke-width="2.2"></i>
+            <i data-lucide="check" class="w-4 h-4" stroke-width="2.5"></i>
           </button>
         `;
         container.appendChild(card);
@@ -1579,19 +1574,29 @@
         const hasValue = val > 0;
         const pct = hasValue ? Math.max(28, Math.min(100, Math.round((val / maxNominal) * 100))) : 22;
 
-        const barFill = winData && hasValue
-          ? 'bg-[#C6B4DC]'
-          : isCurrent && hasValue
-          ? 'bg-[#F7C968]'
-          : 'bg-[#FBF9F5]';
+        // Mengikuti referensi Weekly Activity Chart: Soft Aqua (#A3E0DC) untuk selesai & Active Teal (#14A39D) untuk aktif
+        const barFill = isCurrent && hasValue
+          ? 'bg-[#14A39D] shadow-tealGlow'
+          : winData && hasValue
+          ? 'bg-[#A3E0DC]'
+          : 'bg-[#EFECE6]';
 
         const col = document.createElement('div');
         col.className = 'capsule-bar-col flex-1 h-full flex flex-col items-center justify-end gap-1 z-10';
         col.innerHTML = `
-          <div class="w-full max-w-[34px] rounded-full border border-[#2D2D34] ${barFill} flex items-start justify-center pt-1.5 transition-all duration-500" style="height: ${pct}%">
-            <span class="text-[8px] font-extrabold ${hasValue ? 'text-[#1F1F24]' : 'text-[#7D7C84]'} leading-none">${hasValue ? formatShortRupiah(val).replace('Rp ', '') : '-'}</span>
+          ${
+            isCurrent && hasValue
+              ? `<span class="px-1.5 py-0.5 rounded-md bg-[#14A39D] text-white text-[8px] font-extrabold leading-none mb-0.5">${formatShortRupiah(val).replace('Rp ', '')}</span>`
+              : ''
+          }
+          <div class="w-full max-w-[26px] rounded-full ${barFill} flex items-start justify-center pt-1.5 transition-all duration-500" style="height: ${pct}%">
+            ${
+              !(isCurrent && hasValue)
+                ? `<span class="text-[8px] font-extrabold ${hasValue ? 'text-[#1E293B]' : 'text-[#94A3B8]'} leading-none">${hasValue ? formatShortRupiah(val).replace('Rp ', '') : '-'}</span>`
+                : ''
+            }
           </div>
-          <span class="text-[9px] font-extrabold ${isCurrent ? 'text-[#1F1F24]' : 'text-[#7D7C84]'}">#${i}</span>
+          <span class="text-[9px] font-extrabold ${isCurrent ? 'text-[#14A39D]' : 'text-[#94A3B8]'}">#${i}</span>
         `;
         chartEl.appendChild(col);
       }
@@ -1617,7 +1622,7 @@
 
       if (appState.winners.length === 0) {
         winnersContainer.innerHTML = `
-          <div class="p-5 rounded-2xl bg-[#FBF9F5] border border-[#2D2D34] text-center text-xs font-medium text-[#7D7C84]">
+          <div class="p-5 rounded-2xl bg-white border border-[#E6E3DC] shadow-soft text-center text-xs font-medium text-[#94A3B8]">
             Belum ada data riwayat pemenang arisan.
           </div>
         `;
@@ -1626,22 +1631,22 @@
 
       [...appState.winners].reverse().forEach((w) => {
         const el = document.createElement('div');
-        el.className = 'p-3.5 rounded-2xl bg-[#FBF9F5] border border-[#2D2D34] flex items-center justify-between gap-2';
+        el.className = 'p-3.5 rounded-2xl bg-white border border-[#E6E3DC] shadow-soft flex items-center justify-between gap-2';
         el.innerHTML = `
           <div class="flex items-center gap-3 min-w-0">
-            <div class="w-10 h-10 rounded-full bg-[#C6B4DC] border border-[#2D2D34] text-[#1F1F24] flex items-center justify-center font-extrabold text-xs shrink-0">
+            <div class="w-10 h-10 rounded-2xl bg-[#ECE6FA] text-[#8B6CE8] flex items-center justify-center font-extrabold text-xs shrink-0">
               #${w.putaran}
             </div>
             <div class="min-w-0">
-              <p class="text-sm font-extrabold text-[#1F1F24] truncate">${w.nama}</p>
-              <p class="text-[11px] font-medium text-[#7D7C84]">${w.tanggal}</p>
+              <p class="text-sm font-bold text-[#1E293B] truncate">${w.nama}</p>
+              <p class="text-[11px] font-medium text-[#94A3B8]">${w.tanggal}</p>
             </div>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
-            <span class="px-2.5 py-1 rounded-full bg-[#B7D5C4] border border-[#2D2D34] text-xs font-extrabold text-[#1F1F24]">${formatRupiah(w.totalHadiah)}</span>
+            <span class="px-2.5 py-1 rounded-full bg-[#DDF4F1] text-xs font-extrabold text-[#14A39D]">${formatRupiah(w.totalHadiah)}</span>
             ${
               isSuperadmin()
-                ? `<button data-delete-winner-putaran="${w.putaran}" class="btn-sa-delete-winner-item p-1.5 rounded-full bg-[#F2A399] border border-[#2D2D34] text-[#1F1F24] hover:bg-[#e88e83] active:translate-y-[1px] transition" title="Hapus Pemenang Putaran #${w.putaran} (Superadmin)">
+                ? `<button data-delete-winner-putaran="${w.putaran}" class="btn-sa-delete-winner-item p-1.5 rounded-full bg-[#FCE7E2] text-[#E86F5C] hover:bg-[#f9d7cf] active:scale-95 transition" title="Hapus Pemenang Putaran #${w.putaran} (Superadmin)">
                     <i data-lucide="trash-2" class="w-3.5 h-3.5" stroke-width="2"></i>
                   </button>`
                 : ''
@@ -1670,18 +1675,18 @@
         const myProfile = appState.members.find((m) => m.username === currentUser.username);
         const detailBox = document.getElementById('peserta-card-detail');
         detailBox.innerHTML = `
-          <p class="text-[10px] font-extrabold uppercase tracking-wider text-[#7D7C84]">Nama Anggota</p>
-          <p class="text-base font-extrabold text-[#1F1F24] mb-2">${currentUser.nama}</p>
-          <div class="grid grid-cols-2 gap-2 pt-2 border-t border-[#2D2D34]/25">
+          <p class="text-[10px] font-extrabold uppercase tracking-wider text-[#14A39D]">Nama Anggota</p>
+          <p class="text-base font-extrabold text-[#1E293B] mb-2">${currentUser.nama}</p>
+          <div class="grid grid-cols-2 gap-2 pt-2 border-t border-[#A3E0DC]">
             <div>
-              <span class="text-[10px] font-bold text-[#7D7C84] block">Setoran Putaran #${appState.putaranAktif}</span>
-              <span class="text-xs font-extrabold text-[#1F1F24]">
+              <span class="text-[10px] font-bold text-[#475569] block">Setoran Putaran #${appState.putaranAktif}</span>
+              <span class="text-xs font-extrabold text-[#1E293B]">
                 ${mySetoran ? mySetoran.status : 'Belum'}
               </span>
             </div>
             <div>
-              <span class="text-[10px] font-bold text-[#7D7C84] block">Status Undian</span>
-              <span class="text-xs font-extrabold text-[#1F1F24]">
+              <span class="text-[10px] font-bold text-[#475569] block">Status Undian</span>
+              <span class="text-xs font-extrabold text-[#1E293B]">
                 ${myProfile && myProfile.statusMenang === 'Sudah' ? 'Sudah Menang (#' + myProfile.putaranMenang + ')' : 'Menunggu Giliran'}
               </span>
             </div>
@@ -1712,8 +1717,8 @@
           excludedListEl.innerHTML = excludedWinners
             .map(
               (w) =>
-                `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#FBF9F5] border border-[#2D2D34] text-[10px] font-bold text-[#1F1F24]">
-                  <i data-lucide="trophy" class="w-2.5 h-2.5"></i>
+                `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white border border-[#E6E3DC] text-[10px] font-bold text-[#475569]">
+                  <i data-lucide="trophy" class="w-2.5 h-2.5 text-[#8B6CE8]"></i>
                   ${w.nama}${w.putaranMenang ? ` (#${w.putaranMenang})` : ''}
                 </span>`
             )
@@ -1775,7 +1780,7 @@
 
       ctx.beginPath();
       ctx.arc(cx, cy, radius + 2, 0, 2 * Math.PI);
-      ctx.fillStyle = '#2D2D34';
+      ctx.fillStyle = '#E6E3DC';
       ctx.fill();
 
       for (let i = 0; i < count; i++) {
@@ -1789,8 +1794,8 @@
         ctx.fillStyle = WHEEL_SEGMENT_COLORS[i % WHEEL_SEGMENT_COLORS.length];
         ctx.fill();
 
-        ctx.lineWidth = 1.5;
-        ctx.strokeStyle = '#2D2D34';
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#FFFFFF';
         ctx.stroke();
 
         ctx.save();
@@ -1798,7 +1803,7 @@
         ctx.rotate(startAngle + arcSize / 2);
         ctx.textAlign = 'right';
         ctx.textBaseline = 'middle';
-        ctx.fillStyle = '#1F1F24';
+        ctx.fillStyle = '#1E293B';
 
         const fontSize = count > 12 ? 12 : count > 8 ? 14 : 16;
         ctx.font = `700 ${fontSize}px "Plus Jakarta Sans", sans-serif`;
@@ -2204,7 +2209,7 @@
       listEl.innerHTML = '';
 
       if (appState.members.length === 0) {
-        listEl.innerHTML = `<p class="text-[11px] text-[#7D7C84] text-center py-2">Belum ada anggota terdaftar.</p>`;
+        listEl.innerHTML = `<p class="text-[11px] text-[#94A3B8] text-center py-2">Belum ada anggota terdaftar.</p>`;
         return;
       }
 
@@ -2212,32 +2217,32 @@
         const isSelf = m.username === currentUser.username || m.role === 'Superadmin';
         const isWinner = m.statusMenang === 'Sudah';
         const row = document.createElement('div');
-        row.className = 'p-2.5 rounded-2xl bg-[#FBF9F5] border border-[#2D2D34] flex items-center justify-between gap-2';
+        row.className = 'p-2.5 rounded-2xl bg-[#F7F6F2] border border-[#E6E3DC] flex items-center justify-between gap-2';
         row.innerHTML = `
           <div class="min-w-0 flex-1">
             <div class="flex items-center gap-1.5">
-              <p class="text-xs font-extrabold text-[#1F1F24] truncate">${m.nama}</p>
+              <p class="text-xs font-extrabold text-[#1E293B] truncate">${m.nama}</p>
               ${
                 !isSelf && isWinner
-                  ? '<span class="px-1.5 py-0.5 rounded-full bg-[#C6B4DC] border border-[#2D2D34] text-[9px] font-extrabold text-[#1F1F24] shrink-0">Sudah Menang</span>'
+                  ? '<span class="px-1.5 py-0.5 rounded-full bg-[#ECE6FA] text-[9px] font-extrabold text-[#8B6CE8] shrink-0">Sudah Menang</span>'
                   : ''
               }
             </div>
-            <p class="text-[10px] font-medium text-[#7D7C84]">@${m.username} • <span class="font-extrabold text-[#1F1F24]">${m.role}</span></p>
+            <p class="text-[10px] font-medium text-[#94A3B8]">@${m.username} • <span class="font-extrabold text-[#475569]">${m.role}</span></p>
           </div>
           ${
             isSelf
-              ? '<span class="px-2.5 py-1 rounded-full bg-[#C6B4DC] border border-[#2D2D34] text-[#1F1F24] text-[10px] font-extrabold shrink-0">Utama</span>'
+              ? '<span class="px-2.5 py-1 rounded-full bg-[#DDF4F1] text-[#14A39D] text-[10px] font-extrabold shrink-0">Utama</span>'
               : `<div class="flex flex-wrap items-center justify-end gap-1 shrink-0">
-                  <button data-winner-toggle="${m.username}" class="btn-sa-winner px-2 py-1 rounded-full ${
-                    isWinner ? 'bg-[#B7D5C4]' : 'bg-[#FBF9F5]'
-                  } border border-[#2D2D34] text-[#1F1F24] text-[10px] font-extrabold active:translate-y-[1px] transition" title="Atur Status Menang Undian">
+                  <button data-winner-toggle="${m.username}" class="btn-sa-winner px-2.5 py-1 rounded-full ${
+                    isWinner ? 'bg-[#DDF4F1] text-[#14A39D]' : 'bg-white border border-[#E6E3DC] text-[#475569]'
+                  } text-[10px] font-bold active:scale-95 transition" title="Atur Status Menang Undian">
                     ${isWinner ? 'Batalkan Menang' : 'Jadikan Pemenang'}
                   </button>
-                  <button data-role-toggle="${m.username}" class="btn-sa-role px-2 py-1 rounded-full bg-[#F7C968] border border-[#2D2D34] text-[#1F1F24] text-[10px] font-extrabold active:translate-y-[1px] transition" title="Ubah Role Admin/Peserta">
+                  <button data-role-toggle="${m.username}" class="btn-sa-role px-2.5 py-1 rounded-full bg-[#E1EFFB] text-[#4A90E2] text-[10px] font-bold active:scale-95 transition" title="Ubah Role Admin/Peserta">
                     ${m.role === 'Admin' ? 'Turunkan' : 'Jadikan Admin'}
                   </button>
-                  <button data-delete-member="${m.username}" class="btn-sa-delete p-1.5 rounded-full bg-[#F2A399] border border-[#2D2D34] text-[#1F1F24] active:translate-y-[1px] transition" title="Hapus Anggota">
+                  <button data-delete-member="${m.username}" class="btn-sa-delete p-1.5 rounded-full bg-[#FCE7E2] text-[#E86F5C] active:scale-95 transition" title="Hapus Anggota">
                     <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                   </button>
                 </div>`
