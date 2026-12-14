@@ -147,12 +147,12 @@
             <!-- Login Form -->
             <form id="login-form" class="space-y-4">
               <div>
-                <label class="block text-[11px] font-bold uppercase tracking-wider text-[#1F1F24] mb-1.5 ml-1">Nama Peserta / Email Admin</label>
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-[#1F1F24] mb-1.5 ml-1">Nama Peserta / Username Admin / Email Superadmin</label>
                 <div class="relative">
                   <span class="absolute left-4 top-1/2 -translate-y-1/2 text-[#1F1F24]">
                     <i data-lucide="user" class="w-4 h-4" stroke-width="1.75"></i>
                   </span>
-                  <input type="text" id="login-username" required placeholder="Ketik Nama Peserta atau Email Admin"
+                  <input type="text" id="login-username" required placeholder="Nama Peserta, Username Admin, atau Email Superadmin"
                     class="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-[#FBF9F5] border border-[#2D2D34] text-sm font-semibold text-[#1F1F24] placeholder:text-[#7D7C84] focus:outline-none focus:bg-white transition" />
                 </div>
               </div>
@@ -160,7 +160,7 @@
               <div>
                 <div class="flex items-center justify-between mb-1.5 ml-1 mr-1">
                   <label class="block text-[11px] font-bold uppercase tracking-wider text-[#1F1F24]">Password</label>
-                  <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-[#B7D5C4] border border-[#2D2D34] text-[#1F1F24]">Khusus Admin</span>
+                  <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-[#B7D5C4] border border-[#2D2D34] text-[#1F1F24]">Admin & Superadmin</span>
                 </div>
                 <div class="relative">
                   <span class="absolute left-4 top-1/2 -translate-y-1/2 text-[#1F1F24]">
@@ -191,12 +191,12 @@
                 <button type="button" data-demo-user="superadmin@arisan.ops" data-demo-pass="edudigital"
                   class="btn-demo-fill text-left p-2.5 rounded-xl bg-[#FBF9F5] hover:bg-[#F7C968]/40 border border-[#2D2D34] transition">
                   <span class="block text-[10px] font-extrabold uppercase text-[#1F1F24]">Superadmin</span>
-                  <span class="block text-[10px] text-[#7D7C84] truncate">superadmin</span>
+                  <span class="block text-[10px] text-[#7D7C84] truncate">Auth Email</span>
                 </button>
-                <button type="button" data-demo-user="admin@arisan.ops" data-demo-pass="edudigital"
+                <button type="button" data-demo-user="admin" data-demo-pass="edudigital"
                   class="btn-demo-fill text-left p-2.5 rounded-xl bg-[#FBF9F5] hover:bg-[#F7C968]/40 border border-[#2D2D34] transition">
                   <span class="block text-[10px] font-extrabold uppercase text-[#1F1F24]">Admin</span>
-                  <span class="block text-[10px] text-[#7D7C84] truncate">admin</span>
+                  <span class="block text-[10px] text-[#7D7C84] truncate">Username DB</span>
                 </button>
                 <button type="button" data-demo-user="Millie Laraswati" data-demo-pass=""
                   class="btn-demo-fill text-left p-2.5 rounded-xl bg-[#FBF9F5] hover:bg-[#F7C968]/40 border border-[#2D2D34] transition">
@@ -216,7 +216,7 @@
       <!-- ================= SCREEN 2: MAIN APP ================= -->
       <div id="main-app" class="hidden flex-1 flex flex-col justify-between bg-[#F2A399] transition-colors duration-300">
 
-        <!-- TOP COLOR-BLOCKED HEADER + PUTARAN STRIP (Seperti Strip Kalender pada Referensi) -->
+        <!-- TOP COLOR-BLOCKED HEADER + PUTARAN STRIP -->
         <header id="top-pastel-header" class="px-5 pt-5 pb-4 text-[#1F1F24]">
           <!-- Top Bar -->
           <div class="flex items-center justify-between mb-4">
@@ -232,7 +232,7 @@
             </button>
           </div>
 
-          <!-- Horizontal Strip Selector Putaran (Meniru Strip MON-SUN dengan Kapsul Aktif Hitam) -->
+          <!-- Horizontal Strip Selector Putaran -->
           <div id="putaran-strip-container" class="grid grid-cols-7 gap-1 text-center items-center">
             <!-- Di-render dinamis oleh JS -->
           </div>
@@ -241,7 +241,7 @@
         <!-- OVERLAPPING CREAM CONTENT SHEET -->
         <main class="flex-1 bg-[#FBF9F5] rounded-t-[28px] border-t border-[#2D2D34] px-5 pt-5 pb-28 space-y-4 overflow-y-auto no-scrollbar">
 
-          <!-- TAB 1: BERANDA (HOME - Mengikuti Tata Letak Kartu Referensi) -->
+          <!-- TAB 1: BERANDA (HOME) -->
           <div id="tab-home" class="space-y-4">
             <!-- Greeting Compact Bar -->
             <div class="flex items-center justify-between">
@@ -254,7 +254,7 @@
               </span>
             </div>
 
-            <!-- Hero KPI Metric + Pill Progress Bar (Meniru "76% WELLNESS INDEX" & Bar Kapsul) -->
+            <!-- Hero KPI Metric + Pill Progress Bar -->
             <div class="space-y-2.5">
               <div class="flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2.5 min-w-0">
@@ -282,7 +282,7 @@
               </div>
             </div>
 
-            <!-- 3-Column Bento Summary Grid (Meniru 3 Kartu Kotak Stress / Health / Self-control) -->
+            <!-- 3-Column Bento Summary Grid -->
             <div class="grid grid-cols-3 gap-2.5">
               <!-- Card 1: Persentase -->
               <div data-nav-target="setoran" class="btn-switch-tab rounded-2xl border border-[#2D2D34] bg-[#FBF9F5] p-3 flex flex-col justify-between cursor-pointer active:translate-y-[1px] transition">
@@ -324,7 +324,7 @@
               </div>
             </div>
 
-            <!-- Kartu Pemenang Terakhir & Info Rekening (Bingkai Crisp Border) -->
+            <!-- Kartu Pemenang Terakhir & Info Rekening -->
             <div class="rounded-3xl border border-[#2D2D34] bg-[#FBF9F5] p-4 space-y-3">
               <div class="flex items-center justify-between">
                 <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#7D7C84]">INFORMASI GRUP</span>
@@ -378,7 +378,7 @@
               </button>
             </div>
 
-            <!-- Segmented Control Filter (Gaya Pill Outline Referensi: DAILY / WEEKLY / MONTHLY) -->
+            <!-- Segmented Control Filter -->
             <div class="grid grid-cols-3 gap-1.5 p-1 rounded-full bg-[#FBF9F5] border border-[#2D2D34]">
               <button data-filter="ALL" id="filter-all" class="btn-setoran-filter py-1.5 rounded-full text-[11px] font-extrabold uppercase bg-[#B7D5C4] border border-[#2D2D34] text-[#1F1F24] transition">
                 Semua (<span id="count-all">0</span>)
@@ -403,7 +403,7 @@
             </button>
           </div>
 
-          <!-- TAB 3: LAPORAN & RIWAYAT (Dengan Capsule Bar Chart Ala Referensi) -->
+          <!-- TAB 3: LAPORAN & RIWAYAT -->
           <div id="tab-laporan" class="hidden space-y-4">
             <div>
               <h3 class="text-lg font-extrabold text-[#1F1F24]">Progres & Riwayat</h3>
@@ -434,16 +434,14 @@
               </p>
             </div>
 
-            <!-- Grafik Batang Kapsul Vertikal (Meniru Grafik Batang Kapsul pada Referensi) -->
+            <!-- Grafik Batang Kapsul Vertikal -->
             <div class="p-4 rounded-3xl bg-[#FBF9F5] border border-[#2D2D34] space-y-3">
               <div class="flex items-center justify-between">
                 <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#7D7C84]">GRAFIK DANA PER PUTARAN</span>
                 <span class="px-3 py-0.5 rounded-full border border-[#2D2D34] text-[10px] font-extrabold text-[#1F1F24]">PER PUTARAN</span>
               </div>
               <div id="capsule-chart-container" class="relative h-36 pt-4 pb-1 flex items-end justify-around gap-2 border-b border-[#DEDAD2]">
-                <!-- Garis putus-putus horizontal ala referensi -->
                 <div class="absolute inset-x-0 top-1/2 border-t border-dashed border-[#DEDAD2] pointer-events-none"></div>
-                <!-- Batang kapsul di-render dinamis oleh JS -->
               </div>
             </div>
 
@@ -567,7 +565,7 @@
 
         </main>
 
-        <!-- BOTTOM NAVIGATION BAR (Kapsul Honey Mustard #F7C968 Ala Referensi - Posisi 4 Tab + 1 Center FAB Tetap 100%) -->
+        <!-- BOTTOM NAVIGATION BAR (Kapsul Honey Mustard #F7C968 - Posisi 4 Tab + 1 Center FAB Tetap 100%) -->
         <nav class="fixed bottom-3 left-1/2 -translate-x-1/2 w-[92%] max-w-[410px] rounded-full bg-[#F7C968] border border-[#2D2D34] shadow-crisp px-4 py-2 flex items-center justify-between z-30">
           <button data-nav-target="home" id="nav-home" class="btn-switch-tab flex flex-col items-center gap-0.5 py-0.5 px-2 text-[#1F1F24] transition">
             <span class="nav-indicator w-7 h-7 rounded-full bg-[#1F1F24] text-[#FBF9F5] flex items-center justify-center">
@@ -759,8 +757,8 @@
     // hilang 100% dan aplikasi terhubung langsung ke Supabase secara real-time.
     // =========================================================================
     const IS_PREVIEW = false;
-    const SUPABASE_URL = "https://voxovovjuwbhftnccpjz.supabase.co";
-    const SUPABASE_ANON_KEY = "sb_publishable_3P08c2gQ3mQP-LHyLSIa1Q_L1Fv2-SG";
+    const SUPABASE_URL = "https://hvzcfisqwqrskkrqwoce.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_dmI2qpw0O_sk4wfGGbvk8w_7FT_YnAZ";
 
     // Inisialisasi Client Supabase hanya saat IS_PREVIEW === false
     let supabase = null;
@@ -955,6 +953,7 @@
         totalHadiah: Number(w.total_hadiah || 0)
       }));
 
+      // Muat data setoran pada putaran aktif saat ini
       const { data: setoranRows, error: setoranErr } = await supabase
         .from('arisan_setoran')
         .select('*')
@@ -962,19 +961,19 @@
 
       if (setoranErr) throw setoranErr;
 
-      const setoranMap = new Map((setoranRows || []).map((r) => [r.username, r]));
+      const setoranMap = new Map((setoranRows || []).map((row) => [row.username, row]));
       appState.setoran = appState.members.map((m) => {
-        const found = setoranMap.get(m.username);
+        const existing = setoranMap.get(m.username);
         return {
           username: m.username,
           nama: m.nama,
-          status: found ? found.status : 'Belum',
-          tanggal: found ? found.tanggal : '-'
+          status: existing ? existing.status : 'Belum',
+          tanggal: existing ? existing.tanggal : '-'
         };
       });
     }
 
-    // 5. HYBRID AUTHENTICATION (Admin via Supabase Auth, Peserta via Tabel Database)
+    // 5. HYBRID AUTHENTICATION (Dibedakan: Superadmin via Supabase Auth, Admin & Peserta via Tabel Database)
     document.getElementById('toggle-pass').addEventListener('click', () => {
       const inp = document.getElementById('login-password');
       inp.type = inp.type === 'password' ? 'text' : 'password';
@@ -987,7 +986,7 @@
       const password = document.getElementById('login-password').value.trim();
 
       if (!rawInput) {
-        showToast('Harap masukkan Nama Peserta atau Email/Username Admin.', 'error');
+        showToast('Harap masukkan Nama Peserta, Username Admin, atau Email Superadmin.', 'error');
         return;
       }
 
@@ -998,29 +997,29 @@
       try {
         if (IS_PREVIEW) {
           await new Promise((r) => setTimeout(r, 250));
-          if (lowerInput === 'superadmin' || lowerInput === 'superadmin@arisan.ops') {
+          if (lowerInput === 'superadmin@arisan.ops' || lowerInput === 'superadmin') {
             if (password === 'edudigital') {
-              currentUser = { username: 'superadmin', nama: 'Superadmin OPS', role: 'Superadmin' };
+              currentUser = { username: 'superadmin', nama: 'Superadmin OPS', role: 'Superadmin', authType: 'supabase_auth' };
               enterMainApp();
             } else {
               showToast('Password Superadmin salah!', 'error');
             }
-          } else if (lowerInput === 'admin' || lowerInput === 'admin@arisan.ops') {
-            if (password === 'edudigital') {
-              currentUser = { username: 'admin', nama: 'Admin OPS (Bendahara)', role: 'Admin' };
-              enterMainApp();
-            } else {
-              showToast('Password Admin salah!', 'error');
-            }
           } else {
-            const matched = appState.members.find(
-              (m) => m.role === 'Peserta' && (m.nama.toLowerCase() === lowerInput || m.username.toLowerCase() === lowerInput)
+            const matchedMember = appState.members.find(
+              (m) => m.role !== 'Superadmin' && (m.username.toLowerCase() === lowerInput || m.nama.toLowerCase() === lowerInput)
             );
-            if (matched) {
-              currentUser = { username: matched.username, nama: matched.nama, role: matched.role };
-              enterMainApp();
+            if (!matchedMember) {
+              showToast('Akun tidak ditemukan di mode preview.', 'error');
+            } else if (matchedMember.role === 'Admin') {
+              if (password === 'edudigital') {
+                currentUser = { username: matchedMember.username, nama: matchedMember.nama, role: 'Admin', authType: 'table_db' };
+                enterMainApp();
+              } else {
+                showToast('Password Admin salah! Admin wajib menggunakan username & password.', 'error');
+              }
             } else {
-              showToast('Nama peserta tidak ditemukan di mode preview.', 'error');
+              currentUser = { username: matchedMember.username, nama: matchedMember.nama, role: 'Peserta', authType: 'table_db' };
+              enterMainApp();
             }
           }
         } else {
@@ -1028,64 +1027,84 @@
             throw new Error('Konfigurasi SUPABASE_URL dan SUPABASE_ANON_KEY belum diisi!');
           }
 
-          const isEmailFormat = lowerInput.includes('@');
-          if (isEmailFormat || password.length > 0) {
-            const emailToAuth = isEmailFormat ? lowerInput : `${lowerInput}@arisan.ops`;
+          // JALUR 1: LOGIN SUPERADMIN (EKSKLUSIF VIA SUPABASE AUTH EMAIL & PASSWORD)
+          if (lowerInput.includes('@')) {
+            if (!password) {
+              showToast('Superadmin wajib memasukkan Password!', 'error');
+              return;
+            }
             const { data: authData, error: authError } = await supabase.auth.signInWithPassword({
-              email: emailToAuth,
+              email: lowerInput,
               password: password
             });
 
-            if (!authError && authData.user) {
-              const userPrefix = authData.user.email.split('@')[0].toLowerCase();
-              const { data: memberProfile } = await supabase
-                .from('arisan_members')
-                .select('*')
-                .or(`username.eq.${userPrefix},username.eq.${authData.user.email}`)
-                .maybeSingle();
-
-              currentUser = {
-                username: memberProfile ? memberProfile.username : userPrefix,
-                nama: memberProfile ? memberProfile.nama : userPrefix.toUpperCase(),
-                role: memberProfile ? memberProfile.role : (userPrefix === 'superadmin' ? 'Superadmin' : 'Admin')
-              };
-
-              await loadDataFromSupabase();
-              enterMainApp();
+            if (authError || !authData.user) {
+              showToast('Email atau Password Superadmin salah!', 'error');
               return;
             }
+
+            const userPrefix = authData.user.email.split('@')[0].toLowerCase();
+            const { data: memberProfile } = await supabase
+              .from('arisan_members')
+              .select('*')
+              .or(`username.eq.${userPrefix},username.eq.${authData.user.email}`)
+              .maybeSingle();
+
+            currentUser = {
+              username: memberProfile ? memberProfile.username : userPrefix,
+              nama: memberProfile ? memberProfile.nama : 'Superadmin OPS',
+              role: memberProfile ? memberProfile.role : 'Superadmin',
+              authType: 'supabase_auth'
+            };
+
+            await loadDataFromSupabase();
+            enterMainApp();
+            return;
           }
 
-          const { data: pesertaList, error: queryErr } = await supabase
+          // JALUR 2 & 3: LOGIN ADMIN (USERNAME + PASSWORD DB) & PESERTA (NAMA/USERNAME DB)
+          const { data: memberList, error: queryErr } = await supabase
             .from('arisan_members')
             .select('*')
             .or(`nama.ilike.${rawInput},username.ilike.${rawInput}`);
 
           if (queryErr) throw queryErr;
 
-          const matchedPeserta = (pesertaList || []).find(
-            (m) => m.nama.toLowerCase() === lowerInput || m.username.toLowerCase() === lowerInput
+          const matchedMember = (memberList || []).find(
+            (m) => m.username.toLowerCase() === lowerInput || m.nama.toLowerCase() === lowerInput
           );
 
-          if (!matchedPeserta) {
-            showToast('Akun tidak ditemukan atau password Admin salah!', 'error');
+          if (!matchedMember) {
+            showToast('Akun tidak ditemukan! Superadmin wajib login memakai Email terdaftar.', 'error');
             return;
           }
 
-          if (matchedPeserta.role !== 'Peserta') {
-            showToast('Akun Admin/Superadmin wajib login menggunakan Email & Password yang terdaftar di Supabase Auth.', 'error');
+          if (matchedMember.role === 'Superadmin') {
+            showToast('Superadmin wajib login menggunakan Email & Password Supabase Auth!', 'info');
             return;
           }
 
-          if (matchedPeserta.password && matchedPeserta.password.trim() !== '' && password !== '' && matchedPeserta.password !== password) {
-            showToast('Password peserta tidak sesuai.', 'error');
-            return;
+          if (matchedMember.role === 'Admin') {
+            if (!password) {
+              showToast('Akun Admin wajib memasukkan Password!', 'error');
+              return;
+            }
+            if ((matchedMember.password || '') !== password) {
+              showToast('Password Admin tidak sesuai!', 'error');
+              return;
+            }
+          } else {
+            if (matchedMember.password && matchedMember.password.trim() !== '' && password !== '' && matchedMember.password !== password) {
+              showToast('Password peserta tidak sesuai.', 'error');
+              return;
+            }
           }
 
           currentUser = {
-            username: matchedPeserta.username,
-            nama: matchedPeserta.nama,
-            role: matchedPeserta.role
+            username: matchedMember.username,
+            nama: matchedMember.nama,
+            role: matchedMember.role,
+            authType: 'table_db'
           };
 
           await loadDataFromSupabase();
@@ -1138,14 +1157,14 @@
       showToast('Anda telah keluar dari aplikasi.', 'info');
     }
 
-    // 6. NAVIGASI TAB & DYNAMIC PASTEL HEADER COLOR (Coral, Mint, Lavender)
+    // 6. NAVIGASI TAB & DYNAMIC PASTEL HEADER COLOR
     function switchTab(tabName) {
       const tabs = ['home', 'setoran', 'laporan', 'profil'];
       const headerBgMap = {
-        home: '#F2A399',     // Coral Salmon (Seperti layar tengah referensi)
-        setoran: '#B7D5C4',  // Mint Sage (Seperti layar kiri referensi)
-        laporan: '#C6B4DC',  // Soft Lavender (Seperti layar kanan referensi)
-        profil: '#C6B4DC'    // Soft Lavender
+        home: '#F2A399',
+        setoran: '#B7D5C4',
+        laporan: '#C6B4DC',
+        profil: '#C6B4DC'
       };
 
       const mainWrapper = document.getElementById('main-app');
@@ -1225,7 +1244,6 @@
       const percent = totalMembers > 0 ? Math.round((lunasCount / totalMembers) * 100) : 0;
       const remaining = appState.members.filter((m) => m.statusMenang !== 'Sudah').length;
 
-      // Top Strip & Header
       renderPutaranStrip();
       document.getElementById('header-group-name').textContent = appState.settings.namaGrup;
       document.getElementById('hero-putaran').textContent = appState.putaranAktif;
@@ -1244,17 +1262,14 @@
         ? `${lastWinner.nama} (Putaran #${lastWinner.putaran})`
         : 'Belum ada pemenang';
 
-      // Setoran Tab
       document.getElementById('setoran-putaran-label').textContent = appState.putaranAktif;
       document.getElementById('count-all').textContent = appState.setoran.length;
       document.getElementById('count-lunas').textContent = lunasCount;
       document.getElementById('count-belum').textContent = appState.setoran.length - lunasCount;
       renderSetoranList();
 
-      // Laporan Tab
       renderLaporanTab();
 
-      // Settings Form
       const namaGrupInput = document.getElementById('set-nama-grup');
       const lockNamaGrupBadge = document.getElementById('lock-nama-grup-badge');
       namaGrupInput.value = appState.settings.namaGrup;
@@ -1394,7 +1409,6 @@
       const chartEl = document.getElementById('capsule-chart-container');
       if (!chartEl) return;
 
-      // Bersihkan batang lama kecuali garis putus-putus
       chartEl.querySelectorAll('.capsule-bar-col').forEach((el) => el.remove());
 
       const totalSlots = Math.max(5, Math.min(7, appState.members.length || 5));
@@ -2107,7 +2121,8 @@
               currentUser = {
                 username: memberProfile ? memberProfile.username : userPrefix,
                 nama: memberProfile ? memberProfile.nama : userPrefix.toUpperCase(),
-                role: memberProfile ? memberProfile.role : (userPrefix === 'superadmin' ? 'Superadmin' : 'Admin')
+                role: memberProfile ? memberProfile.role : (userPrefix === 'superadmin' ? 'Superadmin' : 'Admin'),
+                authType: 'supabase_auth'
               };
               await loadDataFromSupabase();
               enterMainApp();
