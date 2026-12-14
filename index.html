@@ -1,0 +1,2123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Arisan OPS Digital | Kecamatan Tanasitolo</title>
+  <meta name="theme-color" content="#F2A399" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Arisan OPS" />
+
+  <!-- Manifest PWA sebagai Data URI (1 File Tunggal) -->
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Arisan%20OPS%22%2C%22short_name%22%3A%22ArisanOPS%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23FBF9F5%22%2C%22theme_color%22%3A%22%23F2A399%22%2C%22description%22%3A%22Aplikasi%20Manajemen%20Arisan%20OPS%20Modern%20%26%20Transparan%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%3Butf8%2C%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20512%20512'%3E%3Crect%20width%3D'512'%20height%3D'512'%20rx%3D'120'%20fill%3D'%23F2A399'%2F%3E%3Ctext%20x%3D'50%25'%20y%3D'54%25'%20dominant-baseline%3D'middle'%20text-anchor%3D'middle'%20font-family%3D'sans-serif'%20font-weight%3D'800'%20font-size%3D'160'%20fill%3D'%231F1F24'%3EOPS%3C%2Ftext%3E%3C%2Fsvg%3E%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%20maskable%22%7D%5D%7D" />
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            retro: {
+              canvas: '#F5EFE6',
+              cream: '#FBF9F5',
+              coral: '#F2A399',
+              mint: '#B7D5C4',
+              lavender: '#C6B4DC',
+              honey: '#F7C968',
+              ink: '#1F1F24',
+              stroke: '#2D2D34',
+              muted: '#7D7C84',
+              divider: '#DEDAD2',
+            }
+          },
+          boxShadow: {
+            crisp: '0 2px 0 #2D2D34',
+            crispLg: '0 4px 0 #2D2D34',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+    html, body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #F5EFE6;
+      color: #1F1F24;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+    /* Full-Page Overlay agar bersih saat disematkan di Widget HTML/JS Blogger */
+    #blogger-fullscreen-root {
+      position: fixed;
+      inset: 0;
+      z-index: 999999;
+      background-color: #F5EFE6;
+      overflow-y: auto;
+      display: flex;
+      justify-content: center;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .wheel-border {
+      border: 2px solid #2D2D34;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="blogger-fullscreen-root" class="sm:py-4">
+    <!-- APP SHELL CONTAINER (Mobile-First Retro Pastel Frame) -->
+    <div id="app-shell" class="w-full max-w-md min-h-screen sm:min-h-[820px] sm:rounded-[36px] sm:border-2 sm:border-[#2D2D34] bg-[#FBF9F5] relative flex flex-col justify-between overflow-x-hidden">
+
+      <!-- TOAST / MESSAGE BOX (Pengganti alert & confirm) -->
+      <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-[1000001] w-[90%] max-w-sm pointer-events-none flex flex-col gap-2"></div>
+
+      <!-- PWA INSTALL BANNER -->
+      <div id="pwa-install-banner" class="hidden bg-[#F7C968] border-b border-[#2D2D34] px-4 py-2.5 flex items-center justify-between gap-3 z-40">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-full bg-[#FBF9F5] border border-[#2D2D34] flex items-center justify-center text-[#1F1F24] font-extrabold text-xs shrink-0">
+            OPS
+          </div>
+          <div>
+            <p class="text-xs font-extrabold text-[#1F1F24]">Install Arisan OPS</p>
+            <p class="text-[11px] font-medium text-[#1F1F24]/80">Akses cepat dari layar utama</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button id="btn-install-pwa" class="px-3.5 py-1.5 rounded-full bg-[#1F1F24] text-[#FBF9F5] text-xs font-bold active:translate-y-[1px] transition">
+            Install
+          </button>
+          <button id="btn-dismiss-pwa" class="p-1.5 text-[#1F1F24] hover:opacity-70" aria-label="Tutup">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- ================= SCREEN 1: LOGIN (COLOR-BLOCKED CORAL & CREAM SHEET) ================= -->
+      <section id="login-screen" class="flex-1 flex flex-col justify-between bg-[#F2A399]">
+        <!-- Top Pastel Header Area -->
+        <div class="px-6 pt-7 pb-8">
+          <div class="flex items-center justify-between mb-6">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FBF9F5] border border-[#2D2D34] text-[#1F1F24] text-[11px] font-bold uppercase tracking-wider">
+              <span class="w-2 h-2 rounded-full bg-[#F2A399] border border-[#2D2D34]"></span>
+              ARISAN OPS
+            </span>
+            <span id="mode-badge" class="hidden text-[10px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-[#F7C968] text-[#1F1F24] border border-[#2D2D34]">
+              Mode Preview
+            </span>
+          </div>
+
+          <div class="space-y-1.5">
+            <p class="text-[11px] font-bold uppercase tracking-widest text-[#1F1F24]/80">Sistem Manajemen Digital</p>
+            <h1 class="text-3xl font-extrabold tracking-tight text-[#1F1F24] leading-tight">Arisan OPS</h1>
+            <p class="text-xs font-medium text-[#1F1F24]/85 leading-relaxed max-w-[270px]">
+              Pantau setoran anggota, jadwal undian putaran, dan riwayat pemenang secara transparan.
+            </p>
+          </div>
+        </div>
+
+        <!-- Overlapping Cream Sheet -->
+        <div class="flex-1 bg-[#FBF9F5] rounded-t-[30px] border-t border-[#2D2D34] px-6 pt-7 pb-6 flex flex-col justify-between">
+          <div>
+            <!-- Login Form -->
+            <form id="login-form" class="space-y-4">
+              <div>
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-[#1F1F24] mb-1.5 ml-1">Nama Peserta / Email Admin</label>
+                <div class="relative">
+                  <span class="absolute left-4 top-1/2 -translate-y-1/2 text-[#1F1F24]">
+                    <i data-lucide="user" class="w-4 h-4" stroke-width="1.75"></i>
+                  </span>
+                  <input type="text" id="login-username" required placeholder="Ketik Nama Peserta atau Email Admin"
+                    class="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-[#FBF9F5] border border-[#2D2D34] text-sm font-semibold text-[#1F1F24] placeholder:text-[#7D7C84] focus:outline-none focus:bg-white transition" />
+                </div>
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between mb-1.5 ml-1 mr-1">
+                  <label class="block text-[11px] font-bold uppercase tracking-wider text-[#1F1F24]">Password</label>
+                  <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-[#B7D5C4] border border-[#2D2D34] text-[#1F1F24]">Khusus Admin</span>
+                </div>
+                <div class="relative">
+                  <span class="absolute left-4 top-1/2 -translate-y-1/2 text-[#1F1F24]">
+                    <i data-lucide="lock" class="w-4 h-4" stroke-width="1.75"></i>
+                  </span>
+                  <input type="password" id="login-password" placeholder="Kosongkan jika Peserta tanpa password"
+                    class="w-full pl-11 pr-11 py-3.5 rounded-2xl bg-[#FBF9F5] border border-[#2D2D34] text-sm font-semibold text-[#1F1F24] placeholder:text-[#7D7C84] focus:outline-none focus:bg-white transition" />
+                  <button type="button" id="toggle-pass" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#1F1F24] p-1">
+                    <i data-lucide="eye" class="w-4 h-4" stroke-width="1.75"></i>
+                  </button>
+                </div>
+              </div>
+
+              <button type="submit" id="btn-login-submit"
+                class="w-full py-3.5 rounded-full bg-[#F7C968] hover:bg-[#f4be4e] border border-[#2D2D34] shadow-crisp text-[#1F1F24] font-extrabold text-xs uppercase tracking-wider active:translate-y-[1px] transition flex items-center justify-center gap-2 mt-2">
+                <span>Masuk ke Arisan OPS</span>
+                <i data-lucide="arrow-right" class="w-4 h-4" stroke-width="2"></i>
+              </button>
+            </form>
+
+            <!-- Quick Demo Helper (Hanya tampil & dirender saat IS_PREVIEW = true) -->
+            <div id="preview-credentials-box" class="hidden mt-6 p-4 rounded-2xl bg-[#C6B4DC]/35 border border-[#2D2D34]">
+              <p class="text-[11px] font-extrabold uppercase tracking-wider text-[#1F1F24] mb-2.5 flex items-center gap-1.5">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-[#1F1F24]"></i>
+                Akun Uji Coba Preview:
+              </p>
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" data-demo-user="superadmin@arisan.ops" data-demo-pass="edudigital"
+                  class="btn-demo-fill text-left p-2.5 rounded-xl bg-[#FBF9F5] hover:bg-[#F7C968]/40 border border-[#2D2D34] transition">
+                  <span class="block text-[10px] font-extrabold uppercase text-[#1F1F24]">Superadmin</span>
+                  <span class="block text-[10px] text-[#7D7C84] truncate">superadmin</span>
+                </button>
+                <button type="button" data-demo-user="admin@arisan.ops" data-demo-pass="edudigital"
+                  class="btn-demo-fill text-left p-2.5 rounded-xl bg-[#FBF9F5] hover:bg-[#F7C968]/40 border border-[#2D2D34] transition">
+                  <span class="block text-[10px] font-extrabold uppercase text-[#1F1F24]">Admin</span>
+                  <span class="block text-[10px] text-[#7D7C84] truncate">admin</span>
+                </button>
+                <button type="button" data-demo-user="Millie Laraswati" data-demo-pass=""
+                  class="btn-demo-fill text-left p-2.5 rounded-xl bg-[#FBF9F5] hover:bg-[#F7C968]/40 border border-[#2D2D34] transition">
+                  <span class="block text-[10px] font-extrabold uppercase text-[#1F1F24]">Peserta</span>
+                  <span class="block text-[10px] text-[#7D7C84] truncate">Tanpa Pass</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <p class="text-center text-[11px] font-medium text-[#7D7C84] mt-6">
+            &copy; 2026 Arisan OPS • Retro Pastel Edition
+          </p>
+        </div>
+      </section>
+
+      <!-- ================= SCREEN 2: MAIN APP ================= -->
+      <div id="main-app" class="hidden flex-1 flex flex-col justify-between bg-[#F2A399] transition-colors duration-300">
+
+        <!-- TOP COLOR-BLOCKED HEADER + PUTARAN STRIP (Seperti Strip Kalender pada Referensi) -->
+        <header id="top-pastel-header" class="px-5 pt-5 pb-4 text-[#1F1F24]">
+          <!-- Top Bar -->
+          <div class="flex items-center justify-between mb-4">
+            <button data-nav-target="home" class="btn-switch-tab w-9 h-9 rounded-full bg-[#F7C968] border border-[#2D2D34] text-[#1F1F24] flex items-center justify-center active:translate-y-[1px] transition" title="Beranda">
+              <i data-lucide="layout-grid" class="w-4 h-4" stroke-width="1.75"></i>
+            </button>
+            <div class="text-center">
+              <span id="header-group-name" class="text-xs font-extrabold text-[#1F1F24] uppercase tracking-[0.12em]">ARISAN KELUARGA OPS</span>
+            </div>
+            <button id="btn-top-notif" class="w-9 h-9 rounded-full flex items-center justify-center relative active:scale-95 transition" title="Info Putaran">
+              <i data-lucide="bell" class="w-5 h-5 text-[#1F1F24]" stroke-width="1.75"></i>
+              <span id="notif-dot" class="w-2.5 h-2.5 rounded-full bg-[#F7C968] border border-[#2D2D34] absolute top-1.5 right-1.5"></span>
+            </button>
+          </div>
+
+          <!-- Horizontal Strip Selector Putaran (Meniru Strip MON-SUN dengan Kapsul Aktif Hitam) -->
+          <div id="putaran-strip-container" class="grid grid-cols-7 gap-1 text-center items-center">
+            <!-- Di-render dinamis oleh JS -->
+          </div>
+        </header>
+
+        <!-- OVERLAPPING CREAM CONTENT SHEET -->
+        <main class="flex-1 bg-[#FBF9F5] rounded-t-[28px] border-t border-[#2D2D34] px-5 pt-5 pb-28 space-y-4 overflow-y-auto no-scrollbar">
+
+          <!-- TAB 1: BERANDA (HOME - Mengikuti Tata Letak Kartu Referensi) -->
+          <div id="tab-home" class="space-y-4">
+            <!-- Greeting Compact Bar -->
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="text-[11px] font-semibold text-[#7D7C84]">Halo, <span id="user-display-name" class="font-extrabold text-[#1F1F24]">Admin OPS</span></p>
+                <p id="user-role-subtitle" class="text-[11px] text-[#7D7C84]">Jadwal Undian: <span id="hero-jadwal" class="font-bold text-[#1F1F24]">-</span></p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-[#F2A399]/35 border border-[#2D2D34] text-[10px] font-extrabold uppercase tracking-wider text-[#1F1F24]">
+                PUTARAN #<span id="hero-putaran">1</span>
+              </span>
+            </div>
+
+            <!-- Hero KPI Metric + Pill Progress Bar (Meniru "76% WELLNESS INDEX" & Bar Kapsul) -->
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <div class="w-7 h-7 rounded-full bg-[#F2A399] border border-[#2D2D34] flex items-center justify-center shrink-0">
+                    <i data-lucide="heart" class="w-3.5 h-3.5 text-[#1F1F24]" stroke-width="2"></i>
+                  </div>
+                  <div class="flex items-baseline gap-2 min-w-0">
+                    <h3 id="hero-total-dana" class="text-2xl font-extrabold tracking-tight text-[#1F1F24] truncate">Rp 0</h3>
+                    <span class="text-[9px] font-extrabold uppercase leading-tight text-[#7D7C84] shrink-0">
+                      DANA<br/>TERKUMPUL
+                    </span>
+                  </div>
+                </div>
+                <button data-nav-target="setoran" class="btn-switch-tab px-3.5 py-1.5 rounded-full bg-[#FBF9F5] hover:bg-[#F2A399]/25 border border-[#2D2D34] text-[10px] font-extrabold uppercase tracking-wider text-[#1F1F24] shrink-0 active:translate-y-[1px] transition">
+                  CEK SETORAN
+                </button>
+              </div>
+
+              <!-- Pill Progress Bar dengan Garis Tepi #2D2D34 -->
+              <div class="w-full h-7 rounded-full border border-[#2D2D34] bg-[#FBF9F5] p-0.5 flex items-center relative overflow-hidden">
+                <div id="home-pill-progress" class="h-full rounded-full bg-[#F2A399] border-r border-[#2D2D34] transition-all duration-500" style="width: 15%"></div>
+                <span id="hero-target-info" class="absolute inset-0 flex items-center justify-center text-[10px] font-extrabold text-[#1F1F24] pointer-events-none">
+                  0 dari 0 anggota lunas
+                </span>
+              </div>
+            </div>
+
+            <!-- 3-Column Bento Summary Grid (Meniru 3 Kartu Kotak Stress / Health / Self-control) -->
+            <div class="grid grid-cols-3 gap-2.5">
+              <!-- Card 1: Persentase -->
+              <div data-nav-target="setoran" class="btn-switch-tab rounded-2xl border border-[#2D2D34] bg-[#FBF9F5] p-3 flex flex-col justify-between cursor-pointer active:translate-y-[1px] transition">
+                <div class="flex justify-end">
+                  <div class="w-6 h-6 rounded-full bg-[#F2A399]/40 flex items-center justify-center text-[#1F1F24]">
+                    <i data-lucide="percent" class="w-3.5 h-3.5" stroke-width="2"></i>
+                  </div>
+                </div>
+                <div class="mt-2">
+                  <p id="hero-percent" class="text-xl font-extrabold text-[#1F1F24] leading-none">0%</p>
+                  <p class="text-[11px] font-medium text-[#7D7C84] mt-1">Terkumpul</p>
+                </div>
+              </div>
+
+              <!-- Card 2: Iuran Per Anggota -->
+              <div data-nav-target="setoran" class="btn-switch-tab rounded-2xl border border-[#2D2D34] bg-[#FBF9F5] p-3 flex flex-col justify-between cursor-pointer active:translate-y-[1px] transition">
+                <div class="flex justify-end">
+                  <div class="w-6 h-6 rounded-full bg-[#B7D5C4]/60 flex items-center justify-center text-[#1F1F24]">
+                    <i data-lucide="wallet" class="w-3.5 h-3.5" stroke-width="2"></i>
+                  </div>
+                </div>
+                <div class="mt-2">
+                  <p id="card-nominal-short" class="text-lg font-extrabold text-[#1F1F24] leading-none truncate">Rp 0</p>
+                  <p class="text-[11px] font-medium text-[#7D7C84] mt-1">Iuran/Org</p>
+                </div>
+              </div>
+
+              <!-- Card 3: Kandidat Tersisa -->
+              <div data-nav-target="laporan" class="btn-switch-tab rounded-2xl border border-[#2D2D34] bg-[#FBF9F5] p-3 flex flex-col justify-between cursor-pointer active:translate-y-[1px] transition">
+                <div class="flex justify-end">
+                  <div class="w-6 h-6 rounded-full bg-[#C6B4DC]/60 flex items-center justify-center text-[#1F1F24]">
+                    <i data-lucide="users" class="w-3.5 h-3.5" stroke-width="2"></i>
+                  </div>
+                </div>
+                <div class="mt-2">
+                  <p id="home-remaining-count" class="text-xl font-extrabold text-[#1F1F24] leading-none">0</p>
+                  <p class="text-[11px] font-medium text-[#7D7C84] mt-1">Belum Menang</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Kartu Pemenang Terakhir & Info Rekening (Bingkai Crisp Border) -->
+            <div class="rounded-3xl border border-[#2D2D34] bg-[#FBF9F5] p-4 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#7D7C84]">INFORMASI GRUP</span>
+                <button data-nav-target="laporan" class="btn-switch-tab px-3 py-1 rounded-full border border-[#2D2D34] bg-[#C6B4DC]/40 text-[10px] font-extrabold uppercase text-[#1F1F24]">
+                  RIWAYAT
+                </button>
+              </div>
+
+              <!-- Row Pemenang Terakhir -->
+              <div data-nav-target="laporan" class="btn-switch-tab p-3 rounded-2xl bg-[#C6B4DC]/30 border border-[#2D2D34] flex items-center justify-between cursor-pointer">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-9 h-9 rounded-full bg-[#FBF9F5] border border-[#2D2D34] flex items-center justify-center shrink-0">
+                    <i data-lucide="trophy" class="w-4 h-4 text-[#1F1F24]" stroke-width="1.75"></i>
+                  </div>
+                  <div class="min-w-0">
+                    <p class="text-[10px] font-bold uppercase text-[#7D7C84]">Pemenang Terakhir</p>
+                    <p id="card-last-winner" class="text-xs font-extrabold text-[#1F1F24] truncate">Belum ada pemenang</p>
+                  </div>
+                </div>
+                <i data-lucide="chevron-right" class="w-4 h-4 text-[#1F1F24] shrink-0"></i>
+              </div>
+
+              <!-- Row Rekening Bendahara -->
+              <div class="p-3 rounded-2xl bg-[#B7D5C4]/35 border border-[#2D2D34] flex items-center justify-between gap-2">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-9 h-9 rounded-full bg-[#FBF9F5] border border-[#2D2D34] flex items-center justify-center shrink-0">
+                    <i data-lucide="credit-card" class="w-4 h-4 text-[#1F1F24]" stroke-width="1.75"></i>
+                  </div>
+                  <div class="min-w-0">
+                    <p class="text-[10px] font-bold uppercase text-[#7D7C84]">Rekening Setoran (<span id="card-nominal-iuran">Rp 0</span>)</p>
+                    <p id="info-rekening-title" class="text-xs font-extrabold text-[#1F1F24] truncate">Belum diatur</p>
+                  </div>
+                </div>
+                <button id="btn-copy-rekening" class="px-3 py-1.5 rounded-full bg-[#F7C968] border border-[#2D2D34] text-[#1F1F24] text-[10px] font-extrabold uppercase shrink-0 active:translate-y-[1px] transition">
+                  Salin
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: SETORAN ANGGOTA -->
+          <div id="tab-setoran" class="hidden space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="text-lg font-extrabold text-[#1F1F24]">Checklist Setoran</h3>
+                <p class="text-xs font-medium text-[#7D7C84]">Putaran Ke-<span id="setoran-putaran-label">1</span></p>
+              </div>
+              <button id="btn-add-member-top" class="hidden px-3.5 py-2 rounded-full bg-[#F7C968] border border-[#2D2D34] text-[#1F1F24] text-xs font-extrabold flex items-center gap-1.5 active:translate-y-[1px] transition">
+                <i data-lucide="user-plus" class="w-3.5 h-3.5" stroke-width="2"></i>
+                <span>Anggota</span>
+              </button>
+            </div>
+
+            <!-- Segmented Control Filter (Gaya Pill Outline Referensi: DAILY / WEEKLY / MONTHLY) -->
+            <div class="grid grid-cols-3 gap-1.5 p-1 rounded-full bg-[#FBF9F5] border border-[#2D2D34]">
+              <button data-filter="ALL" id="filter-all" class="btn-setoran-filter py-1.5 rounded-full text-[11px] font-extrabold uppercase bg-[#B7D5C4] border border-[#2D2D34] text-[#1F1F24] transition">
+                Semua (<span id="count-all">0</span>)
+              </button>
+              <button data-filter="LUNAS" id="filter-lunas" class="btn-setoran-filter py-1.5 rounded-full text-[11px] font-bold uppercase text-[#7D7C84] border border-transparent transition">
+                Lunas (<span id="count-lunas">0</span>)
+              </button>
+              <button data-filter="BELUM" id="filter-belum" class="btn-setoran-filter py-1.5 rounded-full text-[11px] font-bold uppercase text-[#7D7C84] border border-transparent transition">
+                Belum (<span id="count-belum">0</span>)
+              </button>
+            </div>
+
+            <!-- List Setoran Anggota -->
+            <div id="setoran-list-container" class="space-y-2.5">
+              <!-- Di-render dinamis oleh JS -->
+            </div>
+
+            <!-- Tombol Kocok Pemenang (Khusus Admin) -->
+            <button id="btn-admin-batch-action" class="hidden w-full py-3.5 rounded-full bg-[#F2A399] border border-[#2D2D34] shadow-crisp text-[#1F1F24] text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-2 active:translate-y-[1px] transition mt-2">
+              <i data-lucide="sparkles" class="w-4 h-4" stroke-width="2"></i>
+              <span>Mulai Kocok Pemenang Putaran Ini</span>
+            </button>
+          </div>
+
+          <!-- TAB 3: LAPORAN & RIWAYAT (Dengan Capsule Bar Chart Ala Referensi) -->
+          <div id="tab-laporan" class="hidden space-y-4">
+            <div>
+              <h3 class="text-lg font-extrabold text-[#1F1F24]">Progres & Riwayat</h3>
+              <p class="text-xs font-medium text-[#7D7C84]">Transparansi putaran dan grafik pemenang</p>
+            </div>
+
+            <!-- Progress Score Card + Pill Bar -->
+            <div class="p-4 rounded-3xl bg-[#FBF9F5] border border-[#2D2D34] space-y-3">
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-[10px] font-extrabold uppercase tracking-wider text-[#7D7C84]">Progres Putaran Arisan</p>
+                  <div class="flex items-baseline gap-2 mt-0.5">
+                    <span id="progress-score-number" class="text-3xl font-extrabold text-[#1F1F24]">0/0</span>
+                    <span class="text-xs font-bold text-[#7D7C84]">Putaran Selesai</span>
+                  </div>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-[#C6B4DC] border border-[#2D2D34] text-[10px] font-extrabold uppercase text-[#1F1F24]">
+                  <span id="remaining-candidates-badge">0</span> TERSISA
+                </span>
+              </div>
+
+              <!-- Pill Progress Bar -->
+              <div class="w-full h-5 rounded-full border border-[#2D2D34] bg-[#FBF9F5] p-0.5 overflow-hidden">
+                <div id="progress-bar-fill" class="h-full rounded-full bg-[#C6B4DC] border-r border-[#2D2D34] transition-all duration-500" style="width: 10%"></div>
+              </div>
+              <p id="remaining-candidates-text" class="text-[11px] font-medium text-[#7D7C84]">
+                0 anggota belum mendapat giliran
+              </p>
+            </div>
+
+            <!-- Grafik Batang Kapsul Vertikal (Meniru Grafik Batang Kapsul pada Referensi) -->
+            <div class="p-4 rounded-3xl bg-[#FBF9F5] border border-[#2D2D34] space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#7D7C84]">GRAFIK DANA PER PUTARAN</span>
+                <span class="px-3 py-0.5 rounded-full border border-[#2D2D34] text-[10px] font-extrabold text-[#1F1F24]">PER PUTARAN</span>
+              </div>
+              <div id="capsule-chart-container" class="relative h-36 pt-4 pb-1 flex items-end justify-around gap-2 border-b border-[#DEDAD2]">
+                <!-- Garis putus-putus horizontal ala referensi -->
+                <div class="absolute inset-x-0 top-1/2 border-t border-dashed border-[#DEDAD2] pointer-events-none"></div>
+                <!-- Batang kapsul di-render dinamis oleh JS -->
+              </div>
+            </div>
+
+            <!-- Daftar Riwayat Pemenang -->
+            <div>
+              <h4 class="text-xs font-extrabold uppercase tracking-wider text-[#1F1F24] mb-2.5">Daftar Pemenang Per Putaran</h4>
+              <div id="winners-list-container" class="space-y-2.5">
+                <!-- Di-render dinamis oleh JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 4: PROFIL & PENGATURAN (PROFILE) -->
+          <div id="tab-profil" class="hidden space-y-4">
+            <!-- Profile Card -->
+            <div class="p-4 rounded-3xl bg-[#C6B4DC]/35 border border-[#2D2D34] flex items-center gap-4">
+              <div class="w-14 h-14 rounded-2xl bg-[#F7C968] border border-[#2D2D34] text-[#1F1F24] flex items-center justify-center text-xl font-extrabold shrink-0">
+                <span id="profile-avatar-initial">A</span>
+              </div>
+              <div>
+                <span id="profile-role-badge" class="inline-block px-2.5 py-0.5 rounded-full bg-[#FBF9F5] border border-[#2D2D34] text-[#1F1F24] text-[10px] font-extrabold uppercase tracking-wider mb-1">
+                  Admin
+                </span>
+                <h3 id="profile-full-name" class="text-base font-extrabold text-[#1F1F24]">Admin OPS</h3>
+                <p id="profile-username-text" class="text-xs font-medium text-[#7D7C84]">@admin • Aktif</p>
+              </div>
+            </div>
+
+            <!-- Pengaturan Arisan (Form Edit Khusus Admin/Superadmin) -->
+            <div id="admin-settings-card" class="hidden p-4 rounded-3xl bg-[#FBF9F5] border border-[#2D2D34] space-y-3">
+              <h4 class="text-xs font-extrabold uppercase tracking-wider text-[#1F1F24] flex items-center gap-2">
+                <i data-lucide="settings" class="w-4 h-4 text-[#1F1F24]" stroke-width="1.75"></i>
+                Pengaturan Grup Arisan
+              </h4>
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <label class="block text-[11px] font-bold text-[#1F1F24]">Nama Grup Arisan</label>
+                  <span id="lock-nama-grup-badge" class="hidden text-[10px] font-bold text-[#1F1F24] bg-[#F7C968] px-2 py-0.5 rounded-full border border-[#2D2D34] flex items-center gap-1">
+                    <i data-lucide="lock" class="w-3 h-3"></i> Superadmin
+                  </span>
+                </div>
+                <input type="text" id="set-nama-grup" class="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF9F5] border border-[#2D2D34] text-xs font-bold text-[#1F1F24] disabled:bg-[#F5EFE6] disabled:text-[#7D7C84] disabled:cursor-not-allowed" />
+              </div>
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-[11px] font-bold text-[#1F1F24] mb-1">Nominal Iuran (Rp)</label>
+                  <input type="number" id="set-nominal" class="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF9F5] border border-[#2D2D34] text-xs font-bold text-[#1F1F24]" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-[#1F1F24] mb-1">Jadwal Undian</label>
+                  <input type="text" id="set-jadwal" class="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF9F5] border border-[#2D2D34] text-xs font-bold text-[#1F1F24]" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-[#1F1F24] mb-1">Info Rekening / E-Wallet</label>
+                <input type="text" id="set-rekening" class="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF9F5] border border-[#2D2D34] text-xs font-bold text-[#1F1F24]" />
+              </div>
+              <button id="btn-save-settings" class="w-full py-2.5 rounded-full bg-[#B7D5C4] border border-[#2D2D34] shadow-crisp text-[#1F1F24] text-xs font-extrabold uppercase tracking-wider active:translate-y-[1px] transition">
+                Simpan Perubahan
+              </button>
+            </div>
+
+            <!-- Panel Kontrol Eksklusif Superadmin -->
+            <div id="superadmin-panel-card" class="hidden p-4 rounded-3xl bg-[#C6B4DC]/30 border border-[#2D2D34] space-y-3.5">
+              <div class="flex items-center justify-between">
+                <h4 class="text-xs font-extrabold uppercase tracking-wider text-[#1F1F24] flex items-center gap-1.5">
+                  <i data-lucide="shield-check" class="w-4 h-4 text-[#1F1F24]" stroke-width="2"></i>
+                  Kontrol Superadmin
+                </h4>
+                <span class="px-2.5 py-0.5 rounded-full bg-[#1F1F24] text-[#FBF9F5] text-[10px] font-bold">Full Access</span>
+              </div>
+
+              <!-- Kelola Role & Hapus Anggota -->
+              <div>
+                <p class="text-[11px] font-bold text-[#1F1F24] mb-2">Manajemen Hak Akses & Anggota</p>
+                <div id="superadmin-members-list" class="space-y-2 max-h-56 overflow-y-auto no-scrollbar">
+                  <!-- Di-render dinamis oleh JS -->
+                </div>
+              </div>
+
+              <!-- Reset Siklus Putaran Arisan -->
+              <div class="pt-3 border-t border-[#2D2D34]/30">
+                <p class="text-[11px] font-bold text-[#1F1F24] mb-1">Reset Siklus Arisan</p>
+                <p class="text-[10px] text-[#4A4A52] mb-2.5">Kembalikan putaran ke #1 dan reset status menang semua anggota.</p>
+                <button id="btn-reset-cycle" class="w-full py-2.5 rounded-full bg-[#1F1F24] text-[#FBF9F5] border border-[#2D2D34] text-xs font-extrabold uppercase tracking-wider active:translate-y-[1px] transition flex items-center justify-center gap-1.5">
+                  <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                  <span id="btn-reset-cycle-label">Reset Putaran ke #1</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Menu Bantuan & PWA -->
+            <div class="space-y-2.5">
+              <button id="btn-manual-pwa" class="w-full p-3.5 rounded-2xl bg-[#FBF9F5] border border-[#2D2D34] flex items-center justify-between text-left active:translate-y-[1px] transition">
+                <div class="flex items-center gap-3">
+                  <div class="w-9 h-9 rounded-full bg-[#C6B4DC] border border-[#2D2D34] text-[#1F1F24] flex items-center justify-center">
+                    <i data-lucide="smartphone" class="w-4 h-4" stroke-width="1.75"></i>
+                  </div>
+                  <div>
+                    <p class="text-xs font-extrabold text-[#1F1F24]">Install Aplikasi (PWA)</p>
+                    <p class="text-[11px] text-[#7D7C84]">Pasang di layar utama Android / iOS / PC</p>
+                  </div>
+                </div>
+                <i data-lucide="chevron-right" class="w-4 h-4 text-[#1F1F24]"></i>
+              </button>
+
+              <button id="btn-logout-user" class="w-full p-3.5 rounded-2xl bg-[#F2A399]/35 border border-[#2D2D34] flex items-center justify-between text-left active:translate-y-[1px] transition">
+                <div class="flex items-center gap-3">
+                  <div class="w-9 h-9 rounded-full bg-[#F2A399] border border-[#2D2D34] text-[#1F1F24] flex items-center justify-center">
+                    <i data-lucide="log-out" class="w-4 h-4" stroke-width="1.75"></i>
+                  </div>
+                  <div>
+                    <p class="text-xs font-extrabold text-[#1F1F24]">Keluar Akun</p>
+                    <p class="text-[11px] text-[#4A4A52]">Akhiri sesi login saat ini</p>
+                  </div>
+                </div>
+                <i data-lucide="chevron-right" class="w-4 h-4 text-[#1F1F24]"></i>
+              </button>
+            </div>
+          </div>
+
+        </main>
+
+        <!-- BOTTOM NAVIGATION BAR (Kapsul Honey Mustard #F7C968 Ala Referensi - Posisi 4 Tab + 1 Center FAB Tetap 100%) -->
+        <nav class="fixed bottom-3 left-1/2 -translate-x-1/2 w-[92%] max-w-[410px] rounded-full bg-[#F7C968] border border-[#2D2D34] shadow-crisp px-4 py-2 flex items-center justify-between z-30">
+          <button data-nav-target="home" id="nav-home" class="btn-switch-tab flex flex-col items-center gap-0.5 py-0.5 px-2 text-[#1F1F24] transition">
+            <span class="nav-indicator w-7 h-7 rounded-full bg-[#1F1F24] text-[#FBF9F5] flex items-center justify-center">
+              <i data-lucide="home" class="w-4 h-4" stroke-width="1.75"></i>
+            </span>
+            <span class="text-[9px] font-extrabold uppercase tracking-wider">Beranda</span>
+          </button>
+
+          <button data-nav-target="setoran" id="nav-setoran" class="btn-switch-tab flex flex-col items-center gap-0.5 py-0.5 px-2 text-[#1F1F24]/70 transition">
+            <span class="nav-indicator w-7 h-7 rounded-full flex items-center justify-center">
+              <i data-lucide="clipboard-check" class="w-4 h-4" stroke-width="1.75"></i>
+            </span>
+            <span class="text-[9px] font-bold uppercase tracking-wider">Setoran</span>
+          </button>
+
+          <!-- Center Prominent FAB (Posisi Tengah Tetap Sama) -->
+          <button id="center-fab-btn"
+            class="w-12 h-12 -mt-6 rounded-full bg-[#1F1F24] text-[#F7C968] border-2 border-[#2D2D34] shadow-crisp flex items-center justify-center active:scale-95 transition"
+            title="Kocok Arisan / Kartu Status">
+            <i data-lucide="sparkles" id="center-fab-icon" class="w-5 h-5" stroke-width="2"></i>
+          </button>
+
+          <button data-nav-target="laporan" id="nav-laporan" class="btn-switch-tab flex flex-col items-center gap-0.5 py-0.5 px-2 text-[#1F1F24]/70 transition">
+            <span class="nav-indicator w-7 h-7 rounded-full flex items-center justify-center">
+              <i data-lucide="bar-chart-3" class="w-4 h-4" stroke-width="1.75"></i>
+            </span>
+            <span class="text-[9px] font-bold uppercase tracking-wider">Riwayat</span>
+          </button>
+
+          <button data-nav-target="profil" id="nav-profil" class="btn-switch-tab flex flex-col items-center gap-0.5 py-0.5 px-2 text-[#1F1F24]/70 transition">
+            <span class="nav-indicator w-7 h-7 rounded-full flex items-center justify-center">
+              <i data-lucide="user" class="w-4 h-4" stroke-width="1.75"></i>
+            </span>
+            <span class="text-[9px] font-bold uppercase tracking-wider">Profil</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- ================= MODAL KOCOK ARISAN (SPINNING WHEEL) ================= -->
+      <div id="modal-kocok" class="hidden fixed inset-0 z-[1000000] bg-[#1F1F24]/50 flex items-end sm:items-center justify-center p-4">
+        <div class="w-full max-w-md bg-[#FBF9F5] border-2 border-[#2D2D34] rounded-3xl p-5 shadow-crispLg space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-[10px] font-extrabold uppercase tracking-widest text-[#1F1F24] bg-[#F2A399] px-2.5 py-0.5 rounded-full border border-[#2D2D34]">Undian Putaran Ke-<span id="modal-kocok-putaran">1</span></span>
+              <h3 class="text-lg font-extrabold text-[#1F1F24] mt-1">Kocok Pemenang Arisan</h3>
+            </div>
+            <button data-close-modal="modal-kocok" class="btn-close-modal w-8 h-8 rounded-full bg-[#F7C968] border border-[#2D2D34] text-[#1F1F24] flex items-center justify-center">
+              <i data-lucide="x" class="w-4 h-4" stroke-width="2"></i>
+            </button>
+          </div>
+
+          <!-- Info Hadiah & Hasil -->
+          <div class="flex items-center justify-between px-4 py-2.5 rounded-2xl bg-[#B7D5C4]/40 border border-[#2D2D34]">
+            <span id="kocok-hadiah-text" class="text-xs font-extrabold text-[#1F1F24]">Total Hadiah: Rp 0</span>
+            <span id="kocok-rolling-name" class="text-xs font-extrabold text-[#1F1F24] truncate max-w-[160px]">Siap Diputar</span>
+          </div>
+
+          <!-- Roda Putar Interaktif -->
+          <div class="relative flex items-center justify-center py-2 select-none">
+            <div id="wheel-wrapper" class="relative w-[285px] h-[285px] sm:w-[305px] sm:h-[305px] cursor-pointer group">
+              <canvas id="arisan-wheel-canvas" class="w-full h-full rounded-full wheel-border transition-transform duration-150 group-active:scale-[0.99]"></canvas>
+
+              <!-- Teks Melengkung Overlay -->
+              <svg id="wheel-instruction-overlay" viewBox="0 0 300 300" class="absolute inset-0 w-full h-full pointer-events-none transition-opacity duration-300">
+                <defs>
+                  <path id="topArcPath" d="M 55,150 A 95,95 0 0,1 245,150" />
+                  <path id="bottomArcPath" d="M 48,150 A 102,102 0 0,0 252,150" />
+                  <filter id="wheelTextShadow" x="-20%" y="-20%" width="140%" height="140%">
+                    <feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#1F1F24" flood-opacity="0.85" />
+                  </filter>
+                </defs>
+                <text fill="#FBF9F5" font-size="17" font-weight="800" letter-spacing="0.5" filter="url(#wheelTextShadow)">
+                  <textPath href="#topArcPath" startOffset="50%" text-anchor="middle">
+                    Klik untuk memutar
+                  </textPath>
+                </text>
+                <text fill="#FBF9F5" font-size="15" font-weight="800" letter-spacing="0.3" filter="url(#wheelTextShadow)">
+                  <textPath href="#bottomArcPath" startOffset="50%" text-anchor="middle">
+                    atau tekan ctrl+enter
+                  </textPath>
+                </text>
+              </svg>
+
+              <!-- Lingkaran Putih Tengah -->
+              <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-14 h-14 rounded-full bg-[#FBF9F5] border-2 border-[#2D2D34] pointer-events-none flex items-center justify-center">
+                <div class="w-3.5 h-3.5 rounded-full bg-[#F7C968] border border-[#2D2D34]"></div>
+              </div>
+
+              <!-- Jarum Penunjuk Segitiga di Kanan -->
+              <div class="absolute top-1/2 -right-3 -translate-y-1/2 pointer-events-none z-10">
+                <svg width="34" height="34" viewBox="0 0 36 36">
+                  <polygon points="2,18 32,4 27,18 32,32" fill="#F7C968" stroke="#2D2D34" stroke-width="2" stroke-linejoin="round" />
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div id="kocok-actions-area" class="space-y-2">
+            <button id="btn-start-spin" class="w-full py-3.5 rounded-full bg-[#F7C968] border border-[#2D2D34] shadow-crisp text-[#1F1F24] text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-2 active:translate-y-[1px] transition">
+              <i data-lucide="play" class="w-4 h-4" stroke-width="2"></i>
+              <span>Putar Roda Undian (Ctrl + Enter)</span>
+            </button>
+            <button id="btn-confirm-winner" class="hidden w-full py-3.5 rounded-full bg-[#B7D5C4] border border-[#2D2D34] shadow-crisp text-[#1F1F24] text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-2 active:translate-y-[1px] transition">
+              <i data-lucide="check" class="w-4 h-4" stroke-width="2"></i>
+              <span>Sah-kan Pemenang & Lanjut Putaran</span>
+            </button>
+            <button id="btn-cancel-winner" class="hidden w-full py-3 rounded-full bg-[#F2A399]/50 hover:bg-[#F2A399] text-[#1F1F24] border border-[#2D2D34] text-xs font-bold flex items-center justify-center gap-2 active:translate-y-[1px] transition">
+              <i data-lucide="user-x" class="w-4 h-4" stroke-width="2"></i>
+              <span>Tidak Hadir Kumpul • Batalkan & Kocok Ulang</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= MODAL TAMBAH ANGGOTA (ADMIN / SUPERADMIN) ================= -->
+      <div id="modal-add-member" class="hidden fixed inset-0 z-[1000000] bg-[#1F1F24]/50 flex items-end sm:items-center justify-center p-4">
+        <div class="w-full max-w-md bg-[#FBF9F5] border-2 border-[#2D2D34] rounded-3xl p-6 shadow-crispLg space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-extrabold text-[#1F1F24]">Tambah Anggota Baru</h3>
+            <button data-close-modal="modal-add-member" class="btn-close-modal w-8 h-8 rounded-full bg-[#F7C968] border border-[#2D2D34] text-[#1F1F24] flex items-center justify-center">
+              <i data-lucide="x" class="w-4 h-4" stroke-width="2"></i>
+            </button>
+          </div>
+          <form id="form-add-member" class="space-y-3">
+            <div>
+              <label class="block text-xs font-bold text-[#1F1F24] mb-1">Nama Lengkap</label>
+              <input type="text" id="new-member-name" required placeholder="Contoh: Siti Rahmawati"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF9F5] border border-[#2D2D34] text-xs font-bold text-[#1F1F24]" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-[#1F1F24] mb-1">No. WhatsApp / HP</label>
+              <input type="text" id="new-member-phone" placeholder="0812xxxxxxxx"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF9F5] border border-[#2D2D34] text-xs font-bold text-[#1F1F24]" />
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-xs font-bold text-[#1F1F24] mb-1">Username Login</label>
+                <input type="text" id="new-member-username" required placeholder="siti26"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF9F5] border border-[#2D2D34] text-xs font-bold text-[#1F1F24]" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-[#1F1F24] mb-1">Password (Opsional)</label>
+                <input type="text" id="new-member-password" placeholder="Kosongkan jika bebas"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF9F5] border border-[#2D2D34] text-xs font-bold text-[#1F1F24]" />
+              </div>
+            </div>
+            <div id="new-member-role-wrapper" class="hidden">
+              <label class="block text-xs font-bold text-[#1F1F24] mb-1">Hak Akses (Role)</label>
+              <select id="new-member-role" class="w-full px-3.5 py-2.5 rounded-xl bg-[#FBF9F5] border border-[#2D2D34] text-xs font-bold text-[#1F1F24]">
+                <option value="Peserta">Peserta (Anggota Biasa)</option>
+                <option value="Admin">Admin (Bendahara / Pengurus)</option>
+              </select>
+            </div>
+            <button type="submit" id="btn-submit-new-member" class="w-full py-3 rounded-full bg-[#B7D5C4] border border-[#2D2D34] shadow-crisp text-[#1F1F24] text-xs font-extrabold uppercase tracking-wider mt-2">
+              Simpan Anggota ke Arisan
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- ================= MODAL KARTU STATUS PESERTA (NON-ADMIN FAB) ================= -->
+      <div id="modal-peserta-status" class="hidden fixed inset-0 z-[1000000] bg-[#1F1F24]/50 flex items-end sm:items-center justify-center p-4">
+        <div class="w-full max-w-md bg-[#FBF9F5] border-2 border-[#2D2D34] rounded-3xl p-6 shadow-crispLg space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-extrabold text-[#1F1F24]">Kartu Kepesertaan Saya</h3>
+            <button data-close-modal="modal-peserta-status" class="btn-close-modal w-8 h-8 rounded-full bg-[#F7C968] border border-[#2D2D34] text-[#1F1F24] flex items-center justify-center">
+              <i data-lucide="x" class="w-4 h-4" stroke-width="2"></i>
+            </button>
+          </div>
+          <div id="peserta-card-detail" class="p-5 rounded-2xl bg-[#C6B4DC]/35 border border-[#2D2D34] space-y-2">
+            <!-- Diisi dinamis -->
+          </div>
+          <button data-close-modal="modal-peserta-status" class="btn-close-modal w-full py-3 rounded-full bg-[#F7C968] border border-[#2D2D34] shadow-crisp text-[#1F1F24] text-xs font-extrabold uppercase tracking-wider">
+            Tutup
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ================= APPLICATION LOGIC (ES MODULE + SUPABASE) ================= -->
+  <script type="module">
+    import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
+
+    // =========================================================================
+    // KONFIGURASI DEPLOYMENT SUPABASE
+    // Ubah IS_PREVIEW menjadi false SAAT DEPLOY agar mode preview & data dummy
+    // hilang 100% dan aplikasi terhubung langsung ke Supabase secara real-time.
+    // =========================================================================
+    const IS_PREVIEW = false;
+    const SUPABASE_URL = "https://voxovovjuwbhftnccpjz.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_3P08c2gQ3mQP-LHyLSIa1Q_L1Fv2-SG";
+
+    // Inisialisasi Client Supabase hanya saat IS_PREVIEW === false
+    let supabase = null;
+    if (!IS_PREVIEW && SUPABASE_URL.startsWith('http')) {
+      supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    }
+
+    // 1. STATE APLIKASI
+    let currentUser = null;
+    let currentFilter = 'ALL';
+    let selectedWinnerCandidate = null;
+    let deferredPrompt = null;
+    let wheelAngle = 0;
+    let isSpinning = false;
+    let wheelAnimFrame = null;
+    let resetConfirmPending = false;
+    let resetConfirmTimer = null;
+
+    // Palet pastel harmonis dengan tema gambar referensi (Mint, Lavender, Honey, Coral)
+    const WHEEL_SEGMENT_COLORS = [
+      '#B7D5C4', // Mint Sage
+      '#C6B4DC', // Soft Lavender
+      '#F7C968', // Honey Mustard
+      '#F2A399'  // Coral Salmon
+    ];
+
+    // State Awal Kosong (Digunakan saat Produksi / Sebelum Fetch)
+    let appState = {
+      settings: {
+        namaGrup: 'Arisan Keluarga OPS',
+        nominal: 0,
+        jadwal: '-',
+        rekening: '-'
+      },
+      putaranAktif: 1,
+      members: [],
+      setoran: [],
+      winners: []
+    };
+
+    // Data Dummy Minimalis (HANYA dimuat ke memori saat IS_PREVIEW === true)
+    function loadPreviewMockData() {
+      if (!IS_PREVIEW) return;
+      appState = {
+        settings: {
+          namaGrup: 'Arisan Keluarga OPS',
+          nominal: 200000,
+          jadwal: 'Minggu, 20 Des 2026',
+          rekening: 'BCA 1234567890 a.n Bendahara OPS'
+        },
+        putaranAktif: 2,
+        members: [
+          { username: 'superadmin', email: 'superadmin@arisan.ops', nama: 'Superadmin OPS', phone: '081200000000', role: 'Superadmin', statusMenang: 'Belum', putaranMenang: null },
+          { username: 'admin', email: 'admin@arisan.ops', nama: 'Admin OPS (Bendahara)', phone: '081234567890', role: 'Admin', statusMenang: 'Sudah', putaranMenang: 1 },
+          { username: 'millie', email: '', nama: 'Millie Laraswati', phone: '081298765432', role: 'Peserta', statusMenang: 'Belum', putaranMenang: null },
+          { username: 'diya', email: '', nama: 'Diya Rahma', phone: '081311223344', role: 'Peserta', statusMenang: 'Belum', putaranMenang: null }
+        ],
+        setoran: [
+          { username: 'superadmin', nama: 'Superadmin OPS', status: 'Lunas', tanggal: '09 Des 2026' },
+          { username: 'admin', nama: 'Admin OPS (Bendahara)', status: 'Lunas', tanggal: '10 Des 2026' },
+          { username: 'millie', nama: 'Millie Laraswati', status: 'Lunas', tanggal: '11 Des 2026' },
+          { username: 'diya', nama: 'Diya Rahma', status: 'Belum', tanggal: '-' }
+        ],
+        winners: [
+          { putaran: 1, username: 'admin', nama: 'Admin OPS (Bendahara)', tanggal: '20 Nov 2026', totalHadiah: 800000 }
+        ]
+      };
+    }
+
+    // 2. SERVICE WORKER OFFLINE CACHING (PWA 1 FILE)
+    function initServiceWorker() {
+      if ('serviceWorker' in navigator) {
+        const swCode = `
+          const CACHE_NAME = 'arisan-ops-supabase-v2';
+          self.addEventListener('install', (e) => self.skipWaiting());
+          self.addEventListener('activate', (e) => e.waitUntil(clients.claim()));
+          self.addEventListener('fetch', (e) => {
+            if (e.request.method !== 'GET') return;
+            e.respondWith(
+              fetch(e.request).catch(() => caches.match(e.request))
+            );
+          });
+        `;
+        const swBlob = new Blob([swCode], { type: 'application/javascript' });
+        navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+      }
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        const banner = document.getElementById('pwa-install-banner');
+        if (banner) banner.classList.remove('hidden');
+      });
+
+      document.getElementById('btn-install-pwa').addEventListener('click', async () => {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        document.getElementById('pwa-install-banner').classList.add('hidden');
+      });
+
+      document.getElementById('btn-dismiss-pwa').addEventListener('click', () => {
+        document.getElementById('pwa-install-banner').classList.add('hidden');
+      });
+    }
+
+    // 3. HELPER FORMAT & TOAST NOTIFIKASI
+    function formatRupiah(num) {
+      return 'Rp ' + Number(num || 0).toLocaleString('id-ID');
+    }
+
+    function formatShortRupiah(num) {
+      const val = Number(num || 0);
+      if (val >= 1000000) return 'Rp ' + (val / 1000000).toFixed(1).replace(/\.0$/, '') + 'jt';
+      if (val >= 1000) return 'Rp ' + Math.round(val / 1000) + 'rb';
+      return 'Rp ' + val;
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const bgStyle =
+        type === 'error'
+          ? 'bg-[#F2A399] text-[#1F1F24] border border-[#2D2D34] shadow-crisp'
+          : type === 'info'
+          ? 'bg-[#C6B4DC] text-[#1F1F24] border border-[#2D2D34] shadow-crisp'
+          : 'bg-[#B7D5C4] text-[#1F1F24] border border-[#2D2D34] shadow-crisp';
+
+      toast.className = `${bgStyle} px-4 py-3 rounded-2xl text-xs font-extrabold flex items-center justify-between gap-2 transition-all duration-300 transform translate-y-0 opacity-100 pointer-events-auto`;
+      toast.innerHTML = `<span>${message}</span>`;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', '-translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    function hasAdminAccess() {
+      return currentUser && (currentUser.role === 'Admin' || currentUser.role === 'Superadmin');
+    }
+
+    function isSuperadmin() {
+      return currentUser && currentUser.role === 'Superadmin';
+    }
+
+    // 4. SINKRONISASI DATA SUPABASE (SAAT IS_PREVIEW = false)
+    async function loadDataFromSupabase() {
+      if (IS_PREVIEW || !supabase) return;
+
+      const [settingsRes, membersRes, winnersRes] = await Promise.all([
+        supabase.from('arisan_settings').select('*').eq('id', 1).maybeSingle(),
+        supabase.from('arisan_members').select('*').order('created_at', { ascending: true }),
+        supabase.from('arisan_winners').select('*').order('putaran', { ascending: true })
+      ]);
+
+      if (settingsRes.error) throw settingsRes.error;
+      if (membersRes.error) throw membersRes.error;
+      if (winnersRes.error) throw winnersRes.error;
+
+      const sData = settingsRes.data || {
+        nama_grup: 'Arisan Keluarga OPS',
+        nominal: 200000,
+        jadwal: 'Belum dijadwalkan',
+        rekening: 'Belum diatur',
+        putaran_aktif: 1
+      };
+
+      appState.settings = {
+        namaGrup: sData.nama_grup,
+        nominal: Number(sData.nominal || 0),
+        jadwal: sData.jadwal || '-',
+        rekening: sData.rekening || '-'
+      };
+      appState.putaranAktif = Number(sData.putaran_aktif || 1);
+
+      appState.members = (membersRes.data || []).map((m) => ({
+        username: m.username,
+        nama: m.nama,
+        phone: m.phone || '',
+        role: m.role || 'Peserta',
+        statusMenang: m.status_menang || 'Belum',
+        putaranMenang: m.putaran_menang || null
+      }));
+
+      appState.winners = (winnersRes.data || []).map((w) => ({
+        putaran: w.putaran,
+        username: w.username,
+        nama: w.nama,
+        tanggal: w.tanggal,
+        totalHadiah: Number(w.total_hadiah || 0)
+      }));
+
+      const { data: setoranRows, error: setoranErr } = await supabase
+        .from('arisan_setoran')
+        .select('*')
+        .eq('putaran', appState.putaranAktif);
+
+      if (setoranErr) throw setoranErr;
+
+      const setoranMap = new Map((setoranRows || []).map((r) => [r.username, r]));
+      appState.setoran = appState.members.map((m) => {
+        const found = setoranMap.get(m.username);
+        return {
+          username: m.username,
+          nama: m.nama,
+          status: found ? found.status : 'Belum',
+          tanggal: found ? found.tanggal : '-'
+        };
+      });
+    }
+
+    // 5. HYBRID AUTHENTICATION (Admin via Supabase Auth, Peserta via Tabel Database)
+    document.getElementById('toggle-pass').addEventListener('click', () => {
+      const inp = document.getElementById('login-password');
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+    });
+
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const rawInput = document.getElementById('login-username').value.trim();
+      const lowerInput = rawInput.toLowerCase();
+      const password = document.getElementById('login-password').value.trim();
+
+      if (!rawInput) {
+        showToast('Harap masukkan Nama Peserta atau Email/Username Admin.', 'error');
+        return;
+      }
+
+      const btn = document.getElementById('btn-login-submit');
+      btn.disabled = true;
+      btn.innerHTML = '<span>Memverifikasi...</span>';
+
+      try {
+        if (IS_PREVIEW) {
+          await new Promise((r) => setTimeout(r, 250));
+          if (lowerInput === 'superadmin' || lowerInput === 'superadmin@arisan.ops') {
+            if (password === 'edudigital') {
+              currentUser = { username: 'superadmin', nama: 'Superadmin OPS', role: 'Superadmin' };
+              enterMainApp();
+            } else {
+              showToast('Password Superadmin salah!', 'error');
+            }
+          } else if (lowerInput === 'admin' || lowerInput === 'admin@arisan.ops') {
+            if (password === 'edudigital') {
+              currentUser = { username: 'admin', nama: 'Admin OPS (Bendahara)', role: 'Admin' };
+              enterMainApp();
+            } else {
+              showToast('Password Admin salah!', 'error');
+            }
+          } else {
+            const matched = appState.members.find(
+              (m) => m.role === 'Peserta' && (m.nama.toLowerCase() === lowerInput || m.username.toLowerCase() === lowerInput)
+            );
+            if (matched) {
+              currentUser = { username: matched.username, nama: matched.nama, role: matched.role };
+              enterMainApp();
+            } else {
+              showToast('Nama peserta tidak ditemukan di mode preview.', 'error');
+            }
+          }
+        } else {
+          if (!supabase) {
+            throw new Error('Konfigurasi SUPABASE_URL dan SUPABASE_ANON_KEY belum diisi!');
+          }
+
+          const isEmailFormat = lowerInput.includes('@');
+          if (isEmailFormat || password.length > 0) {
+            const emailToAuth = isEmailFormat ? lowerInput : `${lowerInput}@arisan.ops`;
+            const { data: authData, error: authError } = await supabase.auth.signInWithPassword({
+              email: emailToAuth,
+              password: password
+            });
+
+            if (!authError && authData.user) {
+              const userPrefix = authData.user.email.split('@')[0].toLowerCase();
+              const { data: memberProfile } = await supabase
+                .from('arisan_members')
+                .select('*')
+                .or(`username.eq.${userPrefix},username.eq.${authData.user.email}`)
+                .maybeSingle();
+
+              currentUser = {
+                username: memberProfile ? memberProfile.username : userPrefix,
+                nama: memberProfile ? memberProfile.nama : userPrefix.toUpperCase(),
+                role: memberProfile ? memberProfile.role : (userPrefix === 'superadmin' ? 'Superadmin' : 'Admin')
+              };
+
+              await loadDataFromSupabase();
+              enterMainApp();
+              return;
+            }
+          }
+
+          const { data: pesertaList, error: queryErr } = await supabase
+            .from('arisan_members')
+            .select('*')
+            .or(`nama.ilike.${rawInput},username.ilike.${rawInput}`);
+
+          if (queryErr) throw queryErr;
+
+          const matchedPeserta = (pesertaList || []).find(
+            (m) => m.nama.toLowerCase() === lowerInput || m.username.toLowerCase() === lowerInput
+          );
+
+          if (!matchedPeserta) {
+            showToast('Akun tidak ditemukan atau password Admin salah!', 'error');
+            return;
+          }
+
+          if (matchedPeserta.role !== 'Peserta') {
+            showToast('Akun Admin/Superadmin wajib login menggunakan Email & Password yang terdaftar di Supabase Auth.', 'error');
+            return;
+          }
+
+          if (matchedPeserta.password && matchedPeserta.password.trim() !== '' && password !== '' && matchedPeserta.password !== password) {
+            showToast('Password peserta tidak sesuai.', 'error');
+            return;
+          }
+
+          currentUser = {
+            username: matchedPeserta.username,
+            nama: matchedPeserta.nama,
+            role: matchedPeserta.role
+          };
+
+          await loadDataFromSupabase();
+          enterMainApp();
+        }
+      } catch (err) {
+        showToast('Gagal masuk: ' + err.message, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<span>Masuk ke Arisan OPS</span><i data-lucide="arrow-right" class="w-4 h-4" stroke-width="2"></i>';
+        lucide.createIcons();
+      }
+    });
+
+    function enterMainApp() {
+      document.getElementById('login-screen').classList.add('hidden');
+      document.getElementById('main-app').classList.remove('hidden');
+
+      const adminPriv = hasAdminAccess();
+      const superPriv = isSuperadmin();
+
+      document.getElementById('user-display-name').textContent = `${currentUser.nama} (${currentUser.role})`;
+      document.getElementById('profile-avatar-initial').textContent = currentUser.nama.charAt(0).toUpperCase();
+      document.getElementById('profile-role-badge').textContent = currentUser.role;
+      document.getElementById('profile-full-name').textContent = currentUser.nama;
+      document.getElementById('profile-username-text').textContent = `@${currentUser.username} • Aktif`;
+
+      document.getElementById('btn-add-member-top').classList.toggle('hidden', !adminPriv);
+      document.getElementById('btn-admin-batch-action').classList.toggle('hidden', !adminPriv);
+      document.getElementById('admin-settings-card').classList.toggle('hidden', !adminPriv);
+
+      document.getElementById('superadmin-panel-card').classList.toggle('hidden', !superPriv);
+      document.getElementById('new-member-role-wrapper').classList.toggle('hidden', !superPriv);
+
+      renderAllUI();
+      switchTab('home');
+      showToast(`Selamat datang, ${currentUser.nama}!`);
+    }
+
+    async function logoutUser() {
+      try {
+        if (!IS_PREVIEW && supabase) {
+          await supabase.auth.signOut();
+        }
+      } catch (_) {}
+      currentUser = null;
+      document.getElementById('main-app').classList.add('hidden');
+      document.getElementById('login-screen').classList.remove('hidden');
+      document.getElementById('login-password').value = '';
+      showToast('Anda telah keluar dari aplikasi.', 'info');
+    }
+
+    // 6. NAVIGASI TAB & DYNAMIC PASTEL HEADER COLOR (Coral, Mint, Lavender)
+    function switchTab(tabName) {
+      const tabs = ['home', 'setoran', 'laporan', 'profil'];
+      const headerBgMap = {
+        home: '#F2A399',     // Coral Salmon (Seperti layar tengah referensi)
+        setoran: '#B7D5C4',  // Mint Sage (Seperti layar kiri referensi)
+        laporan: '#C6B4DC',  // Soft Lavender (Seperti layar kanan referensi)
+        profil: '#C6B4DC'    // Soft Lavender
+      };
+
+      const mainWrapper = document.getElementById('main-app');
+      if (mainWrapper && headerBgMap[tabName]) {
+        mainWrapper.style.backgroundColor = headerBgMap[tabName];
+      }
+
+      tabs.forEach((t) => {
+        document.getElementById(`tab-${t}`).classList.add('hidden');
+        const navBtn = document.getElementById(`nav-${t}`);
+        const indicator = navBtn.querySelector('.nav-indicator');
+        navBtn.classList.remove('text-[#1F1F24]');
+        navBtn.classList.add('text-[#1F1F24]/70');
+        if (indicator) {
+          indicator.classList.remove('bg-[#1F1F24]', 'text-[#FBF9F5]');
+        }
+      });
+
+      document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+      const activeNav = document.getElementById(`nav-${tabName}`);
+      const activeIndicator = activeNav.querySelector('.nav-indicator');
+      activeNav.classList.remove('text-[#1F1F24]/70');
+      activeNav.classList.add('text-[#1F1F24]');
+      if (activeIndicator) {
+        activeIndicator.classList.add('bg-[#1F1F24]', 'text-[#FBF9F5]');
+      }
+      lucide.createIcons();
+    }
+
+    // 7. RENDER UI KOMPONEN
+    function renderPutaranStrip() {
+      const stripEl = document.getElementById('putaran-strip-container');
+      if (!stripEl) return;
+      stripEl.innerHTML = '';
+
+      const currentPut = appState.putaranAktif || 1;
+      const startPut = Math.max(1, currentPut - 3);
+      for (let i = 0; i < 7; i++) {
+        const putNum = startPut + i;
+        const isActive = putNum === currentPut;
+
+        const cell = document.createElement('div');
+        cell.className = isActive
+          ? 'flex flex-col items-center justify-between py-1.5 px-1 rounded-full border border-[#2D2D34] bg-white/25'
+          : 'flex flex-col items-center justify-between py-1.5 px-1 opacity-80';
+
+        cell.innerHTML = `
+          <span class="text-[9px] font-extrabold uppercase tracking-wider text-[#1F1F24] mb-1">PUT</span>
+          <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-extrabold ${
+            isActive ? 'bg-[#1F1F24] text-[#FBF9F5]' : 'text-[#1F1F24]'
+          }">${putNum}</span>
+        `;
+        stripEl.appendChild(cell);
+      }
+    }
+
+    function setSetoranFilter(filter) {
+      currentFilter = filter;
+      const map = { ALL: 'filter-all', LUNAS: 'filter-lunas', BELUM: 'filter-belum' };
+      Object.keys(map).forEach((k) => {
+        const el = document.getElementById(map[k]);
+        if (k === filter) {
+          el.className = 'btn-setoran-filter py-1.5 rounded-full text-[11px] font-extrabold uppercase bg-[#B7D5C4] border border-[#2D2D34] text-[#1F1F24] transition';
+        } else {
+          el.className = 'btn-setoran-filter py-1.5 rounded-full text-[11px] font-bold uppercase text-[#7D7C84] border border-transparent transition';
+        }
+      });
+      renderSetoranList();
+      lucide.createIcons();
+    }
+
+    function renderAllUI() {
+      const totalMembers = appState.members.length;
+      const lunasList = appState.setoran.filter((s) => s.status === 'Lunas');
+      const lunasCount = lunasList.length;
+      const totalDana = lunasCount * Number(appState.settings.nominal);
+      const percent = totalMembers > 0 ? Math.round((lunasCount / totalMembers) * 100) : 0;
+      const remaining = appState.members.filter((m) => m.statusMenang !== 'Sudah').length;
+
+      // Top Strip & Header
+      renderPutaranStrip();
+      document.getElementById('header-group-name').textContent = appState.settings.namaGrup;
+      document.getElementById('hero-putaran').textContent = appState.putaranAktif;
+      document.getElementById('hero-total-dana').textContent = formatRupiah(totalDana);
+      document.getElementById('hero-target-info').textContent = `${lunasCount} dari ${totalMembers} anggota lunas`;
+      document.getElementById('home-pill-progress').style.width = `${totalMembers === 0 ? 0 : Math.max(8, percent)}%`;
+      document.getElementById('hero-percent').textContent = `${percent}%`;
+      document.getElementById('hero-jadwal').textContent = appState.settings.jadwal;
+      document.getElementById('card-nominal-short').textContent = formatShortRupiah(appState.settings.nominal);
+      document.getElementById('card-nominal-iuran').textContent = formatRupiah(appState.settings.nominal);
+      document.getElementById('home-remaining-count').textContent = remaining;
+      document.getElementById('info-rekening-title').textContent = appState.settings.rekening;
+
+      const lastWinner = appState.winners[appState.winners.length - 1];
+      document.getElementById('card-last-winner').textContent = lastWinner
+        ? `${lastWinner.nama} (Putaran #${lastWinner.putaran})`
+        : 'Belum ada pemenang';
+
+      // Setoran Tab
+      document.getElementById('setoran-putaran-label').textContent = appState.putaranAktif;
+      document.getElementById('count-all').textContent = appState.setoran.length;
+      document.getElementById('count-lunas').textContent = lunasCount;
+      document.getElementById('count-belum').textContent = appState.setoran.length - lunasCount;
+      renderSetoranList();
+
+      // Laporan Tab
+      renderLaporanTab();
+
+      // Settings Form
+      const namaGrupInput = document.getElementById('set-nama-grup');
+      const lockNamaGrupBadge = document.getElementById('lock-nama-grup-badge');
+      namaGrupInput.value = appState.settings.namaGrup;
+      if (isSuperadmin()) {
+        namaGrupInput.disabled = false;
+        if (lockNamaGrupBadge) lockNamaGrupBadge.classList.add('hidden');
+      } else {
+        namaGrupInput.disabled = true;
+        if (lockNamaGrupBadge) lockNamaGrupBadge.classList.remove('hidden');
+      }
+
+      document.getElementById('set-nominal').value = appState.settings.nominal;
+      document.getElementById('set-jadwal').value = appState.settings.jadwal;
+      document.getElementById('set-rekening').value = appState.settings.rekening;
+
+      if (isSuperadmin()) {
+        renderSuperadminMemberList();
+      }
+
+      lucide.createIcons();
+    }
+
+    function renderSetoranList() {
+      const container = document.getElementById('setoran-list-container');
+      container.innerHTML = '';
+
+      const badgeColors = [
+        'bg-[#F2A399]',
+        'bg-[#F7C968]',
+        'bg-[#C6B4DC]',
+        'bg-[#B7D5C4]'
+      ];
+
+      const filtered = appState.setoran.filter((item) => {
+        if (currentFilter === 'LUNAS') return item.status === 'Lunas';
+        if (currentFilter === 'BELUM') return item.status !== 'Lunas';
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="p-6 rounded-2xl bg-[#FBF9F5] border border-[#2D2D34] text-center space-y-1">
+            <p class="text-xs font-extrabold text-[#1F1F24]">Belum ada data setoran</p>
+            <p class="text-[11px] text-[#7D7C84]">Tambahkan anggota terlebih dahulu atau ubah filter status.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const isAdmin = hasAdminAccess();
+
+      filtered.forEach((item, idx) => {
+        const isLunas = item.status === 'Lunas';
+        const colorClass = badgeColors[idx % badgeColors.length];
+
+        const card = document.createElement('div');
+        card.className = 'p-3.5 rounded-2xl bg-[#FBF9F5] border border-[#2D2D34] flex items-center justify-between gap-3';
+        card.innerHTML = `
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-8 h-8 rounded-full ${colorClass} border border-[#2D2D34] text-[#1F1F24] flex items-center justify-center text-xs font-extrabold shrink-0">
+              ${idx + 1}
+            </div>
+            <div class="min-w-0">
+              <p class="text-sm font-extrabold text-[#1F1F24] truncate">${item.nama}</p>
+              <p class="text-[11px] font-medium text-[#7D7C84]">
+                ${isLunas ? `Lunas • ${item.tanggal}` : `Tagihan ${formatRupiah(appState.settings.nominal)}`}
+              </p>
+            </div>
+          </div>
+          <button data-toggle-username="${item.username}"
+            class="btn-toggle-setoran w-9 h-9 rounded-full border border-[#2D2D34] flex items-center justify-center transition shrink-0 ${
+              isLunas
+                ? 'bg-[#B7D5C4] text-[#1F1F24]'
+                : 'bg-[#FBF9F5] text-[#7D7C84]'
+            } ${isAdmin ? 'cursor-pointer active:translate-y-[1px]' : 'cursor-default'}"
+            title="${isAdmin ? 'Ubah Status Bayar' : item.status}">
+            <i data-lucide="check" class="w-4 h-4" stroke-width="2.2"></i>
+          </button>
+        `;
+        container.appendChild(card);
+      });
+
+      container.querySelectorAll('.btn-toggle-setoran').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          toggleSetoranStatus(btn.getAttribute('data-toggle-username'));
+        });
+      });
+    }
+
+    async function toggleSetoranStatus(username) {
+      if (!hasAdminAccess()) {
+        showToast('Hanya Admin atau Superadmin yang dapat mengubah status setoran.', 'info');
+        return;
+      }
+
+      const target = appState.setoran.find((s) => s.username === username);
+      if (!target) return;
+
+      const prevStatus = target.status;
+      const prevTanggal = target.tanggal;
+      const newStatus = prevStatus === 'Lunas' ? 'Belum' : 'Lunas';
+      const todayStr = new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
+      const newTanggal = newStatus === 'Lunas' ? todayStr : '-';
+
+      target.status = newStatus;
+      target.tanggal = newTanggal;
+      renderAllUI();
+
+      if (!IS_PREVIEW && supabase) {
+        try {
+          const { error } = await supabase
+            .from('arisan_setoran')
+            .upsert(
+              {
+                putaran: appState.putaranAktif,
+                username: target.username,
+                nama: target.nama,
+                status: newStatus,
+                tanggal: newTanggal
+              },
+              { onConflict: 'putaran,username' }
+            );
+          if (error) throw error;
+          showToast(`Setoran ${target.nama} diubah menjadi ${newStatus}.`);
+        } catch (err) {
+          target.status = prevStatus;
+          target.tanggal = prevTanggal;
+          renderAllUI();
+          showToast('Gagal menyimpan ke Supabase: ' + err.message, 'error');
+        }
+      } else {
+        showToast(`Setoran ${target.nama} diubah menjadi ${newStatus}.`);
+      }
+    }
+
+    function renderCapsuleChart() {
+      const chartEl = document.getElementById('capsule-chart-container');
+      if (!chartEl) return;
+
+      // Bersihkan batang lama kecuali garis putus-putus
+      chartEl.querySelectorAll('.capsule-bar-col').forEach((el) => el.remove());
+
+      const totalSlots = Math.max(5, Math.min(7, appState.members.length || 5));
+      const maxNominal = Math.max(
+        1,
+        ...appState.winners.map((w) => Number(w.totalHadiah || 0)),
+        appState.setoran.filter((s) => s.status === 'Lunas').length * Number(appState.settings.nominal || 0)
+      );
+
+      for (let i = 1; i <= totalSlots; i++) {
+        const winData = appState.winners.find((w) => w.putaran === i);
+        const isCurrent = i === appState.putaranAktif;
+        const currentDana = appState.setoran.filter((s) => s.status === 'Lunas').length * Number(appState.settings.nominal || 0);
+        const val = winData ? Number(winData.totalHadiah) : isCurrent ? currentDana : 0;
+        const pct = val > 0 ? Math.max(28, Math.min(100, Math.round((val / maxNominal) * 100))) : 22;
+
+        const barFill = winData
+          ? 'bg-[#C6B4DC]'
+          : isCurrent
+          ? 'bg-[#F7C968]'
+          : 'bg-[#C6B4DC]/25';
+
+        const col = document.createElement('div');
+        col.className = 'capsule-bar-col flex-1 h-full flex flex-col items-center justify-end gap-1 z-10';
+        col.innerHTML = `
+          <div class="w-full max-w-[34px] rounded-full border border-[#2D2D34] ${barFill} flex items-start justify-center pt-1.5 transition-all duration-500" style="height: ${pct}%">
+            <span class="text-[8px] font-extrabold text-[#1F1F24] leading-none">${val > 0 ? formatShortRupiah(val).replace('Rp ', '') : '-'}</span>
+          </div>
+          <span class="text-[9px] font-extrabold text-[#7D7C84]">#${i}</span>
+        `;
+        chartEl.appendChild(col);
+      }
+    }
+
+    function renderLaporanTab() {
+      const totalMembers = appState.members.length;
+      const selesaiCount = appState.winners.length;
+      const pct = totalMembers > 0 ? Math.min(100, Math.round((selesaiCount / totalMembers) * 100)) : 0;
+
+      document.getElementById('progress-score-number').textContent = `${selesaiCount}/${totalMembers}`;
+      document.getElementById('progress-bar-fill').style.width = `${totalMembers === 0 ? 0 : Math.max(8, pct)}%`;
+
+      const remaining = appState.members.filter((m) => m.statusMenang !== 'Sudah').length;
+      document.getElementById('remaining-candidates-text').textContent = `${remaining} anggota belum mendapat giliran`;
+      document.getElementById('remaining-candidates-badge').textContent = remaining;
+
+      renderCapsuleChart();
+
+      const winnersContainer = document.getElementById('winners-list-container');
+      winnersContainer.innerHTML = '';
+
+      if (appState.winners.length === 0) {
+        winnersContainer.innerHTML = `
+          <div class="p-5 rounded-2xl bg-[#FBF9F5] border border-[#2D2D34] text-center text-xs font-medium text-[#7D7C84]">
+            Belum ada data riwayat pemenang arisan.
+          </div>
+        `;
+        return;
+      }
+
+      [...appState.winners].reverse().forEach((w) => {
+        const el = document.createElement('div');
+        el.className = 'p-3.5 rounded-2xl bg-[#FBF9F5] border border-[#2D2D34] flex items-center justify-between';
+        el.innerHTML = `
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-[#C6B4DC] border border-[#2D2D34] text-[#1F1F24] flex items-center justify-center font-extrabold text-xs">
+              #${w.putaran}
+            </div>
+            <div>
+              <p class="text-sm font-extrabold text-[#1F1F24]">${w.nama}</p>
+              <p class="text-[11px] font-medium text-[#7D7C84]">${w.tanggal}</p>
+            </div>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-[#B7D5C4] border border-[#2D2D34] text-xs font-extrabold text-[#1F1F24]">${formatRupiah(w.totalHadiah)}</span>
+        `;
+        winnersContainer.appendChild(el);
+      });
+    }
+
+    // 8. FITUR UNDIAN / KOCOK ARISAN (SPINNING WHEEL) & MODAL
+    function handleCenterFabClick() {
+      if (hasAdminAccess()) {
+        openKocokModal();
+      } else {
+        const mySetoran = appState.setoran.find((s) => s.username === currentUser.username);
+        const myProfile = appState.members.find((m) => m.username === currentUser.username);
+        const detailBox = document.getElementById('peserta-card-detail');
+        detailBox.innerHTML = `
+          <p class="text-[10px] font-extrabold uppercase tracking-wider text-[#7D7C84]">Nama Anggota</p>
+          <p class="text-base font-extrabold text-[#1F1F24] mb-2">${currentUser.nama}</p>
+          <div class="grid grid-cols-2 gap-2 pt-2 border-t border-[#2D2D34]/25">
+            <div>
+              <span class="text-[10px] font-bold text-[#7D7C84] block">Setoran Putaran #${appState.putaranAktif}</span>
+              <span class="text-xs font-extrabold text-[#1F1F24]">
+                ${mySetoran ? mySetoran.status : 'Belum'}
+              </span>
+            </div>
+            <div>
+              <span class="text-[10px] font-bold text-[#7D7C84] block">Status Undian</span>
+              <span class="text-xs font-extrabold text-[#1F1F24]">
+                ${myProfile && myProfile.statusMenang === 'Sudah' ? 'Sudah Menang (#' + myProfile.putaranMenang + ')' : 'Menunggu Giliran'}
+              </span>
+            </div>
+          </div>
+        `;
+        document.getElementById('modal-peserta-status').classList.remove('hidden');
+        lucide.createIcons();
+      }
+    }
+
+    function openKocokModal() {
+      const candidates = appState.members.filter((m) => m.statusMenang !== 'Sudah');
+      if (candidates.length === 0) {
+        showToast('Semua anggota sudah mendapatkan giliran menang!', 'info');
+        return;
+      }
+
+      const lunasCount = appState.setoran.filter((s) => s.status === 'Lunas').length;
+      const totalHadiah = lunasCount * Number(appState.settings.nominal);
+
+      selectedWinnerCandidate = null;
+      isSpinning = false;
+      if (wheelAnimFrame) cancelAnimationFrame(wheelAnimFrame);
+
+      document.getElementById('modal-kocok-putaran').textContent = appState.putaranAktif;
+      document.getElementById('kocok-rolling-name').textContent = `${candidates.length} Kandidat Siap`;
+      document.getElementById('kocok-hadiah-text').textContent = `Total Hadiah: ${formatRupiah(totalHadiah)}`;
+      document.getElementById('wheel-instruction-overlay').classList.remove('opacity-0');
+      document.getElementById('btn-start-spin').classList.remove('hidden');
+      document.getElementById('btn-start-spin').disabled = false;
+      document.getElementById('btn-confirm-winner').classList.add('hidden');
+      document.getElementById('btn-cancel-winner').classList.add('hidden');
+      document.getElementById('modal-kocok').classList.remove('hidden');
+      lucide.createIcons();
+
+      requestAnimationFrame(() => drawArisanWheel(candidates, wheelAngle));
+    }
+
+    function getWheelPointerIndex(rotationRad, count) {
+      const twoPi = 2 * Math.PI;
+      const arcSize = twoPi / count;
+      const normalizedAngle = (((-rotationRad) % twoPi) + twoPi) % twoPi;
+      return Math.floor(normalizedAngle / arcSize) % count;
+    }
+
+    function drawArisanWheel(candidates, rotationRad) {
+      const canvas = document.getElementById('arisan-wheel-canvas');
+      if (!canvas) return;
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      const size = rect.width > 0 ? rect.width : 285;
+
+      canvas.width = size * dpr;
+      canvas.height = size * dpr;
+
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const cx = size / 2;
+      const cy = size / 2;
+      const radius = size / 2 - 2;
+      const count = candidates.length;
+      const arcSize = (2 * Math.PI) / count;
+
+      ctx.clearRect(0, 0, size, size);
+
+      for (let i = 0; i < count; i++) {
+        const startAngle = rotationRad + i * arcSize;
+        const endAngle = startAngle + arcSize;
+
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, radius, startAngle, endAngle);
+        ctx.closePath();
+        ctx.fillStyle = WHEEL_SEGMENT_COLORS[i % WHEEL_SEGMENT_COLORS.length];
+        ctx.fill();
+
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = '#2D2D34';
+        ctx.stroke();
+
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(startAngle + arcSize / 2);
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = '#1F1F24';
+
+        const fontSize = count > 12 ? 12 : count > 8 ? 14 : 16;
+        ctx.font = `800 ${fontSize}px "Plus Jakarta Sans", sans-serif`;
+
+        const rawName = candidates[i].nama.replace(/\s*\(.*?\)\s*/g, '').trim();
+        const displayName = rawName.length > 13 ? rawName.split(' ')[0] : rawName;
+        ctx.fillText(displayName, radius - 16, 0);
+        ctx.restore();
+      }
+    }
+
+    function startRaffleAnimation() {
+      if (isSpinning || selectedWinnerCandidate) return;
+
+      const candidates = appState.members.filter((m) => m.statusMenang !== 'Sudah');
+      if (candidates.length === 0) return;
+
+      isSpinning = true;
+      selectedWinnerCandidate = null;
+
+      const spinBtn = document.getElementById('btn-start-spin');
+      const overlayText = document.getElementById('wheel-instruction-overlay');
+      const statusLabel = document.getElementById('kocok-rolling-name');
+
+      spinBtn.disabled = true;
+      overlayText.classList.add('opacity-0');
+      document.getElementById('btn-confirm-winner').classList.add('hidden');
+      document.getElementById('btn-cancel-winner').classList.add('hidden');
+      statusLabel.textContent = 'Memutar roda...';
+
+      const extraSpins = (6 + Math.random() * 4) * 2 * Math.PI;
+      const randomTargetOffset = Math.random() * 2 * Math.PI;
+      const startAngle = wheelAngle;
+      const targetAngle = startAngle + extraSpins + randomTargetOffset;
+      const duration = 4500;
+      const startTime = performance.now();
+
+      function animateWheel(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const easeOut = 1 - Math.pow(1 - progress, 3.5);
+        wheelAngle = startAngle + (targetAngle - startAngle) * easeOut;
+
+        drawArisanWheel(candidates, wheelAngle);
+
+        const currentIndex = getWheelPointerIndex(wheelAngle, candidates.length);
+        statusLabel.textContent = candidates[currentIndex].nama;
+
+        if (progress < 1) {
+          wheelAnimFrame = requestAnimationFrame(animateWheel);
+        } else {
+          isSpinning = false;
+          selectedWinnerCandidate = candidates[currentIndex];
+          statusLabel.textContent = '🎉 ' + selectedWinnerCandidate.nama;
+          spinBtn.disabled = false;
+          spinBtn.classList.add('hidden');
+          document.getElementById('btn-confirm-winner').classList.remove('hidden');
+          document.getElementById('btn-cancel-winner').classList.remove('hidden');
+          lucide.createIcons();
+          showToast(`Pemenang terpilih: ${selectedWinnerCandidate.nama}!`);
+        }
+      }
+
+      wheelAnimFrame = requestAnimationFrame(animateWheel);
+    }
+
+    function cancelAbsentWinner() {
+      if (!selectedWinnerCandidate) return;
+      const absentName = selectedWinnerCandidate.nama;
+      selectedWinnerCandidate = null;
+
+      document.getElementById('kocok-rolling-name').textContent = 'Dibatalkan • Siap Kocok Ulang';
+      document.getElementById('wheel-instruction-overlay').classList.remove('opacity-0');
+      document.getElementById('btn-confirm-winner').classList.add('hidden');
+      document.getElementById('btn-cancel-winner').classList.add('hidden');
+      document.getElementById('btn-start-spin').classList.remove('hidden');
+      document.getElementById('btn-start-spin').disabled = false;
+      lucide.createIcons();
+
+      showToast(`Kemenangan ${absentName} dibatalkan (tidak hadir kumpul). Silakan kocok ulang!`, 'info');
+    }
+
+    async function confirmSelectedWinner() {
+      if (!selectedWinnerCandidate) return;
+      const btnConfirm = document.getElementById('btn-confirm-winner');
+      btnConfirm.disabled = true;
+
+      const lunasCount = appState.setoran.filter((s) => s.status === 'Lunas').length;
+      const totalHadiah = lunasCount * Number(appState.settings.nominal);
+      const todayStr = new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
+      const putaranSelesai = appState.putaranAktif;
+      const nextPutaran = putaranSelesai + 1;
+
+      try {
+        if (!IS_PREVIEW && supabase) {
+          const [updateMemRes, insertWinRes, updateSetRes] = await Promise.all([
+            supabase
+              .from('arisan_members')
+              .update({ status_menang: 'Sudah', putaran_menang: putaranSelesai })
+              .eq('username', selectedWinnerCandidate.username),
+            supabase
+              .from('arisan_winners')
+              .insert({
+                putaran: putaranSelesai,
+                username: selectedWinnerCandidate.username,
+                nama: selectedWinnerCandidate.nama,
+                tanggal: todayStr,
+                total_hadiah: totalHadiah
+              }),
+            supabase
+              .from('arisan_settings')
+              .update({ putaran_aktif: nextPutaran })
+              .eq('id', 1)
+          ]);
+
+          if (updateMemRes.error) throw updateMemRes.error;
+          if (insertWinRes.error) throw insertWinRes.error;
+          if (updateSetRes.error) throw updateSetRes.error;
+        }
+
+        const memberRef = appState.members.find((m) => m.username === selectedWinnerCandidate.username);
+        if (memberRef) {
+          memberRef.statusMenang = 'Sudah';
+          memberRef.putaranMenang = putaranSelesai;
+        }
+
+        appState.winners.push({
+          putaran: putaranSelesai,
+          username: selectedWinnerCandidate.username,
+          nama: selectedWinnerCandidate.nama,
+          tanggal: todayStr,
+          totalHadiah: totalHadiah
+        });
+
+        appState.putaranAktif = nextPutaran;
+        appState.setoran = appState.members.map((m) => ({
+          username: m.username,
+          nama: m.nama,
+          status: 'Belum',
+          tanggal: '-'
+        }));
+
+        closeModal('modal-kocok');
+        renderAllUI();
+        switchTab('laporan');
+        showToast(`Selamat kepada ${selectedWinnerCandidate.nama}! Putaran #${appState.putaranAktif} dibuka.`);
+      } catch (err) {
+        showToast('Gagal menyimpan hasil undian ke Supabase: ' + err.message, 'error');
+      } finally {
+        btnConfirm.disabled = false;
+      }
+    }
+
+    // 9. TAMBAH ANGGOTA, PENGATURAN, & KONTROL SUPERADMIN
+    document.getElementById('form-add-member').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const nama = document.getElementById('new-member-name').value.trim();
+      const username = document.getElementById('new-member-username').value.trim().toLowerCase();
+      const password = document.getElementById('new-member-password').value.trim();
+      const phone = document.getElementById('new-member-phone').value.trim();
+      const role = isSuperadmin() ? document.getElementById('new-member-role').value : 'Peserta';
+
+      if (appState.members.some((m) => m.username === username)) {
+        showToast('Username sudah digunakan anggota lain.', 'error');
+        return;
+      }
+
+      const btnSubmit = document.getElementById('btn-submit-new-member');
+      btnSubmit.disabled = true;
+
+      try {
+        if (!IS_PREVIEW && supabase) {
+          const { error: memErr } = await supabase.from('arisan_members').insert({
+            username,
+            password,
+            nama,
+            phone,
+            role,
+            status_menang: 'Belum',
+            putaran_menang: null
+          });
+          if (memErr) throw memErr;
+
+          const { error: setErr } = await supabase.from('arisan_setoran').insert({
+            putaran: appState.putaranAktif,
+            username,
+            nama,
+            status: 'Belum',
+            tanggal: '-'
+          });
+          if (setErr) throw setErr;
+        }
+
+        appState.members.push({
+          username,
+          nama,
+          phone,
+          role,
+          statusMenang: 'Belum',
+          putaranMenang: null
+        });
+
+        appState.setoran.push({
+          username,
+          nama,
+          status: 'Belum',
+          tanggal: '-'
+        });
+
+        document.getElementById('form-add-member').reset();
+        closeModal('modal-add-member');
+        renderAllUI();
+        showToast(`${role} ${nama} berhasil ditambahkan!`);
+      } catch (err) {
+        showToast('Gagal menyimpan anggota: ' + err.message, 'error');
+      } finally {
+        btnSubmit.disabled = false;
+      }
+    });
+
+    function renderSuperadminMemberList() {
+      const listEl = document.getElementById('superadmin-members-list');
+      if (!listEl) return;
+      listEl.innerHTML = '';
+
+      if (appState.members.length === 0) {
+        listEl.innerHTML = `<p class="text-[11px] text-[#7D7C84] text-center py-2">Belum ada anggota terdaftar.</p>`;
+        return;
+      }
+
+      appState.members.forEach((m) => {
+        const isSelf = m.username === currentUser.username || m.role === 'Superadmin';
+        const row = document.createElement('div');
+        row.className = 'p-2.5 rounded-2xl bg-[#FBF9F5] border border-[#2D2D34] flex items-center justify-between gap-2';
+        row.innerHTML = `
+          <div class="min-w-0">
+            <p class="text-xs font-extrabold text-[#1F1F24] truncate">${m.nama}</p>
+            <p class="text-[10px] font-medium text-[#7D7C84]">@${m.username} • <span class="font-extrabold text-[#1F1F24]">${m.role}</span></p>
+          </div>
+          ${
+            isSelf
+              ? '<span class="px-2.5 py-1 rounded-full bg-[#C6B4DC] border border-[#2D2D34] text-[#1F1F24] text-[10px] font-extrabold shrink-0">Utama</span>'
+              : `<div class="flex items-center gap-1.5 shrink-0">
+                  <button data-role-user="${m.username}" class="btn-sa-toggle-role px-2.5 py-1 rounded-full bg-[#F7C968] border border-[#2D2D34] text-[#1F1F24] text-[10px] font-extrabold transition">
+                    ${m.role === 'Admin' ? 'Turunkan' : 'Jadikan Admin'}
+                  </button>
+                  <button data-del-user="${m.username}" class="btn-sa-del-member p-1.5 rounded-full bg-[#F2A399] border border-[#2D2D34] text-[#1F1F24] transition" title="Hapus Anggota">
+                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>`
+          }
+        `;
+        listEl.appendChild(row);
+      });
+
+      listEl.querySelectorAll('.btn-sa-toggle-role').forEach((btn) => {
+        btn.addEventListener('click', () => toggleMemberRole(btn.getAttribute('data-role-user')));
+      });
+
+      listEl.querySelectorAll('.btn-sa-del-member').forEach((btn) => {
+        btn.addEventListener('click', () => removeMemberBySuperadmin(btn.getAttribute('data-del-user')));
+      });
+    }
+
+    async function toggleMemberRole(username) {
+      if (!isSuperadmin()) return;
+      const member = appState.members.find((m) => m.username === username);
+      if (!member || member.role === 'Superadmin') return;
+
+      const prevRole = member.role;
+      const newRole = prevRole === 'Admin' ? 'Peserta' : 'Admin';
+      member.role = newRole;
+      renderAllUI();
+
+      try {
+        if (!IS_PREVIEW && supabase) {
+          const { error } = await supabase
+            .from('arisan_members')
+            .update({ role: newRole })
+            .eq('username', username);
+          if (error) throw error;
+        }
+        showToast(`Role ${member.nama} diubah menjadi ${newRole}.`);
+      } catch (err) {
+        member.role = prevRole;
+        renderAllUI();
+        showToast('Gagal mengubah role: ' + err.message, 'error');
+      }
+    }
+
+    async function removeMemberBySuperadmin(username) {
+      if (!isSuperadmin()) return;
+      const member = appState.members.find((m) => m.username === username);
+      if (!member || member.role === 'Superadmin') return;
+
+      try {
+        if (!IS_PREVIEW && supabase) {
+          const { error } = await supabase
+            .from('arisan_members')
+            .delete()
+            .eq('username', username);
+          if (error) throw error;
+        }
+
+        appState.members = appState.members.filter((m) => m.username !== username);
+        appState.setoran = appState.setoran.filter((s) => s.username !== username);
+        renderAllUI();
+        showToast(`Anggota ${member.nama} telah dihapus dari sistem.`, 'info');
+      } catch (err) {
+        showToast('Gagal menghapus anggota: ' + err.message, 'error');
+      }
+    }
+
+    async function handleResetCycleClick() {
+      if (!isSuperadmin()) return;
+      const label = document.getElementById('btn-reset-cycle-label');
+
+      if (!resetConfirmPending) {
+        resetConfirmPending = true;
+        label.textContent = 'Klik Sekali Lagi untuk Konfirmasi Reset!';
+        showToast('Peringatan: Klik tombol reset sekali lagi untuk mengulang ke Putaran #1.', 'info');
+        resetConfirmTimer = setTimeout(() => {
+          resetConfirmPending = false;
+          label.textContent = 'Reset Putaran ke #1';
+        }, 4000);
+        return;
+      }
+
+      clearTimeout(resetConfirmTimer);
+      resetConfirmPending = false;
+      label.textContent = 'Memproses Reset...';
+
+      try {
+        if (!IS_PREVIEW && supabase) {
+          const [delWin, delSet, updMem, updSet] = await Promise.all([
+            supabase.from('arisan_winners').delete().neq('putaran', -1),
+            supabase.from('arisan_setoran').delete().neq('putaran', -1),
+            supabase.from('arisan_members').update({ status_menang: 'Belum', putaran_menang: null }).neq('username', ''),
+            supabase.from('arisan_settings').update({ putaran_aktif: 1 }).eq('id', 1)
+          ]);
+          if (delWin.error) throw delWin.error;
+          if (delSet.error) throw delSet.error;
+          if (updMem.error) throw updMem.error;
+          if (updSet.error) throw updSet.error;
+        }
+
+        appState.putaranAktif = 1;
+        appState.winners = [];
+        appState.members.forEach((m) => {
+          m.statusMenang = 'Belum';
+          m.putaranMenang = null;
+        });
+        appState.setoran = appState.members.map((m) => ({
+          username: m.username,
+          nama: m.nama,
+          status: 'Belum',
+          tanggal: '-'
+        }));
+
+        renderAllUI();
+        showToast('Siklus arisan berhasil di-reset ke Putaran #1!');
+      } catch (err) {
+        showToast('Gagal reset siklus: ' + err.message, 'error');
+      } finally {
+        label.textContent = 'Reset Putaran ke #1';
+      }
+    }
+
+    async function saveAppSettings() {
+      const updatedNamaGrup = isSuperadmin()
+        ? document.getElementById('set-nama-grup').value.trim() || appState.settings.namaGrup
+        : appState.settings.namaGrup;
+      const updatedNominal = Number(document.getElementById('set-nominal').value) || 0;
+      const updatedJadwal = document.getElementById('set-jadwal').value.trim();
+      const updatedRekening = document.getElementById('set-rekening').value.trim();
+
+      try {
+        if (!IS_PREVIEW && supabase) {
+          const { error } = await supabase
+            .from('arisan_settings')
+            .upsert({
+              id: 1,
+              nama_grup: updatedNamaGrup,
+              nominal: updatedNominal,
+              jadwal: updatedJadwal,
+              rekening: updatedRekening,
+              putaran_aktif: appState.putaranAktif
+            });
+          if (error) throw error;
+        }
+
+        appState.settings.namaGrup = updatedNamaGrup;
+        appState.settings.nominal = updatedNominal;
+        appState.settings.jadwal = updatedJadwal;
+        appState.settings.rekening = updatedRekening;
+
+        renderAllUI();
+        showToast('Pengaturan grup arisan berhasil disimpan!');
+      } catch (err) {
+        showToast('Gagal menyimpan pengaturan: ' + err.message, 'error');
+      }
+    }
+
+    function copyRekening() {
+      const text = appState.settings.rekening;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('Info rekening berhasil disalin!'));
+      } else {
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        showToast('Info rekening berhasil disalin!');
+      }
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    // 10. EVENT LISTENERS BINDING & BOOTSTRAP
+    function bindGlobalEventListeners() {
+      document.querySelectorAll('.btn-demo-fill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.getElementById('login-username').value = btn.getAttribute('data-demo-user');
+          document.getElementById('login-password').value = btn.getAttribute('data-demo-pass');
+        });
+      });
+
+      document.querySelectorAll('.btn-switch-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-nav-target');
+          if (target) switchTab(target);
+        });
+      });
+
+      document.querySelectorAll('.btn-setoran-filter').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          setSetoranFilter(btn.getAttribute('data-filter'));
+        });
+      });
+
+      document.querySelectorAll('.btn-close-modal').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          closeModal(btn.getAttribute('data-close-modal'));
+        });
+      });
+
+      document.getElementById('btn-top-notif').addEventListener('click', () => {
+        const belum = appState.setoran.filter((s) => s.status !== 'Lunas').length;
+        showToast(`Info Putaran #${appState.putaranAktif}: Tersisa ${belum} anggota belum setor.`, 'info');
+      });
+
+      document.getElementById('btn-copy-rekening').addEventListener('click', copyRekening);
+      document.getElementById('btn-add-member-top').addEventListener('click', () => {
+        document.getElementById('modal-add-member').classList.remove('hidden');
+      });
+      document.getElementById('btn-admin-batch-action').addEventListener('click', openKocokModal);
+      document.getElementById('center-fab-btn').addEventListener('click', handleCenterFabClick);
+
+      document.getElementById('wheel-wrapper').addEventListener('click', startRaffleAnimation);
+      document.getElementById('btn-start-spin').addEventListener('click', startRaffleAnimation);
+      document.getElementById('btn-confirm-winner').addEventListener('click', confirmSelectedWinner);
+      document.getElementById('btn-cancel-winner').addEventListener('click', cancelAbsentWinner);
+
+      document.getElementById('btn-save-settings').addEventListener('click', saveAppSettings);
+      document.getElementById('btn-reset-cycle').addEventListener('click', handleResetCycleClick);
+      document.getElementById('btn-logout-user').addEventListener('click', logoutUser);
+
+      document.getElementById('btn-manual-pwa').addEventListener('click', () => {
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+        } else {
+          showToast('Buka menu browser (⋮ atau Share) lalu pilih "Tambahkan ke Layar Utama".', 'info');
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        const modal = document.getElementById('modal-kocok');
+        if (modal && !modal.classList.contains('hidden')) {
+          if (e.ctrlKey && e.key === 'Enter') {
+            e.preventDefault();
+            startRaffleAnimation();
+          }
+        }
+      });
+
+      window.addEventListener('resize', () => {
+        const modal = document.getElementById('modal-kocok');
+        if (modal && !modal.classList.contains('hidden')) {
+          const candidates = appState.members.filter((m) => m.statusMenang !== 'Sudah');
+          if (candidates.length > 0) drawArisanWheel(candidates, wheelAngle);
+        }
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      initServiceWorker();
+      bindGlobalEventListeners();
+
+      if (IS_PREVIEW) {
+        document.getElementById('mode-badge').classList.remove('hidden');
+        document.getElementById('preview-credentials-box').classList.remove('hidden');
+        loadPreviewMockData();
+      } else {
+        document.getElementById('mode-badge').remove();
+        document.getElementById('preview-credentials-box').remove();
+
+        if (supabase) {
+          try {
+            const { data: sessionData } = await supabase.auth.getSession();
+            if (sessionData && sessionData.session && sessionData.session.user) {
+              const authUser = sessionData.session.user;
+              const userPrefix = authUser.email.split('@')[0].toLowerCase();
+              const { data: memberProfile } = await supabase
+                .from('arisan_members')
+                .select('*')
+                .or(`username.eq.${userPrefix},username.eq.${authUser.email}`)
+                .maybeSingle();
+
+              currentUser = {
+                username: memberProfile ? memberProfile.username : userPrefix,
+                nama: memberProfile ? memberProfile.nama : userPrefix.toUpperCase(),
+                role: memberProfile ? memberProfile.role : (userPrefix === 'superadmin' ? 'Superadmin' : 'Admin')
+              };
+              await loadDataFromSupabase();
+              enterMainApp();
+            }
+          } catch (_) {}
+        }
+      }
+
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
